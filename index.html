@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#A6D8FF">
+  <meta name="theme-color" content="#F2F2F7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="School Hub">
   <meta name="description" content="ศูนย์รวมระบบงานโรงเรียนบ้านไร่ เข้าถึงระบบงานได้สะดวกในที่เดียว">
   <title>Ban Rai School Hub | ศูนย์รวมระบบงานโรงเรียนบ้านไร่</title>
   <link rel="manifest" href="./manifest.json">
@@ -13,16 +17,64 @@
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>try{var _t=JSON.parse(localStorage.getItem("banrai-hub-theme-v1")||"{}"),_r=document.documentElement;["cards","tint","tex","lantern","skin","layout","ics","shape","isize","iw","accent","motion"].forEach(function(k){if(_t[k])_r.dataset[k]=_t[k]});if(_t.skin==="auto")_r.dataset.skin=matchMedia("(prefers-color-scheme: dark)").matches?"midnight":"classic"}catch(e){}</script>
-  <link rel="stylesheet" href="./style.css?v=pastel1">
-  <link rel="stylesheet" href="./themes.css?v=themes2">
-  <link rel="stylesheet" href="./eservice.css?v=es2">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.documentElement.classList.add("pwa")}catch(e){}
+  try{var _t=JSON.parse(localStorage.getItem("banrai-hub-theme-v1")||"{}"),_r=document.documentElement;["cards","tint","tex","lantern","skin","layout","ics","shape","isize","iw","accent","motion"].forEach(function(k){if(_t[k])_r.dataset[k]=_t[k]});if(_t.skin==="auto")_r.dataset.skin=matchMedia("(prefers-color-scheme: dark)").matches?"midnight":"classic"}catch(e){}</script>
+  <link rel="stylesheet" href="./style.css?v=ios1">
+  <link rel="stylesheet" href="./themes.css?v=ios1">
+  <link rel="stylesheet" href="./eservice.css?v=ios1">
 </head>
 <body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.3l2.7 5.4 6 .9-4.35 4.2 1.03 6L12 16.95l-5.38 2.85 1.03-6L3.3 9.6l6-.9z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16.5v-5M12 8h.01"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 16.5V22"/><path d="M8.5 3h7l-1.2 5.2 3.2 3.3v2.3h-11v-2.3l3.2-3.3z"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol>
+  <symbol id="i-chev-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6"/><path d="m6 7 1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 0 1 14.6-5.9L20.5 8.5M20.5 3.5v5h-5"/><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9L3.5 15.5M3.5 20.5v-5h5"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15.5" cy="8" r="1"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9.5 21v-5h5v5M9 12h.01M15 12h.01M12 9h.01"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 18.2h3"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M12 7v6.5M9.2 10.8 12 13.6l2.8-2.8M10.5 18.2h3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.9 12.1 9.1-9.1M17 6l3 3M14.5 8.5l2 2"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 15.5-4.5-4.5L7 20"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M3.5 9.5h17M9.5 20.5v-11"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3.5l1.7 4.3 4.3 1.7-4.3 1.7L11 15.5l-1.7-4.3L5 9.5l4.3-1.7z"/><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="13" height="14" rx="3"/><path d="M8 3.5h9.5a3 3 0 0 1 3 3V16"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M10 2.5h4M12 2.5v2"/><path d="M7 10a5 5 0 0 1 10 0v4.5a5 5 0 0 1-10 0z"/><path d="M7.5 12.5h9M10 21.5h4"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8.5h10.5a3 3 0 1 0-3-3M3 15.5h13.5a3 3 0 1 1-3 3M3 12h16.5"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V4.5h14V7M12 4.5v15M9 19.5h6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5.5 5.5 0 0 1 11 0v1"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.7M17 14a5 5 0 0 1 4.5 5v1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 4.5v17M8.5 6.5h7"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 12.5h18"/></symbol>
+  <symbol id="i-idcard" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.6-1.4 1.8-2 3.2-2s2.6.6 3.2 2M14.5 10h4M14.5 13.5h3"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h1.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 13h7M9 17h7"/></symbol>
+</defs></svg>
+  <div class="splash" id="splash" aria-hidden="true"><div class="splash-in"><img src="./icons/splash-logo.png" alt=""><b>Ban Rai School Hub</b><small>โรงเรียนบ้านไร่</small></div></div>
 
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <main class="app-shell">
+    <main class="app-shell">
     <header class="hero">
       <div class="bn-layer hero-banner" id="heroBanner" aria-hidden="true"><i></i></div>
       <div class="hero-top">
@@ -30,14 +82,13 @@
           <img class="brand-logo" src="./icons/logo.png" alt="โลโก้โรงเรียนบ้านไร่">
           <div><div class="brand-name">BAN RAI <span>SCHOOL</span></div><div class="brand-sub">สพป.เชียงใหม่ เขต 5</div></div>
         </div>
-        <button class="gear-btn" id="settingsBtn" type="button" aria-label="ตั้งค่า" title="ตั้งค่า"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></button>
+        <button class="gear-btn" id="settingsBtn" type="button" aria-label="ตั้งค่า" title="ตั้งค่า"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button>
       </div>
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> SCHOOL DIGITAL WORKSPACE</div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span>School Digital Workspace</div>
         <h1>ทุกระบบงาน<br><span>ในที่เดียว</span></h1>
         <p>ศูนย์รวมทางลัดสำหรับครูและบุคลากรโรงเรียนบ้านไร่ เปิดใช้งานง่าย ครบทุกอุปกรณ์</p>
       </div>
-      <div class="hero-grid"></div>
       <div class="lantern-layer" id="lanternLayer" aria-hidden="true"></div>
       <svg class="lantern-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
         <linearGradient id="lnA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".55" stop-color="#FFCB86"/><stop offset="1" stop-color="#FF9F6E"/></linearGradient>
@@ -45,64 +96,12 @@
         <linearGradient id="lnC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFCE6"/><stop offset=".55" stop-color="#FFE585"/><stop offset="1" stop-color="#FFBE55"/></linearGradient>
         <radialGradient id="lnGlow"><stop offset="0" stop-color="#FFD58A" stop-opacity=".7"/><stop offset=".55" stop-color="#FFC27A" stop-opacity=".22"/><stop offset="1" stop-color="#FFC27A" stop-opacity="0"/></radialGradient>
       </defs></svg>
-      <svg class="hero-star mascot m-star" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6.2 13.2 14.3 1.8-10.5 9.9 2.7 14.2L24 34.9 11.3 42.1 14 27.9 3.5 18l14.3-1.8z" fill="#FFD84D" stroke="#F5B400" stroke-width="2" stroke-linejoin="round"/><circle class="eye" cx="19" cy="24" r="2.1" fill="#3A2B4D"/><circle class="eye" cx="29" cy="24" r="2.1" fill="#3A2B4D"/><path d="M20.6 28.2q3.4 3.4 6.8 0" stroke="#3A2B4D" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="15.4" cy="27.8" r="2.5" fill="#FF8FB0" opacity=".75"/><circle cx="32.6" cy="27.8" r="2.5" fill="#FF8FB0" opacity=".75"/><path d="M38 6l1.2 3 3 1.2-3 1.2L38 14.4l-1.2-3-3-1.2 3-1.2z" fill="#fff" class="spark"/></svg>
-      <svg class="hero-icecream" viewBox="0 0 100 140" aria-hidden="true">
-        <path d="M27 68h46L50 135z" fill="#F7C985" stroke="#E7A85C" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M36 68l14 52M64 68L50 120M31 82h38M38 100h24" stroke="#E7A85C" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-        <circle cx="50" cy="58" r="28" fill="#FF9EC7"/>
-        <path d="M24 62q4 10 9 0 4 12 9 0 4 12 8 0 4 12 9 0 5 10 9 0" fill="#FF9EC7" stroke="#FF9EC7" stroke-width="6" stroke-linejoin="round"/>
-        <circle cx="50" cy="34" r="20" fill="#A9F1DA"/>
-        <circle cx="50" cy="13" r="6.5" fill="#FF5C7C"/><path d="M50 7q4-6 9-6" stroke="#6BBF86" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <circle cx="41" cy="58" r="2.8" fill="#3A2B4D"/><circle cx="59" cy="58" r="2.8" fill="#3A2B4D"/>
-        <path d="M45 65q5 6 10 0" stroke="#3A2B4D" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <circle cx="35" cy="64" r="4.2" fill="#FF6FA8" opacity=".55"/><circle cx="65" cy="64" r="4.2" fill="#FF6FA8" opacity=".55"/>
-        <path d="M38 24l4 2M56 22l3-3M62 34l4 1M44 40l3 3M33 36l-1 4" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
-        <ellipse cx="37" cy="46" rx="5" ry="3" fill="#fff" opacity=".5" transform="rotate(-30 37 46)"/>
-      </svg>
-      <div class="mascot-trio" aria-label="มาสคอตเด็กน้อย แมว และลูกสุนัข">
-        <svg class="chibi chibi-child" viewBox="0 0 100 120" role="img" aria-label="เด็กน้อยน่ารัก">
-          <defs><linearGradient id="kidDress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a9"/><stop offset="1" stop-color="#ff9fcf"/></linearGradient><linearGradient id="kidSkin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe6d6"/><stop offset="1" stop-color="#f7bda8"/></linearGradient></defs>
-          <ellipse cx="51" cy="111" rx="29" ry="6" fill="#8d77c9" opacity=".18"/>
-          <path d="M28 72Q17 83 25 96L35 95 39 76M66 75Q82 76 77 93L67 98 60 80" fill="#f7c1ad" stroke="#d88f91" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M34 69Q50 61 67 70L76 100Q51 111 26 100Z" fill="url(#kidDress)" stroke="#f18cb7" stroke-width="2.5"/>
-          <path d="M36 75Q50 83 66 75M33 91Q50 98 70 91" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/>
-          <path d="M32 35Q23 10 49 9Q77 8 76 36L70 55 30 54Z" fill="#79533e" stroke="#5e3c32" stroke-width="2.5"/>
-          <path d="M31 31Q17 39 29 55L37 49M69 30Q84 38 72 55L65 48" fill="#79533e"/>
-          <ellipse cx="50" cy="43" rx="23" ry="25" fill="url(#kidSkin)" stroke="#d88f91" stroke-width="2"/>
-          <path d="M28 35Q30 15 49 17Q68 15 73 34Q62 26 51 28Q39 28 28 35Z" fill="#79533e"/>
-          <ellipse cx="42" cy="44" rx="3.2" ry="4.8" fill="#49364d"/><ellipse cx="59" cy="44" rx="3.2" ry="4.8" fill="#49364d"/><circle cx="43" cy="42" r="1.2" fill="#fff"/><circle cx="60" cy="42" r="1.2" fill="#fff"/>
-          <path d="M46 53Q50 57 55 52" fill="none" stroke="#b85f77" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="35" cy="52" rx="5" ry="2.8" fill="#ff8caf" opacity=".65"/><ellipse cx="65" cy="52" rx="5" ry="2.8" fill="#ff8caf" opacity=".65"/>
-          <path d="M28 72Q17 67 16 58M70 73Q84 68 85 57" fill="none" stroke="#f7c1ad" stroke-width="8" stroke-linecap="round"/><circle cx="15" cy="56" r="6" fill="#ffe0cb"/><circle cx="86" cy="55" r="6" fill="#ffe0cb"/>
-          <path d="M40 100L37 109M61 100L65 109" stroke="#f7c1ad" stroke-width="8" stroke-linecap="round"/><path d="M29 110h12M59 110h13" stroke="#a68bff" stroke-width="7" stroke-linecap="round"/>
-          <path d="M68 16Q76 4 84 14Q80 24 69 22Z" fill="#ff86bb" stroke="#fff" stroke-width="1.5"/><circle cx="79" cy="15" r="2" fill="#fff"/>
-        </svg>
-        <svg class="chibi chibi-cat" viewBox="0 0 100 100" role="img" aria-label="แมวอ้วนสีครีม">
-          <ellipse cx="51" cy="91" rx="29" ry="5" fill="#8d77c9" opacity=".18"/><path d="M28 34L22 10Q21 6 27 11L43 24M59 24L76 10Q81 7 78 17L74 37" fill="#fff0cf" stroke="#d5a9a0" stroke-width="2.5" stroke-linejoin="round"/>
-          <ellipse cx="51" cy="54" rx="31" ry="30" fill="#fff1d8" stroke="#d5a9a0" stroke-width="2.5"/><path d="M28 34Q36 25 47 27L39 36Q33 39 28 34M61 27Q72 25 76 35Q69 39 61 36Z" fill="#f4b6c8"/>
-          <ellipse cx="41" cy="51" rx="3.5" ry="5" fill="#49364d"/><ellipse cx="61" cy="51" rx="3.5" ry="5" fill="#49364d"/><circle cx="42" cy="49" r="1.3" fill="#fff"/><circle cx="62" cy="49" r="1.3" fill="#fff"/>
-          <path d="M48 59Q51 63 54 59L51 57Z" fill="#ed8ca7"/><path d="M51 61Q46 68 41 63M51 61Q56 68 61 63" fill="none" stroke="#9b6978" stroke-width="1.8" stroke-linecap="round"/>
-          <ellipse cx="32" cy="60" rx="5" ry="3" fill="#ff9eb8" opacity=".7"/><ellipse cx="70" cy="60" rx="5" ry="3" fill="#ff9eb8" opacity=".7"/>
-          <path d="M26 60L13 57M27 65L13 67M75 60L88 57M75 65L88 67" stroke="#b99c91" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M27 76Q18 87 30 88Q40 88 38 78M64 78Q68 91 80 85Q85 81 75 75" fill="#fff1d8" stroke="#d5a9a0" stroke-width="2"/><path d="M20 43Q14 38 17 32M79 43Q87 38 84 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-          <path d="M43 27Q51 18 60 27" fill="none" stroke="#d5a9a0" stroke-width="2"/><circle cx="47" cy="25" r="2" fill="#ff94bd"/><circle cx="55" cy="25" r="2" fill="#ff94bd"/>
-        </svg>
-        <svg class="chibi chibi-dog" viewBox="0 0 100 100" role="img" aria-label="ลูกสุนัขสีน้ำตาล">
-          <ellipse cx="50" cy="91" rx="29" ry="5" fill="#8d77c9" opacity=".18"/><path d="M30 33Q9 18 14 47Q17 64 33 60M69 33Q91 17 87 47Q84 64 68 60" fill="#bd8a6a" stroke="#946247" stroke-width="2.5"/>
-          <ellipse cx="50" cy="53" rx="29" ry="31" fill="#e9bb91" stroke="#946247" stroke-width="2.5"/><ellipse cx="50" cy="65" rx="18" ry="14" fill="#fff0d8"/>
-          <ellipse cx="40" cy="50" rx="3.5" ry="5" fill="#49364d"/><ellipse cx="60" cy="50" rx="3.5" ry="5" fill="#49364d"/><circle cx="41" cy="48" r="1.3" fill="#fff"/><circle cx="61" cy="48" r="1.3" fill="#fff"/>
-          <ellipse cx="50" cy="60" rx="5" ry="3.5" fill="#49364d"/><path d="M50 63Q46 69 41 65M50 63Q54 69 59 65" fill="none" stroke="#946247" stroke-width="1.8" stroke-linecap="round"/>
-          <ellipse cx="31" cy="59" rx="5" ry="3" fill="#ff9eb8" opacity=".65"/><ellipse cx="69" cy="59" rx="5" ry="3" fill="#ff9eb8" opacity=".65"/>
-          <path d="M33 78Q25 88 36 89L43 82M67 78Q75 88 64 89L57 82" fill="#e9bb91" stroke="#946247" stroke-width="2"/><path d="M34 29Q42 14 51 27Q61 12 70 29" fill="#946247"/><path d="M50 18l4 6 7 1-5 5 1 7-7-4-6 4 1-7-5-5 7-1z" fill="#ffdf76" stroke="#fff" stroke-width="1.5"/>
-        </svg>
-        <span class="mascot-spark spark-a">✦</span><span class="mascot-spark spark-b">✧</span>
-      </div>
     </header>
 
     <section class="search-panel" aria-label="ค้นหาระบบ">
-      <span class="search-symbol" aria-hidden="true">⌕</span>
+      <span class="search-symbol" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span>
       <input id="searchInput" type="search" placeholder="ค้นหาระบบ เช่น ปพ.6, เยี่ยมบ้าน, ระบบลา..." autocomplete="off">
-      <button id="clearSearch" class="clear-search" aria-label="ล้างคำค้น" hidden>×</button>
-      <kbd>ค้นหา</kbd>
+      <button id="clearSearch" class="clear-search" type="button" aria-label="ล้างคำค้น" hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
     </section>
 
 
@@ -110,13 +109,13 @@
       <div class="es-top">
         <span class="es-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-5h6v5M9 12h.01M15 12h.01M12 9h.01"/></svg></span>
         <div class="es-ttl"><b id="esTitle">บริการ สพป.</b><small id="esSub"></small></div>
-        <button type="button" class="es-all" id="esOpen">ดูทั้งหมด <span aria-hidden="true">›</span></button>
+        <button type="button" class="es-all" id="esOpen">ดูทั้งหมด<svg class="i" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
       </div>
       <div class="es-row" id="esRow"></div>
     </section>
 
     <section class="welcome-row">
-      <div><p class="section-kicker">YOUR WORKSPACE</p><h2>ระบบงานของโรงเรียน</h2><p class="section-desc">เลือกเมนูที่ต้องการ หรือค้นหาจากชื่อระบบ</p></div>
+      <div><p class="section-kicker">Workspace</p><h2>ระบบงานของโรงเรียน</h2><p class="section-desc">เลือกเมนูที่ต้องการ หรือค้นหาจากชื่อระบบ</p></div>
       <div class="total-badge"><span class="total-number" id="totalCount">13</span><span>ระบบงาน</span></div>
     </section>
 
@@ -132,38 +131,38 @@
       <button class="filter-chip" data-filter="ict" hidden>ICT</button>
       <button class="filter-chip" data-filter="community" hidden>ชุมชน</button>
       <button class="filter-chip" data-filter="forms" hidden>แบบฟอร์ม</button>
-      <button class="filter-chip" data-filter="favorite">★ รายการโปรด</button>
+      <button class="filter-chip" data-filter="favorite"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>รายการโปรด</button>
     </nav>
 
     <section class="systems-section">
-      <div class="category-heading"><div><span class="category-marker marker-blue"><svg class="mascot m-star" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6.2 13.2 14.3 1.8-10.5 9.9 2.7 14.2L24 34.9 11.3 42.1 14 27.9 3.5 18l14.3-1.8z" fill="#FFD84D" stroke="#F5B400" stroke-width="2" stroke-linejoin="round"/><circle class="eye" cx="19" cy="24" r="2.1" fill="#3A2B4D"/><circle class="eye" cx="29" cy="24" r="2.1" fill="#3A2B4D"/><path d="M20.6 28.2q3.4 3.4 6.8 0" stroke="#3A2B4D" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="15.4" cy="27.8" r="2.5" fill="#FF8FB0" opacity=".75"/><circle cx="32.6" cy="27.8" r="2.5" fill="#FF8FB0" opacity=".75"/><path d="M38 6l1.2 3 3 1.2-3 1.2L38 14.4l-1.2-3-3-1.2 3-1.2z" fill="#fff" class="spark"/></svg></span><h3>งานกิจการนักเรียนและดูแลช่วยเหลือ</h3></div><span class="category-count">02 ระบบ</span></div>
+      <div class="category-heading"><div><span class="category-marker" style="--c:#0A84FF"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><h3>งานกิจการนักเรียนและดูแลช่วยเหลือ</h3></div><span class="category-count">02 ระบบ</span></div>
       <div class="card-grid" id="studentGrid"></div>
 
-      <div class="category-heading"><div><span class="category-marker marker-purple"><svg class="mascot m-book" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="7" fill="#FF8FC0"/><rect x="8" y="5" width="6" height="38" rx="3" fill="#E4659F"/><rect x="15" y="9" width="21" height="30" rx="4" fill="#fff"/><path d="M31 5v10l3.2-2.2L37.4 15V5z" fill="#FF5C7C"/><circle class="eye" cx="20.9" cy="24" r="2.1" fill="#3A2B4D"/><circle class="eye" cx="30.1" cy="24" r="2.1" fill="#3A2B4D"/><path d="M22.5 28.2q3 3 6 0" stroke="#3A2B4D" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="17.299999999999997" cy="27.8" r="2.5" fill="#FF8FB0" opacity=".75"/><circle cx="33.7" cy="27.8" r="2.5" fill="#FF8FB0" opacity=".75"/><path d="M19 34h13" stroke="#DCD3F5" stroke-width="2" stroke-linecap="round"/></svg></span><h3>งานวิชาการและประเมินผล</h3></div><span class="category-count">08 ระบบ</span></div>
+      <div class="category-heading"><div><span class="category-marker" style="--c:#AF52DE"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span><h3>งานวิชาการและประเมินผล</h3></div><span class="category-count">08 ระบบ</span></div>
       <div class="card-grid" id="academicGrid"></div>
 
-      <div class="category-heading"><div><span class="category-marker marker-teal"><svg class="mascot m-cloud" viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff"><ellipse cx="24" cy="33" rx="18" ry="9"/><circle cx="16" cy="27" r="9"/><circle cx="29" cy="22" r="11.5"/><circle cx="38" cy="31" r="7"/></g><circle class="eye" cx="19" cy="30" r="2.1" fill="#3A2B4D"/><circle class="eye" cx="29" cy="30" r="2.1" fill="#3A2B4D"/><path d="M20.6 34.2q3.4 3.4 6.8 0" stroke="#3A2B4D" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="15.4" cy="33.8" r="2.5" fill="#FF8FB0" opacity=".75"/><circle cx="32.6" cy="33.8" r="2.5" fill="#FF8FB0" opacity=".75"/></svg></span><h3>ระบบสนับสนุนการทำงาน</h3></div><span class="category-count">03 ระบบ</span></div>
+      <div class="category-heading"><div><span class="category-marker" style="--c:#30B0C7"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg></span><h3>ระบบสนับสนุนการทำงาน</h3></div><span class="category-count">03 ระบบ</span></div>
       <div class="card-grid" id="operationsGrid"></div>
 
-      <div class="category-heading" hidden><div><span class="category-marker marker-pink"><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="#FFB4D2"/><circle class="eye" cx="18.5" cy="23" r="2.1" fill="#3A2B4D"/><circle class="eye" cx="29.5" cy="23" r="2.1" fill="#3A2B4D"/><path d="M20 28.6q4 3.8 8 0" stroke="#3A2B4D" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="14.4" cy="27.6" r="2.5" fill="#FF8FB0" opacity=".75"/><circle cx="33.6" cy="27.6" r="2.5" fill="#FF8FB0" opacity=".75"/></svg></span><h3>งานบุคคล</h3></div><span class="category-count">00 ระบบ</span></div>
+      <div class="category-heading" hidden><div><span class="category-marker" style="--c:#FF2D55"><svg class="i" aria-hidden="true"><use href="#i-idcard"/></svg></span><h3>งานบุคคล</h3></div><span class="category-count">00 ระบบ</span></div>
       <div class="card-grid" id="dept_hrGrid" hidden></div>
 
-      <div class="category-heading" hidden><div><span class="category-marker marker-pink"><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="#9FE3C3"/><circle class="eye" cx="18.5" cy="23" r="2.1" fill="#3A2B4D"/><circle class="eye" cx="29.5" cy="23" r="2.1" fill="#3A2B4D"/><path d="M20 28.6q4 3.8 8 0" stroke="#3A2B4D" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="14.4" cy="27.6" r="2.5" fill="#FF8FB0" opacity=".75"/><circle cx="33.6" cy="27.6" r="2.5" fill="#FF8FB0" opacity=".75"/></svg></span><h3>งานงบประมาณและพัสดุ</h3></div><span class="category-count">00 ระบบ</span></div>
+      <div class="category-heading" hidden><div><span class="category-marker" style="--c:#34C759"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg></span><h3>งานงบประมาณและพัสดุ</h3></div><span class="category-count">00 ระบบ</span></div>
       <div class="card-grid" id="dept_budgetGrid" hidden></div>
 
-      <div class="category-heading" hidden><div><span class="category-marker marker-pink"><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="#FFD58A"/><circle class="eye" cx="18.5" cy="23" r="2.1" fill="#3A2B4D"/><circle class="eye" cx="29.5" cy="23" r="2.1" fill="#3A2B4D"/><path d="M20 28.6q4 3.8 8 0" stroke="#3A2B4D" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="14.4" cy="27.6" r="2.5" fill="#FF8FB0" opacity=".75"/><circle cx="33.6" cy="27.6" r="2.5" fill="#FF8FB0" opacity=".75"/></svg></span><h3>งานบริหารทั่วไป</h3></div><span class="category-count">00 ระบบ</span></div>
+      <div class="category-heading" hidden><div><span class="category-marker" style="--c:#FF9500"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg></span><h3>งานบริหารทั่วไป</h3></div><span class="category-count">00 ระบบ</span></div>
       <div class="card-grid" id="dept_generalGrid" hidden></div>
 
-      <div class="category-heading" hidden><div><span class="category-marker marker-pink"><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="#B9A7FF"/><circle class="eye" cx="18.5" cy="23" r="2.1" fill="#3A2B4D"/><circle class="eye" cx="29.5" cy="23" r="2.1" fill="#3A2B4D"/><path d="M20 28.6q4 3.8 8 0" stroke="#3A2B4D" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="14.4" cy="27.6" r="2.5" fill="#FF8FB0" opacity=".75"/><circle cx="33.6" cy="27.6" r="2.5" fill="#FF8FB0" opacity=".75"/></svg></span><h3>งานสารบรรณและเอกสาร</h3></div><span class="category-count">00 ระบบ</span></div>
+      <div class="category-heading" hidden><div><span class="category-marker" style="--c:#5856D6"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg></span><h3>งานสารบรรณและเอกสาร</h3></div><span class="category-count">00 ระบบ</span></div>
       <div class="card-grid" id="docsGrid" hidden></div>
 
-      <div class="category-heading" hidden><div><span class="category-marker marker-pink"><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="#9AD1FF"/><circle class="eye" cx="18.5" cy="23" r="2.1" fill="#3A2B4D"/><circle class="eye" cx="29.5" cy="23" r="2.1" fill="#3A2B4D"/><path d="M20 28.6q4 3.8 8 0" stroke="#3A2B4D" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="14.4" cy="27.6" r="2.5" fill="#FF8FB0" opacity=".75"/><circle cx="33.6" cy="27.6" r="2.5" fill="#FF8FB0" opacity=".75"/></svg></span><h3>งานเทคโนโลยีและสารสนเทศ</h3></div><span class="category-count">00 ระบบ</span></div>
+      <div class="category-heading" hidden><div><span class="category-marker" style="--c:#007AFF"><svg class="i" aria-hidden="true"><use href="#i-laptop"/></svg></span><h3>งานเทคโนโลยีและสารสนเทศ</h3></div><span class="category-count">00 ระบบ</span></div>
       <div class="card-grid" id="ictGrid" hidden></div>
 
-      <div class="category-heading" hidden><div><span class="category-marker marker-pink"><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="#FFC2A1"/><circle class="eye" cx="18.5" cy="23" r="2.1" fill="#3A2B4D"/><circle class="eye" cx="29.5" cy="23" r="2.1" fill="#3A2B4D"/><path d="M20 28.6q4 3.8 8 0" stroke="#3A2B4D" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="14.4" cy="27.6" r="2.5" fill="#FF8FB0" opacity=".75"/><circle cx="33.6" cy="27.6" r="2.5" fill="#FF8FB0" opacity=".75"/></svg></span><h3>งานกิจกรรมและความสัมพันธ์ชุมชน</h3></div><span class="category-count">00 ระบบ</span></div>
+      <div class="category-heading" hidden><div><span class="category-marker" style="--c:#FF3B30"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span><h3>งานกิจกรรมและความสัมพันธ์ชุมชน</h3></div><span class="category-count">00 ระบบ</span></div>
       <div class="card-grid" id="communityGrid" hidden></div>
 
-      <div class="category-heading" hidden><div><span class="category-marker marker-pink"><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="17" fill="#C6E48B"/><circle class="eye" cx="18.5" cy="23" r="2.1" fill="#3A2B4D"/><circle class="eye" cx="29.5" cy="23" r="2.1" fill="#3A2B4D"/><path d="M20 28.6q4 3.8 8 0" stroke="#3A2B4D" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="14.4" cy="27.6" r="2.5" fill="#FF8FB0" opacity=".75"/><circle cx="33.6" cy="27.6" r="2.5" fill="#FF8FB0" opacity=".75"/></svg></span><h3>แบบฟอร์ม คู่มือ และดาวน์โหลด</h3></div><span class="category-count">00 ระบบ</span></div>
+      <div class="category-heading" hidden><div><span class="category-marker" style="--c:#8E8E93"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg></span><h3>แบบฟอร์ม คู่มือ และดาวน์โหลด</h3></div><span class="category-count">00 ระบบ</span></div>
       <div class="card-grid" id="formsGrid" hidden></div>
 
 
@@ -171,10 +170,10 @@
 
 
 
-      <div id="emptyState" class="empty-state" hidden><div class="empty-icon"><svg class="mascot m-cloud big" viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff"><ellipse cx="24" cy="33" rx="18" ry="9"/><circle cx="16" cy="27" r="9"/><circle cx="29" cy="22" r="11.5"/><circle cx="38" cy="31" r="7"/></g><circle class="eye" cx="19" cy="30" r="2.1" fill="#3A2B4D"/><circle class="eye" cx="29" cy="30" r="2.1" fill="#3A2B4D"/><path d="M20.6 34.2q3.4 3.4 6.8 0" stroke="#3A2B4D" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="15.4" cy="33.8" r="2.5" fill="#FF8FB0" opacity=".75"/><circle cx="32.6" cy="33.8" r="2.5" fill="#FF8FB0" opacity=".75"/></svg></div><h3>ไม่พบระบบที่ค้นหา</h3><p>ลองใช้คำค้นอื่น หรือเลือกหมวดหมู่ “ทั้งหมด”</p><button id="resetFilters">แสดงระบบทั้งหมด</button></div>
+      <div id="emptyState" class="empty-state" hidden><div class="empty-icon"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></div><h3>ไม่พบระบบที่ค้นหา</h3><p>ลองใช้คำค้นอื่น หรือเลือกหมวดหมู่ “ทั้งหมด”</p><button id="resetFilters">แสดงระบบทั้งหมด</button></div>
     </section>
 
-    <footer class="footer">
+    <footer class="footer" id="siteFooter">
       <div class="footer-brand"><img class="footer-logo" src="./icons/logo.png" alt=""><div><strong>โรงเรียนบ้านไร่</strong><small>BAN RAI SCHOOL HUB</small></div></div>
       <p>ศูนย์รวมทางลัดระบบงานดิจิทัลเพื่อการทำงานที่สะดวกขึ้น</p>
       <span class="footer-note">อัปเดตปุ่มได้ที่เมนูตั้งค่า</span>
@@ -182,16 +181,16 @@
   </main>
 
   <nav class="bottom-nav" aria-label="เมนูลัด">
-    <a href="#top" id="homeNav" class="bottom-item selected"><span class="nav-icon">⌂</span><span>หน้าหลัก</span></a>
-    <button class="bottom-item" id="favoritesNav"><span class="nav-icon">☆</span><span>รายการโปรด</span></button>
-    <button class="bottom-fab" id="searchFab" aria-label="ค้นหาระบบ"><span>⌕</span></button>
-    <button class="bottom-item" id="settingsNav" type="button"><span class="nav-icon">⚙</span><span>ตั้งค่า</span></button>
-    <a href="#footer" id="infoNav" class="bottom-item"><span class="nav-icon">ⓘ</span><span>เกี่ยวกับ</span></a>
+    <a href="#top" id="homeNav" class="bottom-item selected"><span class="nav-icon"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></span><span>หน้าหลัก</span></a>
+    <button class="bottom-item" id="favoritesNav" type="button"><span class="nav-icon"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><span>รายการโปรด</span></button>
+    <button class="bottom-fab" id="searchFab" type="button" aria-label="เมนูด่วน"><span><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span></button>
+    <button class="bottom-item" id="settingsNav" type="button"><span class="nav-icon"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></span><span>ตั้งค่า</span></button>
+    <a href="#siteFooter" id="infoNav" class="bottom-item"><span class="nav-icon"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></span><span>เกี่ยวกับ</span></a>
   </nav>
   <div class="quick-scrim" id="quickScrim" hidden></div>
   <div class="quick-menu" id="quickMenu" role="menu" aria-label="เมนูด่วน" hidden></div>
   <button class="install-fab" id="installFab" type="button" aria-label="ติดตั้งแอป" title="ติดตั้งแอปไว้บนหน้าจอ">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M12 7.5v6M9.3 11l2.7 2.8 2.7-2.8M10.5 18h3"/></svg>
+    <svg class="i" aria-hidden="true"><use href="#i-install"/></svg>
     <span class="fab-label">ติดตั้งแอป</span>
   </button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -199,41 +198,41 @@
   <dialog id="esDialog" class="es-dialog" aria-label="บริการ สพป.">
     <div class="es-grab" aria-hidden="true"></div>
     <div class="es-head">
-      <div><p class="section-kicker">E-SERVICE</p><h2 id="esDlgTitle">บริการ สพป.</h2><small id="esDlgSub"></small></div>
-      <div class="es-head-act"><button type="button" class="es-circle" id="esManage" aria-label="จัดการลิงก์" title="จัดการลิงก์">⚙</button><button type="button" class="dialog-close" id="esClose" aria-label="ปิด">×</button></div>
+      <div><p class="section-kicker">E-Service</p><h2 id="esDlgTitle">บริการ สพป.</h2><small id="esDlgSub"></small></div>
+      <div class="es-head-act"><button type="button" class="es-circle" id="esManage" aria-label="จัดการลิงก์" title="จัดการลิงก์"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button><button type="button" class="dialog-close" id="esClose" aria-label="ปิด"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     </div>
-    <label class="es-search"><span aria-hidden="true">⌕</span><input id="esSearch" type="search" placeholder="ค้นหา เช่น เงินเดือน, จองรถ, DMC..." autocomplete="off"></label>
+    <label class="es-search"><span aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span><input id="esSearch" type="search" placeholder="ค้นหา เช่น เงินเดือน, จองรถ, DMC..." autocomplete="off"></label>
     <div class="es-chips" id="esChips"></div>
-    <div class="es-pinbar" id="esPinBar" hidden><span>📌 ทางลัดของคุณ — จำไว้ในเครื่องนี้</span><button type="button" id="esPinReset">↺ ใช้ตามส่วนกลาง</button></div>
+    <div class="es-pinbar" id="esPinBar" hidden><span><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>ทางลัดของคุณ — จำไว้ในเครื่องนี้</span><button type="button" id="esPinReset"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>ใช้ตามส่วนกลาง</button></div>
     <div class="es-body" id="esBody"></div>
   </dialog>
 
   <dialog id="settingsDialog" class="settings-dialog">
-    <div class="st-head"><div><p class="section-kicker">SETTINGS</p><h2 id="stTitle">ตั้งค่า</h2></div><button class="dialog-close" id="stClose" type="button" aria-label="ปิด">×</button></div>
+    <div class="st-head"><div><p class="section-kicker">Settings</p><h2 id="stTitle">ตั้งค่า</h2></div><button class="dialog-close" id="stClose" type="button" aria-label="ปิด"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 
-    <div class="st-tabs" id="stTabs" role="tablist"><button type="button" role="tab" data-tab="theme"><i>🎨</i>หน้าตา</button><button type="button" role="tab" data-tab="manage"><i>🧩</i>ปุ่มระบบ</button><button type="button" role="tab" data-tab="es"><i>🏛</i>บริการ สพป.</button><button type="button" role="tab" data-tab="quick"><i>⚡</i>เมนูด่วน</button></div>
+    <div class="st-tabs" id="stTabs" role="tablist"><button type="button" role="tab" data-tab="theme"><i><svg class="i" aria-hidden="true"><use href="#i-palette"/></svg></i>หน้าตา</button><button type="button" role="tab" data-tab="manage"><i><svg class="i" aria-hidden="true"><use href="#i-apps"/></svg></i>ปุ่มระบบ</button><button type="button" role="tab" data-tab="es"><i><svg class="i" aria-hidden="true"><use href="#i-building"/></svg></i>บริการ สพป.</button><button type="button" role="tab" data-tab="quick"><i><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></i>เมนูด่วน</button></div>
 
     <section id="vTheme" hidden>
       <div class="th-scope">
-        <div class="seg th-mode" id="thMode" role="group" aria-label="ขอบเขตหน้าตา"><button type="button" data-mode="online"><b>🌐 ส่วนกลาง</b><small>ทุกคนเห็นเหมือนกัน</small></button><button type="button" data-mode="local"><b>📱 ของฉัน</b><small>เฉพาะเครื่องนี้</small></button></div>
+        <div class="seg th-mode" id="thMode" role="group" aria-label="ขอบเขตหน้าตา"><button type="button" data-mode="online"><b><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>ส่วนกลาง</b><small>ทุกคนเห็นเหมือนกัน</small></button><button type="button" data-mode="local"><b><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>ของฉัน</b><small>เฉพาะเครื่องนี้</small></button></div>
         <p class="th-note" id="thNote"></p>
-        <div class="th-actions"><button type="button" class="st-btn ghost" id="thAdminBtn" hidden>🔑 ผู้ดูแล: แก้หน้าตาส่วนกลาง</button><button type="button" class="st-btn ghost" id="thCopyBtn" hidden>คัดลอกจากส่วนกลางมาเป็นของฉัน</button></div>
+        <div class="th-actions"><button type="button" class="st-btn ghost" id="thAdminBtn" hidden><svg class="i" aria-hidden="true"><use href="#i-key"/></svg>ผู้ดูแล: แก้หน้าตาส่วนกลาง</button><button type="button" class="st-btn ghost" id="thCopyBtn" hidden>คัดลอกจากส่วนกลางมาเป็นของฉัน</button></div>
       </div>
-      <div class="form-preview theme-prev-box"><span class="form-hint">ตัวอย่างสด — เปลี่ยนแล้วเห็นทันที</span><div class="theme-preview" id="themePreview" aria-hidden="true"></div></div>
+      <div class="form-preview theme-prev-box"><span class="form-hint">ตัวอย่างสด</span><div class="theme-preview" id="themePreview" aria-hidden="true"></div></div>
       <div id="thBody">
       <details class="st-sec" open>
-        <summary><span class="sec-ic" style="--c:#F59E0B">⚡</span><span class="sec-tt"><b>ชุดสำเร็จรูป</b><small data-sum="preset">แตะครั้งเดียวเปลี่ยนทั้งหน้าตา</small></span><i class="sec-chev" aria-hidden="true"></i></summary>
+        <summary><span class="sec-ic" style="--c:#F59E0B"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="sec-tt"><b>ชุดสำเร็จรูป</b><small data-sum="preset">แตะครั้งเดียวเปลี่ยนทั้งหน้าตา</small></span><i class="sec-chev" aria-hidden="true"></i></summary>
         <div class="sec-body">
           <div class="preset-row" id="presetRow"></div>
         </div>
       </details>
       <details class="st-sec">
-        <summary><span class="sec-ic" style="--c:#0EA5E9">🖼</span><span class="sec-tt"><b>แบนเนอร์</b><small data-sum="banner"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
+        <summary><span class="sec-ic" style="--c:#0EA5E9"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span><span class="sec-tt"><b>แบนเนอร์</b><small data-sum="banner"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
         <div class="sec-body">
           <div class="bn-box"><div class="bn-layer" id="bnStage" aria-hidden="true"><i></i></div><span class="bn-empty">ยังไม่มีรูปแบนเนอร์</span><span class="bn-hint">ลากเพื่อเลื่อนรูป</span></div>
           <p class="bn-msg" id="bnMsg" hidden></p>
           <div class="st-field mt"><span>ลิงก์รูป</span><input type="text" id="bnUrl" class="bn-url" autocomplete="off" spellcheck="false" inputmode="url"></div>
-          <div class="th-actions" id="bnUploadRow"><label class="st-btn ghost bn-up">📷 อัปโหลดจากเครื่อง<input type="file" id="bnFile" accept="image/jpeg,image/png,image/webp" hidden></label></div>
+          <div class="th-actions" id="bnUploadRow"><label class="st-btn ghost bn-up"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>อัปโหลดจากเครื่อง<input type="file" id="bnFile" accept="image/jpeg,image/png,image/webp" hidden></label></div>
           <p class="st-hint" id="bnUpNote" hidden>แบนเนอร์ส่วนกลางต้องใช้ “ลิงก์รูป” (https://… หรือไฟล์ในเว็บ เช่น banners/hero.jpg ที่อัปโหลดไว้ใน GitHub ของเว็บ) — อัปโหลดจากเครื่องใช้ได้เฉพาะโหมด “ของฉัน”</p>
           <div id="bnCtl">
             <label class="bn-sl"><span>ซูม</span><input type="range" id="bnZoom" min="100" max="300" step="1"><em id="bnZoomV"></em></label>
@@ -247,28 +246,28 @@
         </div>
       </details>
       <details class="st-sec">
-        <summary><span class="sec-ic" style="--c:#14B8A6">🧩</span><span class="sec-tt"><b>ส่วนหัว: ข้อความ/โลโก้/ตัวการ์ตูน</b><small data-sum="hero"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
+        <summary><span class="sec-ic" style="--c:#14B8A6"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="sec-tt"><b>ส่วนหัว: โลโก้และข้อความ</b><small data-sum="hero"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
         <div class="sec-body">
-          <p class="st-hint">ซ่อน หรือเลื่อนตำแหน่ง/ปรับขนาด เพื่อไม่ให้บังรูปแบนเนอร์ • แตะค้างที่แถบเลื่อน หน้าต่างนี้จะโปร่งให้เห็นส่วนหัวจริงขณะปรับ (ปุ่มตั้งค่า ⚙ แสดงเสมอ)</p>
+          <p class="st-hint">ซ่อน หรือเลื่อนตำแหน่ง/ปรับขนาด เพื่อไม่ให้บังรูปแบนเนอร์ • แตะค้างที่แถบเลื่อน หน้าต่างนี้จะโปร่งให้เห็นส่วนหัวจริงขณะปรับ (ปุ่มตั้งค่าแสดงเสมอ)</p>
           <div id="hdBox"></div>
         </div>
       </details>
       <details class="st-sec">
-        <summary><span class="sec-ic" style="--c:#8B5CF6">🎭</span><span class="sec-tt"><b>ธีมสี</b><small data-sum="skin"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
+        <summary><span class="sec-ic" style="--c:#8B5CF6"><svg class="i" aria-hidden="true"><use href="#i-contrast"/></svg></span><span class="sec-tt"><b>ธีมสี</b><small data-sum="skin"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
         <div class="sec-body">
           <div class="opt-grid" data-key="skin" id="skinGrid"></div>
           <div class="st-field mt"><span>สีของปุ่มระบบ</span><div class="seg" data-key="accent"><button type="button" data-v="own">ตามสีแต่ละปุ่ม</button><button type="button" data-v="theme">ไล่เฉดตามธีม</button></div></div>
         </div>
       </details>
       <details class="st-sec">
-        <summary><span class="sec-ic" style="--c:#0A84FF">🧩</span><span class="sec-tt"><b>รูปแบบปุ่ม</b><small data-sum="layout"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
+        <summary><span class="sec-ic" style="--c:#0A84FF"><svg class="i" aria-hidden="true"><use href="#i-layout"/></svg></span><span class="sec-tt"><b>รูปแบบปุ่ม</b><small data-sum="layout"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
         <div class="sec-body">
           <div class="opt-grid" data-key="layout" id="layoutGrid"></div>
           <p class="st-hint">“กริดไอโฟน” แสดงเป็นไอคอนแอปเรียงกันเหมือนหน้าจอโฮม • “กระเบื้องสี” จะใช้ไอคอนกระจกขาวบนพื้นสีเต็ม</p>
         </div>
       </details>
       <details class="st-sec">
-        <summary><span class="sec-ic" style="--c:#EC4899">✨</span><span class="sec-tt"><b>สไตล์ไอคอน</b><small data-sum="ics"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
+        <summary><span class="sec-ic" style="--c:#EC4899"><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg></span><span class="sec-tt"><b>สไตล์ไอคอน</b><small data-sum="ics"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
         <div class="sec-body">
           <div class="opt-grid" data-key="ics" id="icsGrid"></div>
           <div class="st-field mt"><span>รูปทรงไอคอน</span><div class="opt-grid small" data-key="shape" id="shapeGrid"></div></div>
@@ -277,18 +276,18 @@
         </div>
       </details>
       <details class="st-sec">
-        <summary><span class="sec-ic" style="--c:#14B8A6">🃏</span><span class="sec-tt"><b>การ์ดสีพาสเทล</b><small data-sum="cards"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
+        <summary><span class="sec-ic" style="--c:#14B8A6"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg></span><span class="sec-tt"><b>สไตล์การ์ด</b><small data-sum="cards"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
         <div class="sec-body">
-          <div class="st-field"><span>สไตล์การ์ด</span><div class="seg" data-key="cards"><button type="button" data-v="pastel">พาสเทลน่ารัก</button><button type="button" data-v="plain">ขาวเรียบ</button></div></div>
+          <div class="st-field"><span>สไตล์การ์ด</span><div class="seg" data-key="cards"><button type="button" data-v="plain">ขาวเรียบ (iOS)</button><button type="button" data-v="pastel">ไล่สีอ่อน</button></div></div>
           <div id="cardOpts">
             <div class="st-field"><span>ความเข้มของสี</span><div class="seg" data-key="tint"><button type="button" data-v="soft">อ่อนมาก</button><button type="button" data-v="mid">พาสเทล</button><button type="button" data-v="vivid">สดขึ้น</button></div></div>
             <div class="st-field"><span>เทกเจอร์บนการ์ด</span><div class="seg" data-key="tex"><button type="button" data-v="none">ไม่มี</button><button type="button" data-v="dots"><i class="tex-sw tx-dots"></i>จุดโพลก้า</button><button type="button" data-v="grain"><i class="tex-sw tx-grain"></i>เม็ดกระดาษ</button><button type="button" data-v="gingham"><i class="tex-sw tx-gingham"></i>ตารางกิงแฮม</button><button type="button" data-v="linen"><i class="tex-sw tx-linen"></i>ลายผ้า</button></div></div>
           </div>
-          <p class="st-hint">สีของแต่ละการ์ดตั้งได้ที่แท็บ “ปุ่มระบบ” → ✎ แก้ไข → เลือกสี</p>
+          <p class="st-hint">สีของแต่ละการ์ดตั้งได้ที่แท็บ “ปุ่มระบบ” › แก้ไข › เลือกสี</p>
         </div>
       </details>
       <details class="st-sec">
-        <summary><span class="sec-ic" style="--c:#F97316">🏮</span><span class="sec-tt"><b>โคมลอยในแบนเนอร์</b><small data-sum="lantern"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
+        <summary><span class="sec-ic" style="--c:#F97316"><svg class="i" aria-hidden="true"><use href="#i-lamp"/></svg></span><span class="sec-tt"><b>โคมลอยในแบนเนอร์</b><small data-sum="lantern"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
         <div class="sec-body">
           <div class="st-field"><span>โคมลอย</span><div class="seg" data-key="lantern"><button type="button" data-v="on">เปิด</button><button type="button" data-v="off">ปิด</button></div></div>
           <div id="lanternOpts">
@@ -298,10 +297,10 @@
         </div>
       </details>
       <details class="st-sec">
-        <summary><span class="sec-ic" style="--c:#64748B">🎬</span><span class="sec-tt"><b>การเคลื่อนไหว</b><small data-sum="motion"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
+        <summary><span class="sec-ic" style="--c:#64748B"><svg class="i" aria-hidden="true"><use href="#i-wind"/></svg></span><span class="sec-tt"><b>การเคลื่อนไหว</b><small data-sum="motion"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
         <div class="sec-body">
           <div class="seg" data-key="motion"><button type="button" data-v="on">ปกติ</button><button type="button" data-v="calm">ลดเอฟเฟกต์ (เครื่องช้า/ประหยัดแบต)</button></div>
-          <p class="st-hint">โหมด “ของฉัน” จำไว้เฉพาะเครื่อง/เบราว์เซอร์นี้ • โหมด “ส่วนกลาง” ผู้ดูแลเป็นผู้ตั้ง • เลือก “คลาสสิก (เดิม)” หรือกด “คืนค่าเริ่มต้น” เพื่อกลับแบบเดิมได้ตลอด</p>
+          <p class="st-hint">โหมด “ของฉัน” จำไว้เฉพาะเครื่อง/เบราว์เซอร์นี้ • โหมด “ส่วนกลาง” ผู้ดูแลเป็นผู้ตั้ง • กด “คืนค่าเริ่มต้น” เพื่อกลับเป็นหน้าตามาตรฐานได้ตลอด</p>
         </div>
       </details>
       </div>
@@ -312,19 +311,19 @@
     <section id="vEs" hidden>
       <div class="st-notice" id="esNotice" hidden></div>
       <details class="st-sec" open>
-        <summary><span class="sec-ic" style="--c:#0A84FF">🏛</span><span class="sec-tt"><b>การแสดงผลหน้าแรก</b><small>การ์ดบริการ สพป. และทางลัด</small></span><i class="sec-chev" aria-hidden="true"></i></summary>
+        <summary><span class="sec-ic" style="--c:#0A84FF"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg></span><span class="sec-tt"><b>การแสดงผลหน้าแรก</b><small>การ์ดบริการ สพป. และทางลัด</small></span><i class="sec-chev" aria-hidden="true"></i></summary>
         <div class="sec-body">
           <div class="st-field"><span>การ์ดบริการ สพป. บนหน้าแรก</span><div class="seg" id="esShowSeg"><button type="button" data-v="1">แสดง</button><button type="button" data-v="0">ซ่อน</button></div></div>
           <label class="st-field"><span>ชื่อหัวข้อ</span><input id="esTitleInput" maxlength="60" placeholder="บริการ สพป.เชียงใหม่ เขต 5"></label>
-          <p class="st-hint">ปักหมุด 📌 ที่ลิงก์ด้านล่าง เพื่อให้ขึ้นเป็นทางลัดไอคอนบนหน้าแรก (เลื่อนซ้าย-ขวาได้)</p>
+          <p class="st-hint">ปักหมุดที่ลิงก์ด้านล่าง เพื่อให้ขึ้นเป็นทางลัดไอคอนบนหน้าแรก (เลื่อนซ้าย-ขวาได้)</p>
         </div>
       </details>
 
-      <div class="st-toolbar es-tools"><button class="st-btn primary" id="esAddLink" type="button">＋ เพิ่มลิงก์</button><button class="st-btn ghost" id="esAddCat" type="button">＋ เพิ่มหมวด</button></div>
+      <div class="st-toolbar es-tools"><button class="st-btn primary" id="esAddLink" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>เพิ่มลิงก์</button><button class="st-btn ghost" id="esAddCat" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>เพิ่มหมวด</button></div>
       <div id="esMgList"></div>
 
       <details class="st-sec">
-        <summary><span class="sec-ic" style="--c:#64748B">💾</span><span class="sec-tt"><b>สำรอง / ย้ายเครื่อง / รีเซ็ต</b><small>ส่งออก นำเข้า และคืนค่าเริ่มต้น</small></span><i class="sec-chev" aria-hidden="true"></i></summary>
+        <summary><span class="sec-ic" style="--c:#64748B"><svg class="i" aria-hidden="true"><use href="#i-archive"/></svg></span><span class="sec-tt"><b>สำรอง / ย้ายเครื่อง / รีเซ็ต</b><small>ส่งออก นำเข้า และคืนค่าเริ่มต้น</small></span><i class="sec-chev" aria-hidden="true"></i></summary>
         <div class="sec-body">
           <label class="st-field"><span>ข้อมูล (JSON)</span><textarea id="esJson" rows="5" spellcheck="false" placeholder="กด “คัดลอก” เพื่อส่งออก หรือวางข้อมูลที่นี่แล้วกด “นำเข้า”"></textarea></label>
           <div class="st-toolbar">
@@ -337,12 +336,12 @@
         </div>
       </details>
 
-      <div class="st-savebar"><span class="es-auto" id="esAuto">✓ บันทึกอัตโนมัติในเครื่องนี้</span><span id="esDirtyNote" hidden></span><button class="st-btn ghost" id="esDone" type="button">ปิด</button><button class="st-btn primary" id="esSaveOnline" type="button" hidden>บันทึกขึ้นออนไลน์</button></div>
+      <div class="st-savebar"><span class="es-auto" id="esAuto"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>บันทึกอัตโนมัติในเครื่องนี้</span><span id="esDirtyNote" hidden></span><button class="st-btn ghost" id="esDone" type="button">ปิด</button><button class="st-btn primary" id="esSaveOnline" type="button" hidden>บันทึกขึ้นออนไลน์</button></div>
     </section>
 
     <section id="vQuick" hidden>
       <details class="st-sec" open>
-        <summary><span class="sec-ic" style="--c:#F59E0B">⚡</span><span class="sec-tt"><b>เมนูด่วนบนมือถือ</b><small>กดปุ่มแว่นขยายด้านล่างแล้วจะมีปุ่มลัดเด้งขึ้นมา 3 ปุ่ม</small></span><i class="sec-chev" aria-hidden="true"></i></summary>
+        <summary><span class="sec-ic" style="--c:#F59E0B"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="sec-tt"><b>เมนูด่วนบนมือถือ</b><small>กดปุ่มแว่นขยายด้านล่างแล้วจะมีปุ่มลัดเด้งขึ้นมา 3 ปุ่ม</small></span><i class="sec-chev" aria-hidden="true"></i></summary>
         <div class="sec-body">
           <div class="quick-prev" id="quickPrev" aria-hidden="true"></div>
           <label class="st-field"><span>ปุ่มที่ 1 (ซ้าย)</span><select id="quickSel0"></select></label>
@@ -365,7 +364,7 @@
             <label class="st-field"><span>หมวดหมู่</span><select id="esfCat"></select></label>
           </div>
           <label class="st-field"><span>คำอธิบาย (ไม่ใส่ก็ได้ — จะแสดงชื่อเว็บแทน)</span><input id="esfDesc" maxlength="120" placeholder="เช่น ดูสลิปเงินเดือน"></label>
-          <label class="es-check"><input type="checkbox" id="esfPin"><span>📌 ปักหมุดเป็นทางลัดบนหน้าแรก</span></label>
+          <label class="es-check"><input type="checkbox" id="esfPin"><span>ปักหมุดเป็นทางลัดบนหน้าแรก</span></label>
         </div>
         <div class="st-field"><span>ไอคอน</span><div class="icon-picker" id="esIconPicker"></div></div>
         <div class="st-field"><span>สี</span><div class="color-picker"><div id="esColorPicker"></div><label class="color-custom" title="เลือกสีเอง"><input type="color" id="esfColorCustom" value="#8B5CF6"><i>เลือกเอง</i></label></div></div>
@@ -395,7 +394,7 @@
 
     <section id="vList" hidden>
       <div class="st-notice" id="stNotice" hidden>ยังไม่มีข้อมูลออนไลน์ — กด “บันทึกขึ้นออนไลน์” ครั้งแรกเพื่อส่งรายการเริ่มต้นขึ้นชีต จากนั้นแก้ไขได้ตามต้องการ</div>
-      <div class="st-toolbar"><button class="st-btn primary" id="addBtn" type="button">＋ เพิ่มปุ่มใหม่</button><button class="st-btn ghost" id="resetDefaultsBtn" type="button">รีเซ็ตเป็นค่าเริ่มต้น</button></div>
+      <div class="st-toolbar"><button class="st-btn primary" id="addBtn" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>เพิ่มปุ่มใหม่</button><button class="st-btn ghost" id="resetDefaultsBtn" type="button">รีเซ็ตเป็นค่าเริ่มต้น</button></div>
       <div id="mgList"></div>
       <div class="st-savebar"><span id="dirtyNote"></span><button class="st-btn primary" id="saveOnlineBtn" type="button" disabled>บันทึกขึ้นออนไลน์</button></div>
     </section>
@@ -419,18 +418,18 @@
   </dialog>
 
   <dialog id="installDialog" class="install-dialog">
-    <form method="dialog"><button class="dialog-close" aria-label="ปิด">×</button></form>
-    <img class="dialog-logo" src="./icons/logo.png" alt=""><p class="section-kicker">INSTALL SCHOOL HUB</p><h2>เพิ่มไว้บนหน้าจอหลัก</h2>
+    <form method="dialog"><button class="dialog-close" aria-label="ปิด"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+    <img class="dialog-logo" src="./icons/logo.png" alt=""><p class="section-kicker">Install School Hub</p><h2>เพิ่มไว้บนหน้าจอหลัก</h2>
     <div class="install-instructions">
-      <div><span>01</span><p><strong>Android / Chrome</strong><br>กดเมนู ⋮ ของเบราว์เซอร์ แล้วเลือก “ติดตั้งแอป” หรือ “เพิ่มลงในหน้าจอหลัก”</p></div>
-      <div><span>02</span><p><strong>iPhone / iPad</strong><br>เปิดด้วย Safari กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”</p></div>
-      <div><span>03</span><p><strong>คอมพิวเตอร์</strong><br>ใช้ Chrome หรือ Edge แล้วเลือกไอคอนติดตั้งที่แถบที่อยู่ หากเบราว์เซอร์รองรับ</p></div>
+      <div><span><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><p><strong>Android / Chrome</strong><br>กดเมนู ⋮ ของเบราว์เซอร์ แล้วเลือก “ติดตั้งแอป” หรือ “เพิ่มลงในหน้าจอหลัก”</p></div>
+      <div><span><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><p><strong>iPhone / iPad</strong><br>เปิดด้วย Safari กดปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”</p></div>
+      <div><span><svg class="i" aria-hidden="true"><use href="#i-laptop"/></svg></span><p><strong>คอมพิวเตอร์</strong><br>ใช้ Chrome หรือ Edge แล้วเลือกไอคอนติดตั้งที่แถบที่อยู่ หากเบราว์เซอร์รองรับ</p></div>
     </div>
     <p class="dialog-note">ต้องเปิดเว็บผ่าน HTTPS และติดตั้งไฟล์ PWA บนโฮสต์ก่อน เมนูอาจแตกต่างกันตามอุปกรณ์</p>
     <button class="dialog-done" id="dialogDone">เข้าใจแล้ว</button>
   </dialog>
   <script src="./config.js"></script>
   <script src="./eservice-data.js"></script>
-  <script src="./app.js?v=es2"></script>
+  <script src="./app.js?v=ios1"></script>
 </body>
 </html>

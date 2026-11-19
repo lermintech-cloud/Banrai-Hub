@@ -1,32 +1,32 @@
 /* =========================================================
    BAN RAI SCHOOL HUB — THEME PACK
    ธีมสี • รูปแบบปุ่ม • สไตล์ไอคอน • รูปทรง/ขนาด/ความหนา
-   ไฟล์นี้โหลดต่อจาก style.css — ค่าเริ่มต้น (คลาสสิก/เดิม) ไม่ถูกแตะต้อง
-   ตั้งค่าได้ที่ ตั้งค่า → 🎨 หน้าตา (จำไว้เฉพาะเครื่องนั้น)
+   style.css ใช้ตัวแปร --sk-* ทั้งหมด ธีมแต่ละแบบจึงเปลี่ยนแค่ค่าตัวแปร
+   ค่าเริ่มต้น (classic) = iOS สว่าง • ตั้งค่าได้ที่ ตั้งค่า › หน้าตา
    ========================================================= */
 
 /* ---------- 1) ตัวแปรสีของธีม (ค่าเริ่มต้น = คลาสสิกเดิม) ---------- */
 :root,.skin-pv[data-pv="classic"]{
-  --sk-bg:radial-gradient(ellipse at 5% 0%,rgba(89,190,255,.13),transparent 35%),radial-gradient(ellipse at 95% 15%,rgba(96,226,218,.12),transparent 30%),#F2F7FC;
-  --sk-hero:linear-gradient(128deg,#063B78 0%,#075AA7 48%,#087FAD 100%);
-  --sk-hero-ink:#fff;--sk-hero-ink2:#D5EBFA;--sk-hero-hl:#9EF0F0;--sk-hero-chip:rgba(255,255,255,.14);
-  --sk-ink:#123B5D;--sk-ink2:#36556F;--sk-muted:#627D98;
-  --sk-surf:#fff;--sk-surf2:#F4FAFD;--sk-line:#E0EAF3;
-  --sk-acc:#0877BD;--sk-acc2:#11A8B5;--sk-brand:linear-gradient(135deg,#075AA7,#0B9EB5);--sk-soft:#E8F5FB;
-  --sk-nav:rgba(255,255,255,.94);--sk-dlg:#FBF9FF;
-  --sk-mix:#fff;--sk-cink:#2f2447;--sk-cink2:#5a5173;--sk-gloss:rgba(255,255,255,.9);--sk-hi:rgba(255,255,255,.95);
-  --sk-cedge:rgba(255,255,255,.95);--sk-tag:rgba(255,255,255,.84);--sk-gmix:#3b2250;
+  --sk-bg:radial-gradient(120% 60% at 50% -10%,rgba(10,132,255,.08),transparent 60%),#F2F2F7;
+  --sk-hero:radial-gradient(90% 120% at 100% 0%,rgba(90,200,250,.35),transparent 55%),linear-gradient(150deg,#0B1A33 0%,#10305E 52%,#1756A8 100%);
+  --sk-hero-ink:#fff;--sk-hero-ink2:rgba(235,242,255,.78);--sk-hero-hl:#8FD3FF;--sk-hero-chip:rgba(255,255,255,.14);
+  --sk-ink:#1C1C1E;--sk-ink2:#3A3A3C;--sk-muted:#6E6E73;
+  --sk-surf:#fff;--sk-surf2:#F7F7FA;--sk-line:rgba(60,60,67,.14);
+  --sk-acc:#007AFF;--sk-acc2:#5AC8FA;--sk-brand:linear-gradient(180deg,#0A84FF,#0062CC);--sk-soft:rgba(0,122,255,.1);
+  --sk-nav:rgba(255,255,255,.78);--sk-dlg:#F2F2F7;
+  --sk-mix:#fff;--sk-cink:#1C1C1E;--sk-cink2:#6E6E73;--sk-gloss:rgba(255,255,255,.9);--sk-hi:rgba(255,255,255,.95);
+  --sk-cedge:rgba(255,255,255,.95);--sk-tag:rgba(255,255,255,.84);--sk-gmix:#1C1C1E;
   --sk-g1:rgba(255,255,255,.78);--sk-g2:rgba(255,255,255,.28);
-  --sk-nhi:rgba(255,255,255,.95);--sk-nlo:rgba(30,50,90,.16);--sk-shade:17,69,112;
+  --sk-nhi:rgba(255,255,255,.95);--sk-nlo:rgba(30,50,90,.16);--sk-shade:20,30,60;
 }
 html:root[data-skin="midnight"],.skin-pv[data-pv="midnight"]{
   --sk-bg:radial-gradient(ellipse at 8% -5%,rgba(124,92,255,.34),transparent 42%),radial-gradient(ellipse at 100% 20%,rgba(34,211,238,.16),transparent 38%),radial-gradient(ellipse at 40% 112%,rgba(236,72,153,.15),transparent 40%),#0A0E21;
-  --sk-hero:linear-gradient(130deg,#151C45 0%,#2B2273 52%,#0F4C81 100%);
+  --sk-hero:radial-gradient(90% 120% at 100% 0%,rgba(94,92,230,.45),transparent 55%),linear-gradient(150deg,#141A38 0%,#1E2556 55%,#24407E 100%);
   --sk-hero-ink:#fff;--sk-hero-ink2:#C9D3F5;--sk-hero-hl:#A5F3FC;--sk-hero-chip:rgba(255,255,255,.12);
   --sk-ink:#EAF0FF;--sk-ink2:#B9C5EC;--sk-muted:#8F9CC8;
   --sk-surf:#141A38;--sk-surf2:#1A2146;--sk-line:rgba(255,255,255,.1);
   --sk-acc:#8BA4FF;--sk-acc2:#C084FC;--sk-brand:linear-gradient(135deg,#6D8BFF,#B07CFF);--sk-soft:rgba(139,164,255,.16);
-  --sk-nav:rgba(20,26,56,.88);--sk-dlg:#0F1430;
+  --sk-nav:rgba(28,32,60,.78);--sk-dlg:#0F1430;--sk-fill:rgba(118,118,128,.24);
   --sk-mix:#1A2146;--sk-cink:#F2F5FF;--sk-cink2:#C4CCEE;--sk-gloss:rgba(255,255,255,.12);--sk-hi:rgba(255,255,255,.1);
   --sk-cedge:rgba(255,255,255,.12);--sk-tag:rgba(255,255,255,.08);--sk-gmix:#fff;
   --sk-g1:rgba(255,255,255,.26);--sk-g2:rgba(255,255,255,.06);
@@ -97,107 +97,30 @@ html:root[data-skin="graphite"],.skin-pv[data-pv="graphite"]{
   --sk-mix:#fff;--sk-cink:#18181B;--sk-cink2:#52525B;--sk-gmix:#09090B;--sk-shade:24,24,27;
 }
 
-/* ---------- 2) นำธีมสีไปใช้ (ยกเว้น "คลาสสิก" ที่เป็นของเดิม) ---------- */
-html:root[data-skin]:not([data-skin="classic"]) body{background:var(--sk-bg);background-attachment:fixed;color:var(--sk-ink)}
-html:root[data-skin]:not([data-skin="classic"]) .hero{background:var(--sk-hero);color:var(--sk-hero-ink);box-shadow:0 18px 42px rgba(var(--sk-shade),.28)}
-html:root[data-skin]:not([data-skin="classic"]) .brand-name,html:root[data-skin]:not([data-skin="classic"]) .brand-sub{color:var(--sk-hero-ink)}
-html:root[data-skin]:not([data-skin="classic"]) .brand-name span{color:var(--sk-hero-hl)}
-html:root[data-skin]:not([data-skin="classic"]) .hero h1{color:var(--sk-hero-ink)}
-html:root[data-skin]:not([data-skin="classic"]) .hero h1 span{color:var(--sk-hero-hl)}
-html:root[data-skin]:not([data-skin="classic"]) .hero-copy p{color:var(--sk-hero-ink2)}
-html:root[data-skin]:not([data-skin="classic"]) .eyebrow{color:var(--sk-hero-ink);background:var(--sk-hero-chip);border:1px solid rgba(255,255,255,.22)}
-html:root[data-skin]:not([data-skin="classic"]) .gear-btn{color:var(--sk-hero-ink)!important;background:var(--sk-hero-chip)!important;border:1px solid rgba(255,255,255,.26)!important}
-html:root[data-skin="candy"] .hero h1 span{text-shadow:0 2px 0 #8A6CFF,0 4px 10px rgba(110,80,220,.35)}
-html:root[data-skin]:not([data-skin="classic"]) .search-panel{background:var(--sk-surf);border-color:var(--sk-line);box-shadow:0 14px 34px rgba(var(--sk-shade),.16),inset 0 1px 0 var(--sk-hi)}
-html:root[data-skin]:not([data-skin="classic"]) .search-panel input{color:var(--sk-ink)}
-html:root[data-skin]:not([data-skin="classic"]) .search-panel input::placeholder{color:var(--sk-muted)}
-html:root[data-skin]:not([data-skin="classic"]) .search-symbol{color:var(--sk-acc)}
-html:root[data-skin]:not([data-skin="classic"]) .search-panel kbd{background:var(--sk-brand)}
-html:root[data-skin]:not([data-skin="classic"]) .clear-search{background:var(--sk-soft);color:var(--sk-ink2)}
-html:root[data-skin]:not([data-skin="classic"]) .section-kicker{color:var(--sk-acc)}
-html:root[data-skin]:not([data-skin="classic"]) .welcome-row h2,html:root[data-skin]:not([data-skin="classic"]) .category-heading h3,html:root[data-skin]:not([data-skin="classic"]) .footer-brand strong{color:var(--sk-ink)}
-html:root[data-skin]:not([data-skin="classic"]) .section-desc,html:root[data-skin]:not([data-skin="classic"]) .footer>p,html:root[data-skin]:not([data-skin="classic"]) .footer-note,html:root[data-skin]:not([data-skin="classic"]) .footer-brand small{color:var(--sk-muted)}
-html:root[data-skin]:not([data-skin="classic"]) .total-badge{background:var(--sk-surf);border-color:var(--sk-line);color:var(--sk-ink2);box-shadow:0 8px 22px rgba(var(--sk-shade),.1)}
-html:root[data-skin]:not([data-skin="classic"]) .total-number{background:var(--sk-brand)}
-html:root[data-skin]:not([data-skin="classic"]) .filter-chip{background:var(--sk-surf);border-color:var(--sk-line);color:var(--sk-ink2);box-shadow:0 4px 12px rgba(var(--sk-shade),.08)}
-html:root[data-skin]:not([data-skin="classic"]) .filter-chip.active{background:var(--sk-brand);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(var(--sk-shade),.28)}
-html:root[data-skin]:not([data-skin="classic"]) .category-marker{background:var(--sk-surf2);border-color:var(--sk-line)}
-html:root[data-skin]:not([data-skin="classic"]) .category-count{background:var(--sk-soft);color:var(--sk-acc)}
-html:root[data-skin]:not([data-skin="classic"]) .footer{border-top-color:var(--sk-line)}
-html:root[data-skin]:not([data-skin="classic"]) .empty-state{background:var(--sk-surf);box-shadow:0 10px 26px rgba(var(--sk-shade),.1)}
-html:root[data-skin]:not([data-skin="classic"]) .empty-state h3{color:var(--sk-ink)}
-html:root[data-skin]:not([data-skin="classic"]) .empty-state p{color:var(--sk-muted)}
-html:root[data-skin]:not([data-skin="classic"]) .skeleton-card{background:color-mix(in srgb,var(--sk-surf) 70%,transparent)}
-html:root[data-skin]:not([data-skin="classic"]) .skeleton-card i,html:root[data-skin]:not([data-skin="classic"]) .skeleton-card b{background:var(--sk-line)}
-html:root[data-skin]:not([data-skin="classic"]) .bottom-nav{background:var(--sk-nav)!important;border-color:var(--sk-line)!important;box-shadow:0 14px 38px rgba(var(--sk-shade),.24),inset 0 1px 0 var(--sk-hi)!important}
-html:root[data-skin]:not([data-skin="classic"]) .bottom-item{color:var(--sk-muted)!important}
-html:root[data-skin]:not([data-skin="classic"]) .bottom-item.selected{color:var(--sk-acc)!important;background:var(--sk-soft)}
-html:root[data-skin]:not([data-skin="classic"]) .bottom-fab,html:root[data-skin]:not([data-skin="classic"]) .install-fab,html:root[data-skin]:not([data-skin="classic"]) .dialog-done,html:root[data-skin]:not([data-skin="classic"]) .st-btn.primary{background:var(--sk-brand);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px rgba(var(--sk-shade),.3)}
-html:root[data-skin]:not([data-skin="classic"]) .bottom-fab,html:root[data-skin]:not([data-skin="classic"]) .install-fab{border-color:var(--sk-surf)}
-html:root[data-skin]:not([data-skin="classic"]) .install-fab:before{border-color:color-mix(in srgb,var(--sk-acc) 55%,transparent)}
-html:root[data-skin]:not([data-skin="classic"]) .toast{background:var(--sk-ink);color:var(--sk-surf)}
-html:root[data-skin]:not([data-skin="classic"]) .settings-dialog{background:var(--sk-dlg);color:var(--sk-ink);border-color:var(--sk-line)}
-html:root[data-skin]:not([data-skin="classic"]) .install-dialog{background:var(--sk-surf);color:var(--sk-ink);border-color:var(--sk-line)}
-html:root[data-skin]:not([data-skin="classic"]) .settings-dialog::backdrop,html:root[data-skin]:not([data-skin="classic"]) .install-dialog::backdrop{background:rgba(var(--sk-shade),.5)}
-html:root[data-skin]:not([data-skin="classic"]) .st-card{background:var(--sk-surf);box-shadow:0 6px 18px rgba(var(--sk-shade),.1)}
-html:root[data-skin]:not([data-skin="classic"]) .st-card p,html:root[data-skin]:not([data-skin="classic"]) .st-card ol,html:root[data-skin]:not([data-skin="classic"]) .st-field>span,html:root[data-skin]:not([data-skin="classic"]) .install-instructions strong{color:var(--sk-ink2)}
-html:root[data-skin]:not([data-skin="classic"]) .st-card code{background:var(--sk-soft);color:var(--sk-acc)}
-html:root[data-skin]:not([data-skin="classic"]) .st-hint,html:root[data-skin]:not([data-skin="classic"]) .install-instructions p,html:root[data-skin]:not([data-skin="classic"]) #dirtyNote{color:var(--sk-muted)!important}
-html:root[data-skin]:not([data-skin="classic"]) .st-field input:not([type=color]),html:root[data-skin]:not([data-skin="classic"]) .st-field select{background:var(--sk-surf2);border-color:var(--sk-line);color:var(--sk-ink)}
-html:root[data-skin]:not([data-skin="classic"]) .st-field input:focus,html:root[data-skin]:not([data-skin="classic"]) .st-field select:focus{border-color:var(--sk-acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--sk-acc) 22%,transparent)}
-html:root[data-skin]:not([data-skin="classic"]) .st-tabs{background:var(--sk-soft)}
-html:root[data-skin]:not([data-skin="classic"]) .st-tabs button{color:var(--sk-ink2)}
-html:root[data-skin]:not([data-skin="classic"]) .st-tabs button.on{background:var(--sk-surf);color:var(--sk-acc)}
-html:root[data-skin]:not([data-skin="classic"]) .seg button{background:var(--sk-surf);border-color:var(--sk-line);color:var(--sk-ink2)}
-html:root[data-skin]:not([data-skin="classic"]) .seg button.on{background:var(--sk-brand);color:#fff;border-color:transparent}
-html:root[data-skin]:not([data-skin="classic"]) .st-btn.ghost{background:var(--sk-soft);color:var(--sk-acc)}
-html:root[data-skin]:not([data-skin="classic"]) .st-savebar{background:linear-gradient(transparent,var(--sk-dlg) 28%)}
-html:root[data-skin]:not([data-skin="classic"]) .mg-row,html:root[data-skin]:not([data-skin="classic"]) .mg-empty{background:var(--sk-surf);border-color:var(--sk-line)}
-html:root[data-skin]:not([data-skin="classic"]) .mg-group h4 small{background:var(--sk-soft);color:var(--sk-acc)}
-html:root[data-skin]:not([data-skin="classic"]) .mg-act button{background:var(--sk-soft);color:var(--sk-acc)}
-html:root[data-skin]:not([data-skin="classic"]) .mg-txt small{color:var(--sk-muted)}
-html:root[data-skin]:not([data-skin="classic"]) .form-preview{background:var(--sk-soft)}
-html:root[data-skin]:not([data-skin="classic"]) .form-hint{color:var(--sk-acc)}
-html:root[data-skin]:not([data-skin="classic"]) .icon-picker button{background:var(--sk-surf);border-color:var(--sk-line);color:var(--sk-ink2)}
-html:root[data-skin]:not([data-skin="classic"]) .icon-picker button.on{background:var(--sk-soft);border-color:var(--sk-acc);color:var(--sk-acc)}
-html:root[data-skin]:not([data-skin="classic"]) .color-custom{color:var(--sk-acc)}
-html:root[data-skin]:not([data-skin="classic"]) .dialog-close{background:var(--sk-soft);color:var(--sk-ink2)}
-html:root[data-skin]:not([data-skin="classic"]) .dialog-note{background:var(--sk-soft);color:var(--sk-muted)}
-html:root[data-skin]:not([data-skin="classic"]) .install-instructions>div>span{background:var(--sk-soft);color:var(--sk-acc)}
-
-/* การ์ด: โหมดพาสเทล (ผสมสีปุ่มกับสีพื้นของธีม) */
-html:root[data-skin]:not([data-skin="classic"]):not([data-cards="plain"]) .system-card{
-  --pc:color-mix(in srgb,var(--accent) calc(var(--tint)*1%),var(--sk-mix));
-  --pc2:color-mix(in srgb,var(--accent) calc(var(--tint)*1.7%),var(--sk-mix));
-  border-color:var(--sk-cedge);
-  background:var(--tex-img),radial-gradient(ellipse at 16% 0%,var(--sk-gloss),transparent 52%),linear-gradient(150deg,var(--pc),var(--pc2));
-  background-size:var(--tex-size),auto,auto;
-  box-shadow:inset 0 2px 0 var(--sk-hi),inset 0 -6px 12px color-mix(in srgb,var(--accent) 16%,transparent),0 7px 0 color-mix(in srgb,var(--accent) 30%,var(--sk-mix)),0 14px 22px color-mix(in srgb,var(--accent) 20%,transparent);
-}
-html:root[data-skin]:not([data-skin="classic"]):not([data-cards="plain"]) .system-card:hover{box-shadow:inset 0 2px 0 var(--sk-hi),inset 0 -6px 12px color-mix(in srgb,var(--accent) 16%,transparent),0 10px 0 color-mix(in srgb,var(--accent) 30%,var(--sk-mix)),0 22px 30px color-mix(in srgb,var(--accent) 28%,transparent)}
-html:root[data-skin]:not([data-skin="classic"]):not([data-cards="plain"]) .system-card:active{box-shadow:inset 0 3px 8px color-mix(in srgb,var(--accent) 22%,transparent),0 3px 0 color-mix(in srgb,var(--accent) 30%,var(--sk-mix))}
-html:root[data-skin]:not([data-skin="classic"]):not([data-cards="plain"]) .card-title{color:color-mix(in srgb,var(--accent) 30%,var(--sk-cink))}
-html:root[data-skin]:not([data-skin="classic"]):not([data-cards="plain"]) .card-description{color:color-mix(in srgb,var(--accent) 18%,var(--sk-cink2))}
-html:root[data-skin]:not([data-skin="classic"]):not([data-cards="plain"]) .card-tag{background:var(--sk-tag);border-color:var(--sk-cedge);color:color-mix(in srgb,var(--accent) 62%,var(--sk-cink))}
-html:root[data-skin]:not([data-skin="classic"]):not([data-cards="plain"]) .favorite-btn{background:var(--sk-tag);border-color:var(--sk-cedge)}
-html:root[data-skin]:not([data-skin="classic"]):not([data-cards="plain"]) .favorite-btn.is-favorite{background:var(--sk-surf)}
-html:root[data-skin="midnight"]:not([data-cards="plain"]) .system-card:after{opacity:.28}
-html:root[data-skin="midnight"]:not([data-cards="plain"]) .card-tag{color:color-mix(in srgb,var(--accent) 30%,#fff);background:rgba(255,255,255,.12)}
-/* การ์ด: โหมดขาวเรียบ */
-html:root[data-skin]:not([data-skin="classic"])[data-cards="plain"] .system-card{background:linear-gradient(150deg,var(--sk-surf),var(--sk-surf2));border-color:var(--sk-line);box-shadow:inset 0 1px 0 var(--sk-hi),0 8px 22px rgba(var(--sk-shade),.1)}
-html:root[data-skin]:not([data-skin="classic"])[data-cards="plain"] .system-card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--sk-line));box-shadow:inset 0 1px 0 var(--sk-hi),0 16px 30px rgba(var(--sk-shade),.18)}
-html:root[data-skin]:not([data-skin="classic"])[data-cards="plain"] .system-card:before{background:radial-gradient(ellipse at 80% 0%,var(--sk-gloss),transparent 40%)}
-html:root[data-skin]:not([data-skin="classic"])[data-cards="plain"] .card-title{color:var(--sk-ink)}
-html:root[data-skin]:not([data-skin="classic"])[data-cards="plain"] .card-description{color:var(--sk-muted)}
-html:root[data-skin]:not([data-skin="classic"])[data-cards="plain"] .card-tag{background:var(--sk-surf2);border-color:var(--sk-line);color:var(--sk-acc)}
-html:root[data-skin]:not([data-skin="classic"])[data-cards="plain"] .favorite-btn{background:var(--sk-surf);border-color:var(--sk-line)}
+/* ---------- 2) การ์ดแบบ "ไล่สีอ่อน" (cards = pastel) ---------- */
+html:root:not([data-cards="plain"]) :is(.card-grid,.theme-preview) .system-card{
+  --pc:color-mix(in srgb,var(--accent) calc(var(--tint,18)*1%),var(--sk-mix));
+  background:var(--tex-img,none),linear-gradient(160deg,var(--sk-surf) 0%,var(--pc) 100%);background-size:var(--tex-size,auto),auto;
+  box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--accent) 18%,transparent),var(--shadow-1)}
+html:root:not([data-cards="plain"]) :is(.card-grid,.theme-preview) .card-tag{background:color-mix(in srgb,var(--sk-surf) 70%,transparent)}
+:root{--tint:18;
+  --tx-dots:radial-gradient(circle at 50% 50%,rgba(255,255,255,.55) 0 1px,transparent 1.6px);
+  --tx-gingham:repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 7px,transparent 7px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 7px,transparent 7px 14px);
+  --tx-linen:repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,rgba(255,255,255,.25) 0 1px,transparent 1px 4px);
+  --tx-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tex-img:none;--tex-size:auto}
+:root[data-tint="soft"]{--tint:12}:root[data-tint="mid"]{--tint:20}:root[data-tint="vivid"]{--tint:32}
+:root[data-tex="dots"]{--tex-img:var(--tx-dots);--tex-size:16px 16px}
+:root[data-tex="grain"]{--tex-img:var(--tx-grain);--tex-size:120px 120px}
+:root[data-tex="gingham"]{--tex-img:var(--tx-gingham);--tex-size:auto}
+:root[data-tex="linen"]{--tex-img:var(--tx-linen);--tex-size:auto}
 
 /* ---------- 3) สีของปุ่ม: ไล่เฉดตามธีม ---------- */
 html:root[data-accent="theme"] :is(.card-grid,.theme-preview) .system-card{--accent:color-mix(in srgb,var(--sk-acc) calc(100% - var(--i,0)*9%),var(--sk-acc2))!important}
 
 /* ---------- 4) รูปทรง / ขนาด / ความหนาของไอคอน ---------- */
-html:root{--ic-base:58px;--ic-k:1}
-@media(max-width:760px){html:root{--ic-base:52px}}
+html:root{--ic-base:52px;--ic-k:1}
+@media(max-width:760px){html:root{--ic-base:48px}}
 html:root[data-isize="s"]{--ic-k:.84}
 html:root[data-isize="l"]{--ic-k:1.2}
 html:root[data-shape="squircle"]{--ic-r:22.4%}
@@ -206,19 +129,19 @@ html:root[data-shape="rounded"]{--ic-r:34%}
 html:root[data-shape="square"]{--ic-r:12%}
 html:root[data-shape="leaf"]{--ic-r:50% 12% 50% 12%}
 html:root .card-icon{width:calc(var(--ic-base)*var(--ic-k,1));height:calc(var(--ic-base)*var(--ic-k,1))}
-html:root .card-icon svg{width:calc(var(--ic-base)*var(--ic-k,1)*.5);height:calc(var(--ic-base)*var(--ic-k,1)*.5)}
+html:root .card-icon svg{width:calc(var(--ic-base)*var(--ic-k,1)*.48);height:calc(var(--ic-base)*var(--ic-k,1)*.48)}
 html:root[data-shape]:not([data-shape="auto"]) .card-icon{border-radius:var(--ic-r)}
 html:root[data-layout="grid"] .card-grid .card-icon{overflow:visible}
 
 /* ---------- 5) สไตล์ไอคอน ---------- */
 .pv-ic{--accent:#0A84FF;position:relative;display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:var(--ic-r,30%)}
 .pv-ic svg{position:relative;z-index:1;width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-html:root .pv-ic[data-ist="classic"]{background:radial-gradient(circle at 28% 18%,#fff 0%,rgba(255,255,255,.94) 55%,color-mix(in srgb,var(--accent) 24%,#fff) 100%);color:color-mix(in srgb,var(--accent) 80%,#3b2250);border:2px solid #fff;box-shadow:inset 0 -3px 6px color-mix(in srgb,var(--accent) 18%,transparent),0 6px 12px color-mix(in srgb,var(--accent) 28%,transparent);border-radius:var(--ic-r,36%)}
+html:root :is(.card-icon,.pv-ic)[data-ist="classic"]{background:linear-gradient(180deg,var(--sk-surf),var(--sk-surf2));color:var(--accent);border-radius:var(--ic-r,24%);box-shadow:inset 0 0 0 .5px var(--sk-line),0 2px 6px rgba(var(--sk-shade),.08)}
 
 /* iOS — ไอคอนแอปแบบไอโฟน */
-html:root :is(.card-icon,.pv-ic)[data-ist="ios"]{background:linear-gradient(165deg,color-mix(in srgb,var(--accent) 58%,#fff) 0%,var(--accent) 46%,color-mix(in srgb,var(--accent) 80%,#000) 100%);border:0;color:#fff;border-radius:var(--ic-r,22.4%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.55),inset 0 -1px 2px rgba(0,0,0,.14),0 .5px 1px rgba(0,0,0,.16),0 8px 16px color-mix(in srgb,var(--accent) 34%,transparent)}
-html:root :is(.card-icon,.pv-ic)[data-ist="ios"]:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 48%);pointer-events:none}
-html:root :is(.card-icon,.pv-ic)[data-ist="ios"] svg{stroke:#fff;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.22))}
+html:root :is(.card-icon,.pv-ic)[data-ist="ios"]{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 72%,#fff) 0%,var(--accent) 100%);border:0;color:#fff;border-radius:var(--ic-r,23.5%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.1),0 6px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
+html:root :is(.card-icon,.pv-ic)[data-ist="ios"]:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 50%);pointer-events:none}
+html:root :is(.card-icon,.pv-ic)[data-ist="ios"] svg{stroke:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}
 /* Glass — กระจกฝ้า */
 html:root :is(.card-icon,.pv-ic)[data-ist="glass"]{background:radial-gradient(circle at 78% 86%,color-mix(in srgb,var(--accent) 58%,transparent),transparent 62%),linear-gradient(145deg,var(--sk-g1),var(--sk-g2));-webkit-backdrop-filter:blur(12px) saturate(1.7);backdrop-filter:blur(12px) saturate(1.7);border:1px solid rgba(255,255,255,.8);color:color-mix(in srgb,var(--accent) 86%,var(--sk-gmix));border-radius:var(--ic-r,30%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -10px 16px color-mix(in srgb,var(--accent) 16%,transparent),0 10px 24px color-mix(in srgb,var(--accent) 26%,transparent),0 2px 4px rgba(0,0,0,.05)}
 html:root :is(.card-icon,.pv-ic)[data-ist="glass"]:before{content:"";position:absolute;left:10%;right:10%;top:6%;height:38%;border-radius:999px 999px 60% 60%;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,0));pointer-events:none}
@@ -249,8 +172,8 @@ html:root[data-layout="grid"] .card-grid{grid-template-columns:repeat(4,minmax(0
 html:root[data-layout="grid"] :is(.card-grid,.theme-preview) .system-card{min-height:0!important;padding:0!important;gap:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;align-items:center;text-align:center;--pc:initial}
 html:root[data-layout="grid"] :is(.card-grid,.theme-preview) .system-card:before,html:root[data-layout="grid"] :is(.card-grid,.theme-preview) .system-card:after{display:none!important}
 html:root[data-layout="grid"] :is(.card-grid,.theme-preview) .card-head{width:fit-content;margin:0 auto}
-html:root[data-layout="grid"] :is(.card-grid,.theme-preview) .favorite-btn{position:absolute;top:-8px;right:-11px;width:24px;height:24px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.14)}
-html:root[data-layout="grid"] :is(.card-grid,.theme-preview) .card-title{font-family:'Noto Sans Thai',sans-serif;font-size:12px!important;font-weight:600;line-height:1.5;margin:10px 0 0!important;max-width:100%;color:var(--sk-ink)!important;text-shadow:none!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html:root[data-layout="grid"] :is(.card-grid,.theme-preview) .favorite-btn{position:absolute;top:-8px;right:-11px;width:24px;height:24px;margin:0;font-size:13px;background:var(--sk-surf);box-shadow:0 2px 6px rgba(0,0,0,.14)}
+html:root[data-layout="grid"] :is(.card-grid,.theme-preview) .card-title{font-size:12px!important;font-weight:500;line-height:1.5;margin:10px 0 0!important;max-width:100%;color:var(--sk-ink)!important;text-shadow:none!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html:root[data-layout="grid"] :is(.card-grid,.theme-preview) .card-description,html:root[data-layout="grid"] :is(.card-grid,.theme-preview) .card-footer{display:none!important}
 html:root[data-layout="grid"] :is(.card-grid,.theme-preview) .system-card:hover{transform:translateY(-3px)!important}
 html:root[data-layout="grid"] :is(.card-grid,.theme-preview) .system-card:active{transform:scale(.92)!important}
@@ -258,7 +181,7 @@ html:root[data-layout="grid"] .theme-preview{grid-template-columns:repeat(3,minm
 html:root[data-layout="grid"] .theme-preview .card-icon{margin:0}
 
 /* 6.2 รายการแบบตั้งค่าไอโฟน (จัดกลุ่ม) */
-html:root[data-layout="list"] .card-grid,html:root[data-layout="list"] .theme-preview{grid-template-columns:minmax(0,1fr)!important;gap:0;background:var(--sk-surf);border:1px solid var(--sk-line);border-radius:22px;overflow:hidden;box-shadow:0 10px 26px rgba(var(--sk-shade),.08);--ic-base:46px}
+html:root[data-layout="list"] .card-grid,html:root[data-layout="list"] .theme-preview{grid-template-columns:minmax(0,1fr)!important;gap:0;background:var(--sk-surf);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-1);--ic-base:40px}
 html:root[data-layout="list"] :is(.card-grid,.theme-preview) .system-card:not([hidden]){display:grid!important}
 html:root[data-layout="list"] :is(.card-grid,.theme-preview) .system-card{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"ic tt fv op" "ic ds fv op";column-gap:13px;row-gap:1px;align-items:center;min-height:0!important;padding:12px 14px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;--pc:initial}
 html:root[data-layout="list"] :is(.card-grid,.theme-preview) .system-card:before,html:root[data-layout="list"] :is(.card-grid,.theme-preview) .system-card:after{display:none!important}
@@ -269,8 +192,8 @@ html:root[data-layout="list"] :is(.card-grid,.theme-preview) .card-title{grid-ar
 html:root[data-layout="list"] :is(.card-grid,.theme-preview) .card-description{grid-area:ds;display:block!important;margin:0!important;font-size:12px!important;line-height:1.5;color:var(--sk-muted)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
 html:root[data-layout="list"] :is(.card-grid,.theme-preview) .card-footer{display:contents}
 html:root[data-layout="list"] :is(.card-grid,.theme-preview) .card-tag{display:none}
-html:root[data-layout="list"] :is(.card-grid,.theme-preview) .card-open{grid-area:op;width:24px;height:24px;font-size:18px;background:none!important;box-shadow:none!important;color:var(--sk-muted)!important;margin:0}
-html:root[data-layout="list"] :is(.card-grid,.theme-preview) .system-card:not([hidden]) ~ .system-card:not([hidden]){border-top:1px solid var(--sk-line)!important}
+html:root[data-layout="list"] :is(.card-grid,.theme-preview) .card-open{grid-area:op;width:20px;height:20px;font-size:16px;background:none!important;box-shadow:none!important;color:color-mix(in srgb,var(--sk-muted) 60%,transparent)!important;margin:0;transform:none!important}
+html:root[data-layout="list"] :is(.card-grid,.theme-preview) .system-card:not([hidden]) ~ .system-card:not([hidden]){box-shadow:inset 0 .5px 0 var(--sk-line),0 0 0 transparent!important}
 html:root[data-layout="list"] :is(.card-grid,.theme-preview) .system-card:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)!important;transform:none!important}
 html:root[data-layout="list"] :is(.card-grid,.theme-preview) .system-card:active{background:color-mix(in srgb,var(--accent) 14%,transparent)!important;transform:none!important}
 html:root[data-layout="list"] .theme-preview .system-card.preview{min-height:0}
@@ -296,22 +219,22 @@ html:root[data-motion="calm"] *,html:root[data-motion="calm"] *::before,html:roo
 html:root[data-motion="calm"] .lantern-layer{display:none}
 
 /* ---------- 8) หน้าตั้งค่า: ภาพรีวิวและตัวเลือกแบบภาพ ---------- */
-.theme-prev-box{position:sticky;top:-22px;z-index:6;margin:0 0 14px;padding:9px 10px 11px!important;gap:6px!important;background:linear-gradient(var(--sk-soft),var(--sk-soft)),var(--sk-dlg)!important;border:1px solid var(--sk-line);box-shadow:0 -22px 0 var(--sk-dlg),0 10px 24px rgba(var(--sk-shade),.14)}
-@media(max-width:760px){.theme-prev-box{top:-18px;box-shadow:0 -18px 0 var(--sk-dlg),0 10px 24px rgba(var(--sk-shade),.14)}}
+.theme-prev-box{position:sticky;top:-18px;z-index:6;margin:0 0 14px;padding:9px 10px 11px!important;gap:6px!important;background:color-mix(in srgb,var(--sk-dlg) 86%,transparent)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 -18px 0 var(--sk-dlg),0 .5px 0 var(--sk-line)}
+@media(max-width:760px){.theme-prev-box{top:-16px;box-shadow:0 -16px 0 var(--sk-dlg),0 .5px 0 var(--sk-line)}}
 .theme-prev-box .form-hint{color:var(--sk-acc)}
 .theme-preview{--ic-base:42px}
-html:root .theme-preview .system-card.preview{min-height:104px;padding:10px 8px;border-radius:20px}
+html:root .theme-preview .system-card.preview{min-height:96px;padding:10px 8px;border-radius:16px}
 .theme-preview .card-footer,.theme-preview .card-description{display:none}
 .st-sub{margin:-2px 0 10px!important;font-size:12.5px!important;color:var(--sk-muted)!important}
 .st-card .st-field.mt{margin-top:14px;margin-bottom:0}
 .opt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
 #layoutGrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
 .opt-grid.small{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
-.opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:7px 6px 9px;border:2px solid var(--sk-line);background:var(--sk-surf);color:var(--sk-ink2);border-radius:16px;cursor:pointer;font:700 11.5px/1.25 'Noto Sans Thai',sans-serif;transition:transform .15s,border-color .15s,box-shadow .15s}
-.opt:hover{transform:translateY(-2px)}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:6px 6px 9px;border:0;background:var(--sk-surf);color:var(--sk-ink2);border-radius:16px;cursor:pointer;font-size:12px;font-weight:600;line-height:1.25;box-shadow:inset 0 0 0 .5px var(--sk-line);transition:transform .15s,box-shadow .15s}
+.opt:hover{transform:translateY(-1px)}
 .opt:active{transform:scale(.96)}
-.opt.on{border-color:var(--sk-acc);color:var(--sk-ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--sk-acc) 22%,transparent)}
-.opt.on:after{content:"✓";position:absolute;top:-7px;right:-7px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sk-acc);color:#fff;border:2px solid var(--sk-surf);font-size:11px;font-weight:800;line-height:1}
+.opt.on{color:var(--sk-acc);box-shadow:inset 0 0 0 2px var(--sk-acc)}
+.opt.on:after{content:"";position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:2px solid var(--sk-surf);background:var(--sk-acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
 .opt-name{text-align:center;overflow-wrap:anywhere}
 .opt.small{padding:6px 4px 7px;border-radius:14px;gap:5px;font-size:10.5px}
 .preset-row{display:flex;gap:10px;overflow-x:auto;margin:0 -4px;padding:6px 4px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
@@ -355,4 +278,4 @@ html:root .theme-preview .system-card.preview{min-height:104px;padding:10px 8px;
 @media(prefers-reduced-motion:reduce){.opt{transition:none}}
 
 /* มิดไนต์: ป้ายกำกับบนการ์ดให้อ่านชัด */
-html:root[data-skin="midnight"] .card-tag{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.2)!important;color:var(--sk-cink)!important}
+html:root[data-skin="midnight"] .card-tag{color:color-mix(in srgb,var(--accent) 45%,#fff)}

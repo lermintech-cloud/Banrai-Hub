@@ -63,6 +63,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
 const safeUrl = u => /^https?:\/\//i.test(u) ? u : "#";
+const ui = (n, cls = "i") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;   // ไอคอน UI จาก sprite ใน index.html
 const svgIcon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${iconPaths[name] || iconPaths.link}</svg>`;
 const newId = () => "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
@@ -120,7 +121,7 @@ function getFavorites(){try{return JSON.parse(localStorage.getItem(favoritesKey)
 function saveFavorites(ids){try{localStorage.setItem(favoritesKey,JSON.stringify(ids))}catch{}}
 
 function cardInner(s){
- return `<div class="card-head"><span class="card-icon" data-ist="${theme.ics}">${svgIcon(s.icon)}</span><button type="button" class="favorite-btn" title="รายการโปรด">☆</button></div><h4 class="card-title">${esc(s.name)}</h4><p class="card-description">${esc(s.desc)}</p><div class="card-footer"><span class="card-tag"${s.tag?"":" hidden"}>${esc(s.tag)}</span><span class="card-open" aria-hidden="true">↗</span></div>`;
+ return `<div class="card-head"><span class="card-icon" data-ist="${theme.ics}">${svgIcon(s.icon)}</span><button type="button" class="favorite-btn" title="รายการโปรด">${ui("star")}</button></div><h4 class="card-title">${esc(s.name)}</h4><p class="card-description">${esc(s.desc)}</p><div class="card-footer"><span class="card-tag"${s.tag?"":" hidden"}>${esc(s.tag)}</span><span class="card-open" aria-hidden="true">${ui("open")}</span></div>`;
 }
 function showSkeleton(){
  const n = {student:2,academic:4,operations:3,dept_hr:0,dept_budget:0,dept_general:0,docs:0,ict:0,community:0,forms:0};
@@ -147,7 +148,7 @@ function updateFavoriteButtons(){
  const fav = getFavorites();
  document.querySelectorAll(".system-card[data-id]").forEach(card => {
   const b = card.querySelector(".favorite-btn"), yes = fav.includes(card.dataset.id);
-  b.classList.toggle("is-favorite", yes); b.textContent = yes ? "★" : "☆";
+  b.classList.toggle("is-favorite", yes);
   b.setAttribute("aria-pressed", String(yes)); b.setAttribute("aria-label", yes ? "นำออกจากรายการโปรด" : "เพิ่มในรายการโปรด");
  });
 }
@@ -258,13 +259,13 @@ function renderManager(){
   html += `<div class="mg-group"><h4>${esc(GROUPS[g])} <small>${items.length}</small></h4>`;
   if(!items.length) html += '<p class="mg-empty">ยังไม่มีปุ่มในหมวดนี้</p>';
   items.forEach((s,i) => {
-   html += `<div class="mg-row" data-id="${esc(s.id)}"><span class="mg-ic" style="--c:${esc(s.color)}">${svgIcon(s.icon)}</span><div class="mg-txt"><b>${esc(s.name)}</b><small>${esc(s.tag || "—")}</small></div><div class="mg-act"><button type="button" data-act="up" title="เลื่อนขึ้น" ${i===0?"disabled":""}>↑</button><button type="button" data-act="down" title="เลื่อนลง" ${i===items.length-1?"disabled":""}>↓</button><button type="button" data-act="edit" title="แก้ไข">✎</button><button type="button" data-act="del" class="danger" title="ลบ">✕</button></div></div>`;
+   html += `<div class="mg-row" data-id="${esc(s.id)}"><span class="mg-ic" style="--c:${esc(s.color)}">${svgIcon(s.icon)}</span><div class="mg-txt"><b>${esc(s.name)}</b><small>${esc(s.tag || "—")}</small></div><div class="mg-act"><button type="button" data-act="up" title="เลื่อนขึ้น" aria-label="เลื่อนขึ้น" ${i===0?"disabled":""}>${ui("chev-up")}</button><button type="button" data-act="down" title="เลื่อนลง" aria-label="เลื่อนลง" ${i===items.length-1?"disabled":""}>${ui("chev-down")}</button><button type="button" data-act="edit" title="แก้ไข" aria-label="แก้ไข">${ui("pencil")}</button><button type="button" data-act="del" class="danger" title="ลบ" aria-label="ลบ">${ui("trash")}</button></div></div>`;
   });
   html += "</div>";
  });
  box.innerHTML = html;
  $("saveOnlineBtn").disabled = !canSave();
- $("dirtyNote").textContent = admin.dirty ? "● มีการเปลี่ยนแปลงที่ยังไม่บันทึก" : (source === "empty" ? "ยังไม่มีข้อมูลออนไลน์" : "ข้อมูลตรงกับที่อยู่ออนไลน์");
+ $("dirtyNote").textContent = admin.dirty ? "มีการเปลี่ยนแปลงที่ยังไม่บันทึก" : (source === "empty" ? "ยังไม่มีข้อมูลออนไลน์" : "ข้อมูลตรงกับที่อยู่ออนไลน์");
  $("dirtyNote").classList.toggle("is-dirty", admin.dirty);
  $("stNotice").hidden = source !== "empty";
 }
@@ -291,7 +292,7 @@ $("saveOnlineBtn").addEventListener("click", async () => {
  const r = await apiPost({action:"save", password:admin.pass, systems:admin.draft, baseVersion:sysVersion});
  if(r.ok){
   systems = normalize(r.systems); sysVersion = r.version || null; source = "online"; writeCache(systems, sysVersion); admin.draft = clone(systems); admin.dirty = false;
-  renderCards(); renderManager(); showToast("บันทึกขึ้นออนไลน์เรียบร้อยแล้ว ✓");
+  renderCards(); renderManager(); showToast("บันทึกขึ้นออนไลน์เรียบร้อยแล้ว");
  }else if(r.error === "version_conflict"){
   setBusy(btn,false,"");
   if(confirm("ข้อมูลออนไลน์ถูกแก้ไขโดยผู้อื่นไปก่อนแล้ว\nต้องการโหลดข้อมูลล่าสุดมาแทนที่การแก้ไขของคุณหรือไม่?")){
@@ -365,15 +366,15 @@ $("favoritesNav").addEventListener("click", () => { activeFilter = "favorite"; a
 /* ===== เมนูด่วน: กดปุ่มแว่นขยายด้านล่างแล้วมีปุ่มลัด 3 ปุ่มเด้งขึ้น (ตั้งค่าได้ในตั้งค่า > เมนูด่วน) ===== */
 const QUICK_KEY = "banrai-hub-quick-v1", QUICK_DEFAULT = ["search","favorites","es"];
 const QUICK_ACTIONS = {
- search:{ic:"⌕", label:"ค้นหา", run(){ searchInput.focus(); window.scrollTo({top:document.querySelector(".search-panel").getBoundingClientRect().top+window.scrollY-20,behavior:"smooth"}); }},
- favorites:{ic:"☆", label:"รายการโปรด", run(){ activeFilter = "favorite"; applyFilters(); document.querySelector(".welcome-row").scrollIntoView({behavior:"smooth"}); }},
- es:{ic:"🏛", label:"บริการ สพป.", run(){ openEs(); }},
- home:{ic:"⌂", label:"หน้าหลัก", run(){ activeFilter = "all"; searchInput.value = ""; applyFilters(); window.scrollTo({top:0,behavior:"smooth"}); }},
- settings:{ic:"⚙", label:"ตั้งค่า", run(){ openSettings(); }},
- theme:{ic:"🎨", label:"หน้าตา", run(){ openSettings("theme"); }},
- install:{ic:"📲", label:"ติดตั้งแอป", run(){ installApp(); }},
- about:{ic:"ⓘ", label:"เกี่ยวกับ", run(){ $("footer") ? $("footer").scrollIntoView({behavior:"smooth"}) : window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"}); }},
- top:{ic:"⬆", label:"ขึ้นบนสุด", run(){ window.scrollTo({top:0,behavior:"smooth"}); }}
+ search:{ic:"search", label:"ค้นหา", run(){ searchInput.focus(); window.scrollTo({top:document.querySelector(".search-panel").getBoundingClientRect().top+window.scrollY-20,behavior:"smooth"}); }},
+ favorites:{ic:"star", label:"รายการโปรด", run(){ activeFilter = "favorite"; applyFilters(); document.querySelector(".welcome-row").scrollIntoView({behavior:"smooth"}); }},
+ es:{ic:"building", label:"บริการ สพป.", run(){ openEs(); }},
+ home:{ic:"home", label:"หน้าหลัก", run(){ activeFilter = "all"; searchInput.value = ""; applyFilters(); window.scrollTo({top:0,behavior:"smooth"}); }},
+ settings:{ic:"gear", label:"ตั้งค่า", run(){ openSettings(); }},
+ theme:{ic:"palette", label:"หน้าตา", run(){ openSettings("theme"); }},
+ install:{ic:"install", label:"ติดตั้งแอป", run(){ installApp(); }},
+ about:{ic:"info", label:"เกี่ยวกับ", run(){ $("siteFooter") ? $("siteFooter").scrollIntoView({behavior:"smooth"}) : window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"}); }},
+ top:{ic:"arrow-up", label:"ขึ้นบนสุด", run(){ window.scrollTo({top:0,behavior:"smooth"}); }}
 };
 function quickResolve(v){
  if(QUICK_ACTIONS[v]) return {ic:QUICK_ACTIONS[v].ic, label:QUICK_ACTIONS[v].label, run:QUICK_ACTIONS[v].run};
@@ -392,7 +393,7 @@ let quickSlots = quickLoad();
 function quickSave(){ try{ localStorage.setItem(QUICK_KEY, JSON.stringify(quickSlots)); }catch{} }
 function quickBtnHtml(v, i){
  const r = quickResolve(v) || quickResolve(QUICK_DEFAULT[i]);
- const ic = r.svg ? `<span class="q-ic q-svg" style="--c:${esc(r.color || "#0A84FF")}">${r.svg}</span>` : `<span class="q-ic">${r.ic}</span>`;
+ const ic = r.svg ? `<span class="q-ic q-svg" style="--c:${esc(r.color || "#0A84FF")}">${r.svg}</span>` : `<span class="q-ic">${ui(r.ic)}</span>`;
  return `<button type="button" class="quick-item" role="menuitem" data-i="${i}" style="--d:${i * 45}ms">${ic}<b>${esc(r.label)}</b></button>`;
 }
 function renderQuick(){ $("quickMenu").innerHTML = quickSlots.map(quickBtnHtml).join(""); }
@@ -413,7 +414,7 @@ $("quickMenu").addEventListener("click", e => {
 });
 /* ตั้งค่า: เลือกปุ่มของเมนูด่วน */
 function quickOptionsHtml(cur){
- const acts = Object.entries(QUICK_ACTIONS).map(([k,v]) => `<option value="${k}"${k === cur ? " selected" : ""}>${v.ic} ${esc(v.label)}</option>`).join("");
+ const acts = Object.entries(QUICK_ACTIONS).map(([k,v]) => `<option value="${k}"${k === cur ? " selected" : ""}>${esc(v.label)}</option>`).join("");
  const sys = systems.map(s => `<option value="sys:${esc(s.id)}"${"sys:" + s.id === cur ? " selected" : ""}>${esc(s.name)}</option>`).join("");
  return `<optgroup label="คำสั่งในแอป">${acts}</optgroup>` + (sys ? `<optgroup label="ปุ่มระบบ">${sys}</optgroup>` : "");
 }
@@ -446,7 +447,7 @@ const THEME_OPTS = {cards:["pastel","plain"],tint:["soft","mid","vivid"],tex:["n
  skin:["classic","auto","midnight","aurora","candy","sakura","forest","sunset","graphite"],layout:["card","grid","list","tile"],
  ics:["classic","ios","glass","jelly","tonal","neu","neon","outline"],shape:["auto","squircle","circle","rounded","square","leaf"],
  isize:["s","m","l"],iw:["thin","reg","bold"],accent:["own","theme"],motion:["on","calm"]};
-const THEME_DEFAULT = {cards:"pastel",tint:"mid",tex:"dots",lantern:"on",count:"mid",wig:"mid",skin:"classic",layout:"card",ics:"classic",shape:"auto",isize:"m",iw:"reg",accent:"own",motion:"on"};
+const THEME_DEFAULT = {cards:"plain",tint:"soft",tex:"none",lantern:"off",count:"mid",wig:"soft",skin:"classic",layout:"card",ics:"ios",shape:"auto",isize:"m",iw:"reg",accent:"own",motion:"on"};
 const ROOT_KEYS = ["cards","tint","tex","lantern","skin","layout","ics","shape","isize","iw","accent","motion"];   // ค่าที่ส่งให้ CSS ผ่าน data-* บน <html>
 const VISUAL_DEFAULT = (({lantern,count,wig,...v}) => v)(THEME_DEFAULT);                                         // ชุดสำเร็จรูปไม่แตะโคมลอย
 const LANTERN_N = {low:5,mid:8,high:12}, LANTERN_WIG = {soft:.6,mid:1,strong:1.7};
@@ -461,7 +462,7 @@ const THEME_ONLINE_KEY = "banrai-hub-theme-online-v1";  // สำเนาหน
 const clampNum = (v, lo, hi, d, dec) => { v = Number(v); if(!Number.isFinite(v)) return d; v = Math.min(hi, Math.max(lo, v)); return dec ? Math.round(v * 10) / 10 : Math.round(v); };
 /* องค์ประกอบในส่วนหัว: on = แสดง • dx = เลื่อนซ้าย–ขวา (% ความกว้าง) • dy = เลื่อนบน–ล่าง (px) • sz = ขนาด % */
 const HERO_DEFAULT = {brand:{on:true,dx:0,dy:0,sz:100}, text:{on:true,dx:0,dy:0,sz:100}, mascot:{on:true,dx:0,dy:0,sz:100}};
-const HERO_LABEL = {brand:["🏫","โลโก้และชื่อโรงเรียน"], text:["🔤","ข้อความหัวเรื่อง"], mascot:["🧸","ตัวการ์ตูนมาสคอต"]};
+const HERO_LABEL = {brand:["building","โลโก้และชื่อโรงเรียน"], text:["type","ข้อความหัวเรื่อง"]};   // mascot ยังอยู่ในข้อมูล (หลังบ้านตรวจคีย์นี้) แต่ไม่มีบนหน้าแล้ว
 function cleanHero(o){
  o = o && typeof o === "object" ? o : {}; const out = {};
  for(const k in HERO_DEFAULT){ const g = o[k] && typeof o[k] === "object" ? o[k] : {};
@@ -558,22 +559,22 @@ if(window.ResizeObserver && heroEl) new ResizeObserver(sizeLanternLayer).observe
 
 /* ===== ธีมสี / สไตล์ไอคอน / รูปแบบปุ่ม: ตัวเลือกแบบมีภาพรีวิว ===== */
 const metaTheme = document.querySelector('meta[name="theme-color"]'), META0 = metaTheme ? metaTheme.content : "";
-const SKIN_META = {midnight:"#151C45",aurora:"#4F46E5",candy:"#9BDEFF",sakura:"#EC4899",forest:"#064E3B",sunset:"#F97316",graphite:"#18181B"};
+const SKIN_META = {midnight:"#0A0E21",aurora:"#F3F4FF",candy:"#EEE9FB",sakura:"#FFF6F8",forest:"#F1F8F4",sunset:"#FFF8F1",graphite:"#F4F4F6"};   // สีแถบสถานะ = สีพื้นหน้า
 const mqDark = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : {matches:false};
 const resolveSkin = v => v === "auto" ? (mqDark.matches ? "midnight" : "classic") : v;
 if(mqDark.addEventListener) mqDark.addEventListener("change", () => { if(theme.skin === "auto") applyTheme(); });
 
-const SKIN_LIST = [["classic","คลาสสิก (เดิม)"],["auto","ตามระบบ"],["midnight","มิดไนต์"],["aurora","ออโรร่า"],["candy","แคนดี้"],["sakura","ซากุระ"],["forest","ฟอเรสต์"],["sunset","ซันเซ็ต"],["graphite","กราไฟต์"]];
-const LAYOUT_LIST = [["card","การ์ด (เดิม)"],["grid","กริดไอโฟน"],["list","รายการ"],["tile","กระเบื้องสี"]];
-const ICS_LIST = [["classic","คลาสสิก (เดิม)"],["ios","ไอโฟน iOS"],["glass","กระจกฝ้า"],["jelly","เจลลี่ 3D"],["tonal","โทนอ่อน"],["neu","นูนนุ่ม"],["neon","นีออน"],["outline","เส้นมินิมอล"]];
+const SKIN_LIST = [["classic","iOS สว่าง"],["auto","ตามระบบ"],["midnight","iOS มืด"],["aurora","ออโรร่า"],["candy","แคนดี้"],["sakura","ซากุระ"],["forest","ฟอเรสต์"],["sunset","ซันเซ็ต"],["graphite","กราไฟต์"]];
+const LAYOUT_LIST = [["card","การ์ด"],["grid","กริดไอโฟน"],["list","รายการ"],["tile","กระเบื้องสี"]];
+const ICS_LIST = [["ios","ไอโฟน iOS"],["classic","ขาวนวล"],["glass","กระจกฝ้า"],["jelly","เจลลี่ 3D"],["tonal","โทนอ่อน"],["neu","นูนนุ่ม"],["neon","นีออน"],["outline","เส้นมินิมอล"]];
 const SHAPE_LIST = [["auto","ตามสไตล์","36%"],["squircle","สควิร์เคิล","22.4%"],["circle","วงกลม","50%"],["rounded","มนมาก","34%"],["square","เหลี่ยมมน","12%"],["leaf","ใบไม้","50% 12% 50% 12%"]];
 const ICS_DEMO = {   // สีตัวอย่าง + พื้นหลังตัวอย่างของแต่ละสไตล์
- classic:["#E02CC0","linear-gradient(135deg,#F3E9FF,#FFE6F4)"], ios:["#0A84FF","linear-gradient(135deg,#DDEBFF,#F3F6FF)"],
+ classic:["#AF52DE","var(--sk-surf2)"], ios:["#0A84FF","linear-gradient(135deg,#DDEBFF,#F3F6FF)"],
  glass:["#8B5CF6","linear-gradient(135deg,#9BD7FF,#D3B9FF 55%,#FFB9DA)"], jelly:["#FF3D81","linear-gradient(135deg,#FFE3EE,#FFF3F8)"],
  tonal:["#16B364","var(--sk-surf2)"], neu:["#FF8A00","var(--sk-surf)"], neon:["#22D3EE","#10142B"], outline:["#3D5AFE","var(--sk-surf2)"]
 };
 const PRESETS = [
- {id:"classic",n:"เดิม",set:{}},
+ {id:"classic",n:"มาตรฐาน",set:{}},
  {id:"iphone",n:"iPhone",set:{skin:"aurora",layout:"grid",ics:"ios",shape:"squircle"}},
  {id:"glass",n:"กระจกออโรร่า",set:{skin:"aurora",ics:"glass",tint:"soft",tex:"none"}},
  {id:"neon",n:"มิดไนต์นีออน",set:{skin:"midnight",ics:"neon",shape:"squircle",tex:"none"}},
@@ -612,7 +613,7 @@ function syncSummaries(){
  const set = (k, t) => { const e = document.querySelector(`[data-sum="${k}"]`); if(e) e.textContent = t; };
  set("skin", nameOf(SKIN_LIST, theme.skin)); set("layout", nameOf(LAYOUT_LIST, theme.layout));
  set("ics", nameOf(ICS_LIST, theme.ics) + " · " + nameOf(SHAPE_LIST, theme.shape) + " · " + {s:"เล็ก",m:"กลาง",l:"ใหญ่"}[theme.isize]);
- set("cards", theme.cards === "plain" ? "ขาวเรียบ" : "พาสเทลน่ารัก");
+ set("cards", theme.cards === "plain" ? "ขาวเรียบ (iOS)" : "ไล่สีอ่อน");
  set("lantern", theme.lantern === "on" ? "เปิด" : "ปิด"); set("motion", theme.motion === "calm" ? "ลดเอฟเฟกต์" : "ปกติ");
 }
 document.querySelectorAll("#vTheme details.st-sec").forEach(d => d.addEventListener("toggle", () => {   // เปิดทีละหมวด
@@ -676,7 +677,7 @@ $("themeSaveOnline").addEventListener("click", async () => {
  const btn = $("themeSaveOnline"); btn.disabled = true; btn.textContent = "กำลังบันทึก...";
  const r = await apiPost({action:"themeSave", password:admin.pass, theme:themeDraft, baseVersion:themeVersion});
  btn.textContent = "บันทึกเป็นหน้าตาส่วนกลาง";
- if(r.ok){ themeDraft = null; themeDirty = false; themeApplyOnline(r.theme, r.version); syncTheme(); showToast("บันทึกหน้าตาส่วนกลางแล้ว ✓ ทุกเครื่องจะเห็นแบบนี้"); return; }
+ if(r.ok){ themeDraft = null; themeDirty = false; themeApplyOnline(r.theme, r.version); syncTheme(); showToast("บันทึกหน้าตาส่วนกลางแล้ว — ทุกเครื่องจะเห็นแบบนี้"); return; }
  if(r.error === "version_conflict"){
   if(confirm("หน้าตาส่วนกลางถูกแก้ไขโดยผู้อื่นไปก่อนแล้ว\nต้องการโหลดฉบับล่าสุดมาแทนที่การแก้ไขของคุณหรือไม่?")){ themeDraft = null; themeDirty = false; await loadSystems(false); syncTheme(); }
   syncScopeUI(); return;
@@ -804,7 +805,7 @@ function applyHero(){
 }
 const HERO_SL = [["dx","ซ้าย–ขวา",-50,50,.5,v => (v > 0 ? "+" : "") + v + "%"], ["dy","บน–ล่าง",-200,300,5,v => (v > 0 ? "+" : "") + v + "px"], ["sz","ขนาด",50,160,5,v => v + "%"]];
 const hdBox = $("hdBox");
-hdBox.innerHTML = Object.keys(HERO_DEFAULT).map(k => `<div class="hd-g" data-g="${k}"><div class="hd-h"><b>${HERO_LABEL[k][0]} ${HERO_LABEL[k][1]}</b><div class="seg hd-seg"><button type="button" data-on="1">แสดง</button><button type="button" data-on="0">ซ่อน</button></div></div>`
+hdBox.innerHTML = Object.keys(HERO_LABEL).map(k => `<div class="hd-g" data-g="${k}"><div class="hd-h"><b>${ui(HERO_LABEL[k][0])}${HERO_LABEL[k][1]}</b><div class="seg hd-seg"><button type="button" data-on="1">แสดง</button><button type="button" data-on="0">ซ่อน</button></div></div>`
  + `<div class="hd-c">${HERO_SL.map(([f,t,lo,hi,st]) => `<label class="bn-sl"><span>${t}</span><input type="range" data-f="${f}" min="${lo}" max="${hi}" step="${st}"><em data-v="${f}"></em></label>`).join("")}<button type="button" class="st-btn ghost hd-rs">รีเซ็ตตำแหน่ง</button></div></div>`).join("");
 function syncHeroUI(){
  const h = cleanHero(theme.hero);
@@ -814,7 +815,7 @@ function syncHeroUI(){
   el.querySelector(".hd-c").classList.toggle("is-off", !g.on);
   HERO_SL.forEach(([f,,,,,fmt]) => { const i = el.querySelector(`input[data-f="${f}"]`); if(String(i.value) !== String(g[f])) i.value = g[f]; el.querySelector(`[data-v="${f}"]`).textContent = fmt(g[f]); });
  });
- const sum = document.querySelector('[data-sum="hero"]'); if(sum){ const off = Object.values(h).filter(g => !g.on).length; sum.textContent = off ? `ซ่อน ${off} อย่าง` : "แสดงครบ"; }
+ const sum = document.querySelector('[data-sum="hero"]'); if(sum){ const off = Object.keys(HERO_LABEL).filter(k => !h[k].on).length; sum.textContent = off ? `ซ่อน ${off} อย่าง` : "แสดงครบ"; }
 }
 function setHero(group, patch, commit){
  if(!canEditTheme()) return false;
@@ -899,13 +900,13 @@ function renderEsBanner(){
 const esDlg = $("esDialog"); let esFilter = "all", esQuery = "";
 function esRowHtml(l, pinned = effPin(l)){
  const http = /^http:/i.test(l.url) ? ' <em title="ลิงก์นี้ไม่เข้ารหัส (http) เบราว์เซอร์อาจขึ้นคำเตือน">http</em>' : "";
- return `<div class="es-item"><a class="es-link" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${esIco(l)}<span class="es-txt"><b>${esc(l.name)}</b><small>${esc(l.desc || hostOf(l.url))}${http}</small></span><span class="es-go" aria-hidden="true">↗</span></a>`
-  + `<button type="button" class="es-pin${pinned ? " on" : ""}" data-pin="${esc(l.id)}" aria-pressed="${pinned}" aria-label="${pinned ? "เอาออกจากทางลัด" : "ปักหมุดเป็นทางลัด"}" title="${pinned ? "เอาออกจากทางลัด" : "ปักหมุดเป็นทางลัด"}">📌</button></div>`;
+ return `<div class="es-item"><a class="es-link" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${esIco(l)}<span class="es-txt"><b>${esc(l.name)}</b><small>${esc(l.desc || hostOf(l.url))}${http}</small></span><span class="es-go" aria-hidden="true">${ui("chev-r")}</span></a>`
+  + `<button type="button" class="es-pin${pinned ? " on" : ""}" data-pin="${esc(l.id)}" aria-pressed="${pinned}" aria-label="${pinned ? "เอาออกจากทางลัด" : "ปักหมุดเป็นทางลัด"}" title="${pinned ? "เอาออกจากทางลัด" : "ปักหมุดเป็นทางลัด"}">${ui("pin")}</button></div>`;
 }
 function renderEsSheet(){
  $("esPinBar").hidden = myPins === null; $("esDlgTitle").textContent = es.title; $("esDlgSub").textContent = `${es.links.length} ระบบ · ${es.cats.length} หมวด`;
  const pins = es.links.filter(effPin).length, chip = (v, t, n) => `<button type="button" class="es-chip${esFilter === v ? " on" : ""}" data-f="${esc(v)}">${t}<i>${n}</i></button>`;
- $("esChips").innerHTML = chip("all","ทั้งหมด",es.links.length) + chip("pin","📌 ปักหมุด",pins) + es.cats.map(c => chip(c.id, esc(c.name), es.links.filter(l => l.cat === c.id).length)).join("");
+ $("esChips").innerHTML = chip("all","ทั้งหมด",es.links.length) + chip("pin",ui("pin") + "ปักหมุด",pins) + es.cats.map(c => chip(c.id, esc(c.name), es.links.filter(l => l.cat === c.id).length)).join("");
  const q = esQuery.trim().toLocaleLowerCase("th"); let html = "", shown = 0;
  es.cats.forEach(c => {
   if(esFilter !== "all" && esFilter !== "pin" && esFilter !== c.id) return;
@@ -913,7 +914,7 @@ function renderEsSheet(){
   if(!items.length) return; shown += items.length;
   html += `<section class="es-group"><h3 class="es-gh"><span class="es-gb" style="--c:${esc(c.color)}">${svgIcon(c.icon)}</span>${esc(c.name)}<small>${items.length}</small></h3><div class="es-list">${items.map(l => esRowHtml(l)).join("")}</div></section>`;
  });
- $("esBody").innerHTML = shown ? html : `<p class="es-none">${esFilter === "pin" && !q ? "ยังไม่มีทางลัด — แตะ 📌 ที่รายการเพื่อปักหมุด" : "ไม่พบบริการที่ค้นหา"}</p>`;
+ $("esBody").innerHTML = shown ? html : `<p class="es-none">${esFilter === "pin" && !q ? "ยังไม่มีทางลัด — แตะไอคอนหมุดที่รายการเพื่อปักหมุด" : "ไม่พบบริการที่ค้นหา"}</p>`;
 }
 function openEs(){
  if(typeof esDlg.showModal !== "function"){ showToast("เบราว์เซอร์นี้ไม่รองรับแผงบริการ"); return; }
@@ -943,11 +944,11 @@ function renderEsManager(){
  es.cats.forEach((c, ci) => {
   const items = es.links.filter(l => l.cat === c.id);
   html += `<div class="mg-group es-mg" data-cat="${esc(c.id)}"><div class="es-cat-h" style="--c:${esc(c.color)}"><span class="es-gb" style="--c:${esc(c.color)}">${svgIcon(c.icon)}</span><b>${esc(c.name)}</b><small>${items.length}</small>`
-   + `<span class="mg-act"><button type="button" data-cact="up" aria-label="เลื่อนหมวดขึ้น" ${ci ? "" : "disabled"}>↑</button><button type="button" data-cact="down" aria-label="เลื่อนหมวดลง" ${ci < es.cats.length - 1 ? "" : "disabled"}>↓</button><button type="button" data-cact="edit" aria-label="แก้ไขหมวด">✎</button><button type="button" class="danger" data-cact="del" aria-label="ลบหมวด">🗑</button></span></div>`;
+   + `<span class="mg-act"><button type="button" data-cact="up" aria-label="เลื่อนหมวดขึ้น" ${ci ? "" : "disabled"}>${ui("chev-up")}</button><button type="button" data-cact="down" aria-label="เลื่อนหมวดลง" ${ci < es.cats.length - 1 ? "" : "disabled"}>${ui("chev-down")}</button><button type="button" data-cact="edit" aria-label="แก้ไขหมวด">${ui("pencil")}</button><button type="button" class="danger" data-cact="del" aria-label="ลบหมวด">${ui("trash")}</button></span></div>`;
   if(!items.length) html += '<p class="mg-empty">ยังไม่มีลิงก์ในหมวดนี้</p>';
   items.forEach((l, i) => {
    html += `<div class="mg-row" data-id="${esc(l.id)}"><span class="mg-ic" style="--c:${esc(l.color)}">${svgIcon(l.icon)}</span><div class="mg-txt"><b>${esc(l.name)}</b><small>${esc(hostOf(l.url))}</small></div>`
-    + `<div class="mg-act"><button type="button" class="${l.pin ? "is-on" : ""}" data-act="pin" aria-pressed="${l.pin}" title="ปักหมุดเป็นทางลัด">📌</button><button type="button" data-act="up" aria-label="เลื่อนขึ้น" ${i ? "" : "disabled"}>↑</button><button type="button" data-act="down" aria-label="เลื่อนลง" ${i < items.length - 1 ? "" : "disabled"}>↓</button><button type="button" data-act="edit" aria-label="แก้ไข">✎</button><button type="button" class="danger" data-act="del" aria-label="ลบ">🗑</button></div></div>`;
+    + `<div class="mg-act"><button type="button" class="${l.pin ? "is-on" : ""}" data-act="pin" aria-pressed="${l.pin}" title="ปักหมุดเป็นทางลัด" aria-label="ปักหมุดเป็นทางลัด">${ui("pin")}</button><button type="button" data-act="up" aria-label="เลื่อนขึ้น" ${i ? "" : "disabled"}>${ui("chev-up")}</button><button type="button" data-act="down" aria-label="เลื่อนลง" ${i < items.length - 1 ? "" : "disabled"}>${ui("chev-down")}</button><button type="button" data-act="edit" aria-label="แก้ไข">${ui("pencil")}</button><button type="button" class="danger" data-act="del" aria-label="ลบ">${ui("trash")}</button></div></div>`;
   });
   html += "</div>";
  });
@@ -957,7 +958,7 @@ function renderEsManager(){
 function renderEsBar(){
  $("esAuto").hidden = esOnline; $("esSaveOnline").hidden = !esOnline; $("esDirtyNote").hidden = !esOnline;
  $("esSaveOnline").disabled = !(esDirty || esSource === "empty");
- $("esDirtyNote").textContent = esDirty ? "● มีการเปลี่ยนแปลงที่ยังไม่บันทึก" : (esSource === "empty" ? "ยังไม่มีข้อมูลออนไลน์" : "ข้อมูลตรงกับที่อยู่ออนไลน์");
+ $("esDirtyNote").textContent = esDirty ? "มีการเปลี่ยนแปลงที่ยังไม่บันทึก" : (esSource === "empty" ? "ยังไม่มีข้อมูลออนไลน์" : "ข้อมูลตรงกับที่อยู่ออนไลน์");
  $("esDirtyNote").classList.toggle("is-dirty", esDirty);
  const n = $("esNotice"); n.hidden = false;
  if(!esOnline) n.textContent = "โหมดในเครื่อง: หลังบ้านยังไม่รองรับบริการ สพป. จึงบันทึกเฉพาะเครื่องนี้ (อัปเดต Code.gs เพื่อให้ทุกเครื่องเห็นเหมือนกัน — ดู apps-script/UPDATE-ESERVICE.md)";
@@ -972,7 +973,7 @@ async function esSaveOnlineNow(){
  if(r.ok){
   es = esNormalize(r.eservice); esVersion = r.version || null; esSource = "online"; esDirty = false;
   try{ localStorage.setItem(ES_CACHE_KEY, JSON.stringify(es)); }catch{}
-  renderEsManager(); renderEsBanner(); if(esDlg.open) renderEsSheet(); showToast("บันทึกขึ้นออนไลน์เรียบร้อยแล้ว ✓"); return;
+  renderEsManager(); renderEsBanner(); if(esDlg.open) renderEsSheet(); showToast("บันทึกขึ้นออนไลน์เรียบร้อยแล้ว"); return;
  }
  if(r.error === "version_conflict"){
   if(confirm("ข้อมูลบริการ สพป. ออนไลน์ถูกแก้ไขโดยผู้อื่นไปก่อนแล้ว\nต้องการโหลดข้อมูลล่าสุดมาแทนที่การแก้ไขของคุณหรือไม่?")){ esDirty = false; await loadSystems(false); renderEsManager(); renderEsBanner(); }
@@ -1054,7 +1055,7 @@ $("esForm").addEventListener("submit", e => {
   if(esf.editing){ const i = es.links.findIndex(x => x.id === esf.editing); if(i >= 0) es.links[i] = {...es.links[i], ...rec}; }
   else es.links.push({id:newId(), ...rec});
  }
- esChanged(); showView("vEs"); showToast("บันทึกแล้ว ✓");
+ esChanged(); showView("vEs"); showToast("บันทึกแล้ว");
 });
 
 /* สำรอง / นำเข้า / รีเซ็ต */
@@ -1078,13 +1079,18 @@ $("esImport").addEventListener("click", () => {
   const v = esNormalize(JSON.parse(raw.slice(a, b + 1)));
   if(!v.cats.length || !v.links.length) throw new Error("empty");
   if(!confirm(`นำเข้า ${v.links.length} ลิงก์ ${v.cats.length} หมวด แทนที่ข้อมูลปัจจุบันใช่หรือไม่?`)) return;
-  es = v; esChanged(); showToast("นำเข้าเรียบร้อยแล้ว ✓");
+  es = v; esChanged(); showToast("นำเข้าเรียบร้อยแล้ว");
  }catch{ showToast("ข้อมูลไม่ถูกต้อง นำเข้าไม่ได้"); }
 });
 $("esReset").addEventListener("click", () => {
  if(!confirm("รีเซ็ตบริการ สพป. ทั้งหมดเป็นค่าเริ่มต้นของโรงเรียน?\n(ลิงก์ที่เพิ่ม/แก้ไขในเครื่องนี้จะหาย)")) return;
  es = esNormalize(ESD); esChanged(); $("esJson").value = ""; showToast("รีเซ็ตแล้ว");
 });
+
+/* ===== หน้าเปิดแอป (เฉพาะตอนเปิดจากไอคอนบนหน้าจอ) ===== */
+function hideSplash(){ const sp = $("splash"); if(!sp || sp.classList.contains("out")) return; sp.classList.add("out"); setTimeout(() => sp.remove(), 450); }
+if(document.documentElement.classList.contains("pwa")){ window.addEventListener("load", () => setTimeout(hideSplash, 250)); setTimeout(hideSplash, 1800); }
+else{ const sp = $("splash"); if(sp) sp.remove(); }
 
 /* ===== เริ่มทำงาน ===== */
 buildPickers(); buildPickers2(); buildEsPickers(); buildThemePreview(); syncTheme(); renderEsBanner();
