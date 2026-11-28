@@ -133,7 +133,7 @@ function renderCards(){
  systems.forEach((s, idx) => {
   const c = document.createElement("a");
   c.className = "system-card"; c.href = safeUrl(s.url); c.target = "_blank"; c.rel = "noopener noreferrer";
-  c.dataset.id = s.id; c.style.setProperty("--i", Math.min(idx, 10)); c.style.setProperty("--accent", s.color);
+  c.dataset.id = s.id; c.style.setProperty("--i", Math.min(idx, 10)); c.style.setProperty("--accent", s.color); if(window.illusInk) c.style.setProperty("--ink", window.illusInk(s.color));
   c.innerHTML = cardInner(s);
   c.querySelector(".favorite-btn").addEventListener("click", e => {
    e.preventDefault(); e.stopPropagation();
@@ -176,6 +176,7 @@ function applyFilters(){
  });
  emptyState.hidden = visible !== 0; clearSearch.hidden = !searchInput.value; animateNumber($("totalCount"), visible);
  document.querySelectorAll(".filter-chip").forEach(b => b.classList.toggle("active", b.dataset.filter === activeFilter));
+ syncCatNav();
  updateFavoriteButtons();
 }
 function animateNumber(el,to){
@@ -323,7 +324,7 @@ function formData(){
 }
 function updatePreview(){
  const d = formData(), p = $("itemPreview");
- p.style.setProperty("--accent", d.color);
+ p.style.setProperty("--accent", d.color); if(window.illusInk) p.style.setProperty("--ink", window.illusInk(d.color));
  p.innerHTML = cardInner({...d, name:d.name || "ชื่อปุ่ม", desc:d.desc || "คำอธิบายสั้นๆ ของระบบ", tag:d.tag});
 }
 function openForm(id){
@@ -363,6 +364,39 @@ searchInput.addEventListener("input", applyFilters);
 clearSearch.addEventListener("click", () => { searchInput.value = ""; applyFilters(); searchInput.focus(); });
 document.querySelectorAll(".filter-chip").forEach(b => b.addEventListener("click", () => { activeFilter = b.dataset.filter; applyFilters(); }));
 $("resetFilters").addEventListener("click", () => { activeFilter = "all"; searchInput.value = ""; applyFilters(); });
+/* ===== เมนู "หมวดหมู่" ที่แถบล่าง (แทนหัวข้อหมวดบนหน้า) ===== */
+const CAT_SHORT = {all:"ทั้งหมด", favorite:"รายการโปรด"};
+function catLabel(k){ const c = document.querySelector(`.filter-chip[data-filter="${k}"]`); return CAT_SHORT[k] || (c ? c.textContent.trim() : k); }
+function syncCatNav(){
+ const nav = $("catNav"); if(!nav) return;
+ nav.classList.toggle("on", activeFilter !== "all"); $("catNavLabel").textContent = activeFilter === "all" ? "หมวดหมู่" : catLabel(activeFilter);
+}
+function renderCatSheet(){
+ const fav = getFavorites().filter(id => systems.some(s => s.id === id)).length;
+ const row = (k, marker, name, n) => `<button type="button" class="cat-opt${activeFilter === k ? " on" : ""}" role="menuitemradio" aria-checked="${activeFilter === k}" data-cat="${k}">${marker}<b>${esc(name)}</b><small>${n}</small></button>`;
+ const mk = (ic, c) => `<span class="category-marker" style="--c:${c}">${ui(ic)}</span>`;
+ let h = '<p class="cat-sheet-title">เลือกหมวดหมู่</p>' + row("all", mk("apps", "#1C1C1E"), "ทั้งหมด", systems.length);
+ GROUP_ORDER.forEach(k => {
+  const n = systems.filter(s => s.group === k).length; if(!n) return;
+  const head = grids[k] && grids[k].previousElementSibling, m = head && head.querySelector(".category-marker");
+  h += row(k, m ? m.outerHTML : mk("folder", "#8E8E93"), GROUPS[k], n);
+ });
+ $("catSheet").innerHTML = h + row("favorite", mk("star", "#FF9F0A"), "รายการโปรด", fav);
+}
+function catOpen(on){
+ const sh = $("catSheet"), sc = $("catScrim");
+ if(on){ if(typeof quickOpen === "function" && $("quickMenu").classList.contains("show")) quickOpen(false); renderCatSheet(); sh.hidden = sc.hidden = false; requestAnimationFrame(() => { sh.classList.add("show"); sc.classList.add("show"); }); }
+ else { sh.classList.remove("show"); sc.classList.remove("show"); setTimeout(() => { if(!sh.classList.contains("show")){ sh.hidden = sc.hidden = true; } }, 260); }
+ $("catNav").setAttribute("aria-expanded", String(!!on));
+}
+$("catNav").addEventListener("click", () => catOpen(!$("catSheet").classList.contains("show")));
+$("catScrim").addEventListener("click", () => catOpen(false));
+document.addEventListener("keydown", e => { if(e.key === "Escape" && $("catSheet").classList.contains("show")) catOpen(false); });
+$("catSheet").addEventListener("click", e => {
+ const b = e.target.closest("[data-cat]"); if(!b) return;
+ activeFilter = b.dataset.cat; applyFilters(); catOpen(false);
+ document.querySelector(".welcome-row").scrollIntoView({behavior:"smooth"});
+});
 $("favoritesNav").addEventListener("click", () => { activeFilter = "favorite"; applyFilters(); document.querySelector(".welcome-row").scrollIntoView({behavior:"smooth"}); });
 /* ===== เมนูด่วน: กดปุ่มแว่นขยายด้านล่างแล้วมีปุ่มลัด 3 ปุ่มเด้งขึ้น (ตั้งค่าได้ในตั้งค่า > เมนูด่วน) ===== */
 const QUICK_KEY = "banrai-hub-quick-v1", QUICK_DEFAULT = ["search","favorites","es"];
@@ -399,6 +433,7 @@ function quickBtnHtml(v, i){
 }
 function renderQuick(){ $("quickMenu").innerHTML = quickSlots.map(quickBtnHtml).join(""); }
 function quickOpen(open){
+ if(open && $("catSheet").classList.contains("show")) catOpen(false);
  const m = $("quickMenu"), sc = $("quickScrim"), fab = $("searchFab");
  if(open){ renderQuick(); m.hidden = false; sc.hidden = false; requestAnimationFrame(() => { m.classList.add("show"); sc.classList.add("show"); }); }
  else{ m.classList.remove("show"); sc.classList.remove("show"); clearTimeout(quickOpen.t); quickOpen.t = setTimeout(() => { if(!m.classList.contains("show")){ m.hidden = true; sc.hidden = true; } }, 220); }
@@ -520,7 +555,7 @@ const THEME_SAMPLES = [
  {name:"ปฏิทินวิชาการ",desc:"กิจกรรมสำคัญของโรงเรียน",tag:"ปฏิทิน",icon:"calendar",color:"#16B364"}
 ];
 function buildThemePreview(){
- $("themePreview").innerHTML = THEME_SAMPLES.map((s, i) => `<div class="system-card preview" style="--accent:${s.color};--i:${i*4}">${cardInner(s)}</div>`).join("");
+ $("themePreview").innerHTML = THEME_SAMPLES.map((s, i) => `<div class="system-card preview" style="--accent:${s.color};--ink:${window.illusInk ? window.illusInk(s.color) : "#1E2235"};--i:${i*4}">${cardInner(s)}</div>`).join("");
 }
 
 /* โคมลอยดิ้นในแบนเนอร์ */

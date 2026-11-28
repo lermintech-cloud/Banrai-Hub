@@ -17,11 +17,11 @@
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.documentElement.classList.add("pwa")}catch(e){}
   try{var _t=JSON.parse(localStorage.getItem("banrai-hub-theme-v1")||"{}"),_r=document.documentElement;["cards","tint","tex","lantern","skin","layout","ics","shape","isize","iw","accent","motion"].forEach(function(k){if(_t[k])_r.dataset[k]=_t[k]});if(_t.skin==="auto")_r.dataset.skin=matchMedia("(prefers-color-scheme: dark)").matches?"midnight":"classic"}catch(e){}</script>
   <link rel="stylesheet" href="./style.css?v=ios1">
-  <link rel="stylesheet" href="./themes.css?v=il1">
+  <link rel="stylesheet" href="./themes.css?v=il2">
   <link rel="stylesheet" href="./eservice.css?v=ios1">
   <link rel="stylesheet" href="./home.css?v=hs1">
 </head>
@@ -201,10 +201,12 @@
     <button class="bottom-item" id="favoritesNav" type="button"><span class="nav-icon"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><span>รายการโปรด</span></button>
     <button class="bottom-fab" id="searchFab" type="button" aria-label="เมนูด่วน"><span><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span></button>
     <button class="bottom-item" id="settingsNav" type="button"><span class="nav-icon"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></span><span>ตั้งค่า</span></button>
-    <a href="#siteFooter" id="infoNav" class="bottom-item"><span class="nav-icon"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></span><span>เกี่ยวกับ</span></a>
+    <button class="bottom-item" id="catNav" type="button" aria-haspopup="menu" aria-expanded="false"><span class="nav-icon"><svg class="i" aria-hidden="true"><use href="#i-apps"/></svg></span><span id="catNavLabel">หมวดหมู่</span></button>
   </nav>
   <div class="quick-scrim" id="quickScrim" hidden></div>
   <div class="quick-menu" id="quickMenu" role="menu" aria-label="เมนูด่วน" hidden></div>
+  <div class="cat-scrim" id="catScrim" hidden></div>
+  <div class="cat-sheet" id="catSheet" role="menu" aria-label="เลือกหมวดหมู่" hidden></div>
   <button class="install-fab" id="installFab" type="button" aria-label="ติดตั้งแอป" title="ติดตั้งแอปไว้บนหน้าจอ">
     <svg class="i" aria-hidden="true"><use href="#i-install"/></svg>
     <span class="fab-label">ติดตั้งแอป</span>
@@ -464,8 +466,8 @@
   </dialog>
   <script src="./config.js"></script>
   <script src="./eservice-data.js"></script>
-  <script src="./illus.js?v=il1"></script>
-  <script src="./app.js?v=il1"></script>
+  <script src="./illus.js?v=il2"></script>
+  <script src="./app.js?v=il2"></script>
   <script src="./home.js?v=hs1"></script>
 </body>
 </html>

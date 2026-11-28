@@ -181,12 +181,13 @@
   const a = /^#[0-9a-f]{6}$/i.test(color || "") ? color : "#8A6CFF", d = mix(a, K, .28);
   const draw = A[icon] || A.link;
   const ca = hex(a); Y = (Math.abs(ca[0] - 255) + Math.abs(ca[1] - 201) + Math.abs(ca[2] - 60) < 150) ? "#FF8A3D" : "#FFC93C";   // ปุ่มสีเหลือง → ใช้ส้มแทนให้ตัดกัน
-  // ฉากหลังร่วม: วงแสง เมฆ เนินเขา จุดประกาย
-  const bg = `<circle cx="168" cy="20" r="34" fill="${W}" opacity=".32"/><circle cx="24" cy="118" r="30" fill="${W}" opacity=".18"/>`
-   + `<path d="M22 34a9 9 0 0 1 17-4 7 7 0 0 1 9 7H16a6 6 0 0 1 6-3z" fill="${W}" opacity=".75"/>`
-   + `<path d="M0 116Q46 100 96 110T200 106V130H0z" fill="${mix(a, W, .55)}" opacity=".55"/>`
-   + `<circle cx="184" cy="74" r="2.5" fill="${W}" opacity=".8"/><circle cx="16" cy="70" r="2" fill="${W}" opacity=".8"/>`;
-  return `<svg class="art-svg" viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${bg}<g class="art-obj">${draw(a, d)}</g></svg>`;
+  // ฉากหลังร่วม (การ์ดแนวตั้ง 200×190): ด้านบนเว้นให้ชื่อระบบ วัตถุอยู่ครึ่งล่าง
+  const bg = `<circle cx="176" cy="18" r="36" fill="${W}" opacity=".3"/><circle cx="18" cy="182" r="34" fill="${W}" opacity=".18"/>`
+   + `<path d="M150 78a9 9 0 0 1 17-4 7 7 0 0 1 9 7h-32a6 6 0 0 1 6-3z" fill="${W}" opacity=".7"/>`
+   + `<path d="M0 166Q46 150 96 160T200 156V190H0z" fill="${mix(a, W, .5)}" opacity=".6"/>`
+   + `<circle cx="188" cy="118" r="2.5" fill="${W}" opacity=".8"/><circle cx="12" cy="104" r="2" fill="${W}" opacity=".8"/>`;
+  return `<svg class="art-svg" viewBox="0 0 200 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${bg}<g transform="translate(-7 38) scale(1.11)"><g class="art-obj">${draw(a, d)}</g></g></svg>`;
  };
- window.illusBg = c => { const a = /^#[0-9a-f]{6}$/i.test(c || "") ? c : "#8A6CFF"; return `linear-gradient(160deg,${mix(a, W, .86)} 0%,${mix(a, W, .62)} 100%)`; };
+ window.illusBg = c => { const a = /^#[0-9a-f]{6}$/i.test(c || "") ? c : "#8A6CFF"; return `linear-gradient(170deg,${mix(a, W, .9)} 0%,${mix(a, W, .74)} 45%,${mix(a, W, .56)} 100%)`; };
+ window.illusInk = c => mix(/^#[0-9a-f]{6}$/i.test(c || "") ? c : "#8A6CFF", K, .62);   // สีตัวหนังสือบนภาพ
 })();
