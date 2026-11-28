@@ -133,7 +133,7 @@ function renderCards(){
  systems.forEach((s, idx) => {
   const c = document.createElement("a");
   c.className = "system-card"; c.href = safeUrl(s.url); c.target = "_blank"; c.rel = "noopener noreferrer";
-  c.dataset.id = s.id; c.style.setProperty("--i", Math.min(idx, 10)); c.style.setProperty("--accent", s.color); if(window.illusInk) c.style.setProperty("--ink", window.illusInk(s.color));
+  c.dataset.id = s.id; c.style.setProperty("--i", Math.min(idx, 10)); c.style.setProperty("--accent", s.color); if(window.illusInk) c.style.setProperty("--ink", window.illusInk(s.color)); c.style.setProperty("--tl", Math.max(10, String(s.name).replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, "").length));   // ความยาวชื่อ (ไม่นับสระบน/ล่าง วรรณยุกต์) → ย่อฟอนต์ชื่อยาวให้พอดีบรรทัดเดียว
   c.innerHTML = cardInner(s);
   c.querySelector(".favorite-btn").addEventListener("click", e => {
    e.preventDefault(); e.stopPropagation();

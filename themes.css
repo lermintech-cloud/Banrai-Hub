@@ -303,14 +303,21 @@ html:root[data-layout="illus"] :is(.card-grid,.theme-preview,.form-preview) .car
 html:root[data-layout="illus"] :is(.card-grid,.theme-preview,.form-preview) :is(.card-icon,.card-description,.card-footer){display:none!important}
 html:root[data-layout="illus"] :is(.card-grid,.theme-preview,.form-preview) .favorite-btn{width:22px;height:22px;margin:0;font-size:12px;color:#6B7287;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:none}
 html:root[data-layout="illus"] :is(.card-grid,.theme-preview,.form-preview) .favorite-btn.is-favorite{color:#FF9F0A;background:rgba(255,255,255,.92)}
-html:root[data-layout="illus"] :is(.card-grid,.theme-preview,.form-preview) .card-title{position:absolute;z-index:1;top:5px;left:5px;max-width:calc(100% - 34px);margin:0!important;padding:.08em .5em 0!important;border-radius:5px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
- font-family:"Mali","Noto Sans Thai",sans-serif;font-size:12.5px!important;line-height:1.75;font-weight:700;letter-spacing:0;color:var(--ink,#1E2235)!important;text-shadow:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+html:root[data-layout="illus"] :is(.card-grid,.theme-preview,.form-preview) .card-title{position:absolute;z-index:1;top:5px;left:5px;max-width:calc(100% - 34px);margin:0!important;padding:.06em .5em 0!important;border-radius:6px;background:rgba(255,255,255,.93);box-shadow:0 2px 6px rgba(20,24,40,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ animation:titleBob 3.4s ease-in-out infinite;animation-delay:calc(var(--i,0) * -.43s);will-change:transform;
+ font-family:"Mali","Noto Sans Thai",sans-serif;font-size:15px!important;line-height:1.7;font-weight:700;letter-spacing:0;color:var(--ink,#1E2235)!important;text-shadow:none!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+html:root[data-layout="illus"] .card-grid .card-title{font-size:min(15px,calc(176px / var(--tl,10)))!important}
 html:root[data-layout="illus"] .system-card:hover{transform:translateY(-2px)!important}
 html:root[data-layout="illus"] .system-card:active{transform:scale(.97)!important}
 html:root[data-layout="illus"][data-skin="midnight"] .card-art{filter:saturate(.95) brightness(.94)}
 html:root[data-layout="illus"][data-motion="calm"] .art-obj{transition:none}
-@media(min-width:761px){html:root[data-layout="illus"] .card-grid .card-title{font-size:14px!important;top:7px;left:7px}html:root[data-layout="illus"] .card-grid .favorite-btn{width:26px;height:26px;font-size:14px}html:root[data-layout="illus"] .card-grid .card-head{top:6px;right:6px}}
-html:root[data-layout="illus"] .theme-preview .card-title{font-size:9.5px!important;top:3px;left:3px;max-width:calc(100% - 22px);border-radius:4px}
+@keyframes titleBob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-2px) rotate(-.6deg)}60%{transform:translateY(.5px) rotate(.4deg)}}
+html:root[data-layout="illus"] .system-card:hover .card-title{animation-duration:1.2s}
+html:root[data-layout="illus"][data-motion="calm"] .card-title{animation:none!important}
+@media(prefers-reduced-motion:reduce){html:root[data-layout="illus"] .card-title{animation:none!important}}
+@media(max-width:360px){html:root[data-layout="illus"] .card-grid .card-title{font-size:min(14px,calc(150px / var(--tl,10)))!important}}
+@media(min-width:761px){html:root[data-layout="illus"] .card-grid .card-title{font-size:min(17px,calc(240px / var(--tl,10)))!important;top:7px;left:7px}html:root[data-layout="illus"] .card-grid .favorite-btn{width:26px;height:26px;font-size:14px}html:root[data-layout="illus"] .card-grid .card-head{top:6px;right:6px}}
+html:root[data-layout="illus"] .theme-preview .card-title{font-size:10.5px!important;top:3px;left:3px;max-width:calc(100% - 22px);border-radius:4px}
 html:root[data-layout="illus"] .theme-preview .favorite-btn{width:15px;height:15px;font-size:9px}
 html:root[data-layout="illus"] .theme-preview .card-head{top:3px;right:3px}
 html:root[data-layout="illus"] .form-preview .system-card{max-width:240px}
