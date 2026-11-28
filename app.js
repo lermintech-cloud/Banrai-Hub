@@ -519,7 +519,8 @@ function cleanBanner(o, allowData = true){
 /* แสดง/ซ่อนส่วนต่างๆ บนหน้า (true = แสดง) — การ์ดระบบและเมนูล่างแสดงเสมอ */
 const SEC_LIST = [["hero","ส่วนหัว (แบนเนอร์)","image"],["search","ช่องค้นหา","search"],["home","หน้าจอของฉัน","phone"],["es","บริการ สพป.","building"],
  ["title","หัวข้อ “ระบบงาน”","type"],["filter","แถบปุ่มกรองหมวด (จอคอม)","sliders"],["footer","ท้ายหน้า (ข้อมูลโรงเรียน)","info"],["fab","ปุ่มลอย “ติดตั้งแอป”","install"]];
-function cleanSec(o){ o = o && typeof o === "object" ? o : {}; const out = {}; SEC_LIST.forEach(([k]) => { out[k] = !(o[k] === false || o[k] === 0); }); return out; }
+const SEC_DEFAULT_OFF = ["home"];   // ส่วนที่ซ่อนไว้เป็นค่าเริ่มต้น (ยังไม่เคยตั้งค่า = ซ่อน)
+function cleanSec(o){ o = o && typeof o === "object" ? o : {}; const out = {}; SEC_LIST.forEach(([k]) => { out[k] = SEC_DEFAULT_OFF.includes(k) ? (o[k] === true || o[k] === 1) : !(o[k] === false || o[k] === 0); }); return out; }
 function cleanTheme(o){ o = o && typeof o === "object" ? o : {}; const t = {}; for(const k in THEME_DEFAULT) t[k] = THEME_OPTS[k].includes(o[k]) ? o[k] : THEME_DEFAULT[k]; t.banner = cleanBanner(o.banner); t.hero = cleanHero(o.hero); t.sec = cleanSec(o.sec); return t; }
 function readLS(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch{ return null; } }
 let themeLocal = cleanTheme(readLS(THEME_KEY));

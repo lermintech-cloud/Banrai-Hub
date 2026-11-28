@@ -292,7 +292,9 @@ function validateHero_(h) {
 function validateSec_(s) {
   s = (s && typeof s === 'object') ? s : {};
   const out = {};
-  ['hero', 'search', 'home', 'es', 'title', 'filter', 'footer', 'fab'].forEach(function (k) { out[k] = !(s[k] === false || s[k] === 0); });
+  ['hero', 'search', 'home', 'es', 'title', 'filter', 'footer', 'fab'].forEach(function (k) {
+    out[k] = (k === 'home') ? (s[k] === true || s[k] === 1) : !(s[k] === false || s[k] === 0);   // home (หน้าจอของฉัน) ซ่อนเป็นค่าเริ่มต้น
+  });
   return out;
 }
 
