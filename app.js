@@ -120,8 +120,9 @@ const favoritesKey = "banrai-school-hub-favorites-v1";
 function getFavorites(){try{return JSON.parse(localStorage.getItem(favoritesKey)||"[]")}catch{return []}}
 function saveFavorites(ids){try{localStorage.setItem(favoritesKey,JSON.stringify(ids))}catch{}}
 
+const cardArt = s => window.illusArt ? `<span class="card-art" style="background:${window.illusBg(s.color)}">${window.illusArt(s.icon, s.color)}</span>` : "";   // ภาพประกอบ (แสดงเฉพาะรูปแบบ "การ์ดภาพประกอบ")
 function cardInner(s){
- return `<div class="card-head"><span class="card-icon" data-ist="${theme.ics}">${svgIcon(s.icon)}</span><button type="button" class="favorite-btn" title="รายการโปรด">${ui("star")}</button></div><h4 class="card-title">${esc(s.name)}</h4><p class="card-description">${esc(s.desc)}</p><div class="card-footer"><span class="card-tag"${s.tag?"":" hidden"}>${esc(s.tag)}</span><span class="card-open" aria-hidden="true">${ui("open")}</span></div>`;
+ return `${cardArt(s)}<div class="card-head"><span class="card-icon" data-ist="${theme.ics}">${svgIcon(s.icon)}</span><button type="button" class="favorite-btn" title="รายการโปรด">${ui("star")}</button></div><h4 class="card-title">${esc(s.name)}</h4><p class="card-description">${esc(s.desc)}</p><div class="card-footer"><span class="card-tag"${s.tag?"":" hidden"}>${esc(s.tag)}</span><span class="card-open" aria-hidden="true">${ui("open")}</span></div>`;
 }
 function showSkeleton(){
  const n = {student:2,academic:4,operations:3,dept_hr:0,dept_budget:0,dept_general:0,docs:0,ict:0,community:0,forms:0};
@@ -444,10 +445,10 @@ async function refreshSystems(){
 /* ===== หน้าตา: การ์ดพาสเทล / เทกเจอร์ / โคมลอย (จำในเครื่องนี้) ===== */
 const THEME_KEY = "banrai-hub-theme-v1";
 const THEME_OPTS = {cards:["pastel","plain"],tint:["soft","mid","vivid"],tex:["none","dots","grain","gingham","linen"],lantern:["on","off"],count:["low","mid","high"],wig:["soft","mid","strong"],
- skin:["classic","auto","midnight","aurora","candy","sakura","forest","sunset","graphite"],layout:["card","grid","list","tile"],
+ skin:["classic","auto","midnight","aurora","candy","sakura","forest","sunset","graphite"],layout:["illus","card","grid","list","tile"],
  ics:["classic","ios","glass","jelly","tonal","neu","neon","outline"],shape:["auto","squircle","circle","rounded","square","leaf"],
  isize:["s","m","l"],iw:["thin","reg","bold"],accent:["own","theme"],motion:["on","calm"]};
-const THEME_DEFAULT = {cards:"plain",tint:"soft",tex:"none",lantern:"off",count:"mid",wig:"soft",skin:"classic",layout:"card",ics:"ios",shape:"auto",isize:"m",iw:"reg",accent:"own",motion:"on"};
+const THEME_DEFAULT = {cards:"plain",tint:"soft",tex:"none",lantern:"off",count:"mid",wig:"soft",skin:"classic",layout:"illus",ics:"ios",shape:"auto",isize:"m",iw:"reg",accent:"own",motion:"on"};
 const ROOT_KEYS = ["cards","tint","tex","lantern","skin","layout","ics","shape","isize","iw","accent","motion"];   // ค่าที่ส่งให้ CSS ผ่าน data-* บน <html>
 const VISUAL_DEFAULT = (({lantern,count,wig,...v}) => v)(THEME_DEFAULT);                                         // ชุดสำเร็จรูปไม่แตะโคมลอย
 const LANTERN_N = {low:5,mid:8,high:12}, LANTERN_WIG = {soft:.6,mid:1,strong:1.7};
@@ -565,7 +566,7 @@ const resolveSkin = v => v === "auto" ? (mqDark.matches ? "midnight" : "classic"
 if(mqDark.addEventListener) mqDark.addEventListener("change", () => { if(theme.skin === "auto") applyTheme(); });
 
 const SKIN_LIST = [["classic","iOS สว่าง"],["auto","ตามระบบ"],["midnight","iOS มืด"],["aurora","ออโรร่า"],["candy","แคนดี้"],["sakura","ซากุระ"],["forest","ฟอเรสต์"],["sunset","ซันเซ็ต"],["graphite","กราไฟต์"]];
-const LAYOUT_LIST = [["card","การ์ด"],["grid","กริดไอโฟน"],["list","รายการ"],["tile","กระเบื้องสี"]];
+const LAYOUT_LIST = [["illus","การ์ดภาพประกอบ"],["card","การ์ด"],["grid","กริดไอโฟน"],["list","รายการ"],["tile","กระเบื้องสี"]];
 const ICS_LIST = [["ios","ไอโฟน iOS"],["classic","ขาวนวล"],["glass","กระจกฝ้า"],["jelly","เจลลี่ 3D"],["tonal","โทนอ่อน"],["neu","นูนนุ่ม"],["neon","นีออน"],["outline","เส้นมินิมอล"]];
 const SHAPE_LIST = [["auto","ตามสไตล์","36%"],["squircle","สควิร์เคิล","22.4%"],["circle","วงกลม","50%"],["rounded","มนมาก","34%"],["square","เหลี่ยมมน","12%"],["leaf","ใบไม้","50% 12% 50% 12%"]];
 const ICS_DEMO = {   // สีตัวอย่าง + พื้นหลังตัวอย่างของแต่ละสไตล์
@@ -574,7 +575,8 @@ const ICS_DEMO = {   // สีตัวอย่าง + พื้นหลั�
  tonal:["#16B364","var(--sk-surf2)"], neu:["#FF8A00","var(--sk-surf)"], neon:["#22D3EE","#10142B"], outline:["#3D5AFE","var(--sk-surf2)"]
 };
 const PRESETS = [
- {id:"classic",n:"มาตรฐาน",set:{}},
+ {id:"classic",n:"ภาพประกอบสดใส",set:{}},
+ {id:"plaincard",n:"การ์ดเรียบ",set:{layout:"card"}},
  {id:"iphone",n:"iPhone",set:{skin:"aurora",layout:"grid",ics:"ios",shape:"squircle"}},
  {id:"glass",n:"กระจกออโรร่า",set:{skin:"aurora",ics:"glass",tint:"soft",tex:"none"}},
  {id:"neon",n:"มิดไนต์นีออน",set:{skin:"midnight",ics:"neon",shape:"squircle",tex:"none"}},
@@ -587,7 +589,7 @@ const PRESETS = [
 const optBtn = (v, inner, name, cls) => `<button type="button" class="opt${cls ? " " + cls : ""}" data-v="${v}" aria-label="${name}">${inner}<span class="opt-name">${name}</span></button>`;
 const skinMock = pv => `<div class="skin-pv sk-mock" data-pv="${pv}"><b class="sk-hero"></b><span class="sk-row"><i></i><i></i></span><span class="sk-row"><i></i><i></i></span></div>`;
 const skinThumb = v => v === "auto" ? `<div class="sk-auto">${skinMock("classic")}${skinMock("midnight")}</div>` : skinMock(v);
-const LAYOUT_THUMB = {card:'<div class="lo-pv lo-card"><i></i><i></i><i></i><i></i></div>',grid:'<div class="lo-pv lo-grid">'+"<i></i>".repeat(8)+'</div>',list:'<div class="lo-pv lo-list"><i></i><i></i><i></i></div>',tile:'<div class="lo-pv lo-tile"><i></i><i></i><i></i><i></i></div>'};
+const LAYOUT_THUMB = {illus:'<div class="lo-pv lo-illus"><i></i><i></i><i></i><i></i></div>',card:'<div class="lo-pv lo-card"><i></i><i></i><i></i><i></i></div>',grid:'<div class="lo-pv lo-grid">'+"<i></i>".repeat(8)+'</div>',list:'<div class="lo-pv lo-list"><i></i><i></i><i></i></div>',tile:'<div class="lo-pv lo-tile"><i></i><i></i><i></i><i></i></div>'};
 const icsThumb = v => `<div class="ics-bg" style="background:${ICS_DEMO[v][1]}"><span class="pv-ic" data-ist="${v}" style="--accent:${ICS_DEMO[v][0]}">${svgIcon("users")}</span></div>`;
 const shapeThumb = (v, r) => `<div class="shape-bg"><span class="pv-ic" data-ist="tonal" style="--accent:#6366F1;--ic-r:${r};width:34px;height:34px">${svgIcon("star")}</span></div>`;
 function presetThumb(p){

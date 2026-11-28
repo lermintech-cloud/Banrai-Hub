@@ -33,7 +33,7 @@ const THEME_OPTS = {
   tex: ['none', 'dots', 'grain', 'gingham', 'linen'],
   lantern: ['on', 'off'], count: ['low', 'mid', 'high'], wig: ['soft', 'mid', 'strong'],
   skin: ['classic', 'auto', 'midnight', 'aurora', 'candy', 'sakura', 'forest', 'sunset', 'graphite'],
-  layout: ['card', 'grid', 'list', 'tile'],
+  layout: ['illus', 'card', 'grid', 'list', 'tile'],
   ics: ['classic', 'ios', 'glass', 'jelly', 'tonal', 'neu', 'neon', 'outline'],
   shape: ['auto', 'squircle', 'circle', 'rounded', 'square', 'leaf'],
   isize: ['s', 'm', 'l'], iw: ['thin', 'reg', 'bold'], accent: ['own', 'theme'], motion: ['on', 'calm']
