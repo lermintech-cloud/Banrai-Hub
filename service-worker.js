@@ -1,4 +1,4 @@
-const CACHE_NAME = "banrai-school-hub-v24";
+const CACHE_NAME = "banrai-school-hub-v25";
 const APP_SHELL = ["./", "./index.html", "./style.css", "./themes.css", "./eservice.css", "./eservice-data.js", "./illus.js", "./fonts/Mali-Bold.woff", "./app.js", "./home.js", "./home.css", "./config.js", "./manifest.json", "./icons/logo.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/favicon.png", "./icons/splash-logo.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));

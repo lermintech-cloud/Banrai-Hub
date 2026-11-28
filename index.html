@@ -22,7 +22,7 @@
   try{var _t=JSON.parse(localStorage.getItem("banrai-hub-theme-v1")||"{}"),_r=document.documentElement;["cards","tint","tex","lantern","skin","layout","ics","shape","isize","iw","accent","motion"].forEach(function(k){if(_t[k])_r.dataset[k]=_t[k]});if(_t.skin==="auto")_r.dataset.skin=matchMedia("(prefers-color-scheme: dark)").matches?"midnight":"classic"}catch(e){}</script>
   <link rel="stylesheet" href="./style.css?v=ios1">
   <link rel="preload" href="./fonts/Mali-Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./themes.css?v=il3">
+  <link rel="stylesheet" href="./themes.css?v=sec1">
   <link rel="stylesheet" href="./eservice.css?v=ios1">
   <link rel="stylesheet" href="./home.css?v=hs1">
 </head>
@@ -61,6 +61,7 @@
   <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M10 2.5h4M12 2.5v2"/><path d="M7 10a5 5 0 0 1 10 0v4.5a5 5 0 0 1-10 0z"/><path d="M7.5 12.5h9M10 21.5h4"/></symbol>
   <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8.5h10.5a3 3 0 1 0-3-3M3 15.5h13.5a3 3 0 1 1-3 3M3 12h16.5"/></symbol>
   <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
   <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V4.5h14V7M12 4.5v15M9 19.5h6"/></symbol>
@@ -206,6 +207,7 @@
   </nav>
   <div class="quick-scrim" id="quickScrim" hidden></div>
   <div class="quick-menu" id="quickMenu" role="menu" aria-label="เมนูด่วน" hidden></div>
+  <button class="float-gear" id="floatGear" type="button" aria-label="ตั้งค่า" title="ตั้งค่า"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button>
   <div class="cat-scrim" id="catScrim" hidden></div>
   <div class="cat-sheet" id="catSheet" role="menu" aria-label="เลือกหมวดหมู่" hidden></div>
   <button class="install-fab" id="installFab" type="button" aria-label="ติดตั้งแอป" title="ติดตั้งแอปไว้บนหน้าจอ">
@@ -261,6 +263,14 @@
         <summary><span class="sec-ic" style="--c:#F59E0B"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="sec-tt"><b>ชุดสำเร็จรูป</b><small data-sum="preset">แตะครั้งเดียวเปลี่ยนทั้งหน้าตา</small></span><i class="sec-chev" aria-hidden="true"></i></summary>
         <div class="sec-body">
           <div class="preset-row" id="presetRow"></div>
+        </div>
+      </details>
+      <details class="st-sec">
+        <summary><span class="sec-ic" style="--c:#F43F5E"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></span><span class="sec-tt"><b>แสดง/ซ่อนส่วนต่างๆ</b><small data-sum="sec"></small></span><i class="sec-chev" aria-hidden="true"></i></summary>
+        <div class="sec-body">
+          <div class="th-actions sec-quick"><button type="button" class="st-btn" id="secOnlyCards"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg>แสดงแค่การ์ด</button><button type="button" class="st-btn ghost" id="secAll">แสดงทั้งหมด</button></div>
+          <div id="secBox"></div>
+          <p class="st-hint">การ์ดระบบและแถบเมนูล่างแสดงเสมอ • ซ่อนส่วนหัวแล้วยังเข้าตั้งค่าได้จากปุ่ม ⚙ (มือถือ: เมนูล่าง • จอคอม: ปุ่มลอยมุมขวาบน)</p>
         </div>
       </details>
       <details class="st-sec">
@@ -467,8 +477,8 @@
   </dialog>
   <script src="./config.js"></script>
   <script src="./eservice-data.js"></script>
-  <script src="./illus.js?v=il3"></script>
-  <script src="./app.js?v=il3"></script>
+  <script src="./illus.js?v=sec1"></script>
+  <script src="./app.js?v=sec1"></script>
   <script src="./home.js?v=hs1"></script>
 </body>
 </html>

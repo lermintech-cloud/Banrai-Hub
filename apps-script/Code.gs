@@ -264,6 +264,7 @@ function validateTheme_(o) {
   if (typeof bn === 'string') return bn;
   out.banner = bn;
   out.hero = validateHero_(o.hero);
+  out.sec = validateSec_(o.sec);
   return out;
 }
 
@@ -284,6 +285,14 @@ function validateHero_(h) {
       dx: clampNum_(g.dx, -50, 50, 0, true), dy: clampNum_(g.dy, -200, 300, 0), sz: clampNum_(g.sz, 50, 160, 100)
     };
   });
+  return out;
+}
+
+// แสดง/ซ่อนส่วนต่างๆ บนหน้า (true = แสดง) — ต้องตรงกับ SEC_LIST ใน app.js
+function validateSec_(s) {
+  s = (s && typeof s === 'object') ? s : {};
+  const out = {};
+  ['hero', 'search', 'home', 'es', 'title', 'filter', 'footer', 'fab'].forEach(function (k) { out[k] = !(s[k] === false || s[k] === 0); });
   return out;
 }
 

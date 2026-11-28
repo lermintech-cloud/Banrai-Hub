@@ -401,7 +401,7 @@ $("favoritesNav").addEventListener("click", () => { activeFilter = "favorite"; a
 /* ===== เมนูด่วน: กดปุ่มแว่นขยายด้านล่างแล้วมีปุ่มลัด 3 ปุ่มเด้งขึ้น (ตั้งค่าได้ในตั้งค่า > เมนูด่วน) ===== */
 const QUICK_KEY = "banrai-hub-quick-v1", QUICK_DEFAULT = ["search","favorites","es"];
 const QUICK_ACTIONS = {
- search:{ic:"search", label:"ค้นหา", run(){ searchInput.focus(); window.scrollTo({top:document.querySelector(".search-panel").getBoundingClientRect().top+window.scrollY-20,behavior:"smooth"}); }},
+ search:{ic:"search", label:"ค้นหา", run(){ document.documentElement.classList.add("show-search"); searchInput.focus(); window.scrollTo({top:document.querySelector(".search-panel").getBoundingClientRect().top+window.scrollY-20,behavior:"smooth"}); }},
  favorites:{ic:"star", label:"รายการโปรด", run(){ activeFilter = "favorite"; applyFilters(); document.querySelector(".welcome-row").scrollIntoView({behavior:"smooth"}); }},
  es:{ic:"building", label:"บริการ สพป.", run(){ openEs(); }},
  home:{ic:"home", label:"หน้าหลัก", run(){ activeFilter = "all"; searchInput.value = ""; applyFilters(); window.scrollTo({top:0,behavior:"smooth"}); }},
@@ -516,7 +516,11 @@ function cleanBanner(o, allowData = true){
  if(!ok) url = "";
  return {url, x:num(o.x,0,100,50,1), y:num(o.y,0,100,50,1), zoom:num(o.zoom,100,300,100), h:num(o.h,0,420,0), ov:num(o.ov,-60,60,0)};
 }
-function cleanTheme(o){ o = o && typeof o === "object" ? o : {}; const t = {}; for(const k in THEME_DEFAULT) t[k] = THEME_OPTS[k].includes(o[k]) ? o[k] : THEME_DEFAULT[k]; t.banner = cleanBanner(o.banner); t.hero = cleanHero(o.hero); return t; }
+/* แสดง/ซ่อนส่วนต่างๆ บนหน้า (true = แสดง) — การ์ดระบบและเมนูล่างแสดงเสมอ */
+const SEC_LIST = [["hero","ส่วนหัว (แบนเนอร์)","image"],["search","ช่องค้นหา","search"],["home","หน้าจอของฉัน","phone"],["es","บริการ สพป.","building"],
+ ["title","หัวข้อ “ระบบงาน”","type"],["filter","แถบปุ่มกรองหมวด (จอคอม)","sliders"],["footer","ท้ายหน้า (ข้อมูลโรงเรียน)","info"],["fab","ปุ่มลอย “ติดตั้งแอป”","install"]];
+function cleanSec(o){ o = o && typeof o === "object" ? o : {}; const out = {}; SEC_LIST.forEach(([k]) => { out[k] = !(o[k] === false || o[k] === 0); }); return out; }
+function cleanTheme(o){ o = o && typeof o === "object" ? o : {}; const t = {}; for(const k in THEME_DEFAULT) t[k] = THEME_OPTS[k].includes(o[k]) ? o[k] : THEME_DEFAULT[k]; t.banner = cleanBanner(o.banner); t.hero = cleanHero(o.hero); t.sec = cleanSec(o.sec); return t; }
 function readLS(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch{ return null; } }
 let themeLocal = cleanTheme(readLS(THEME_KEY));
 let themeMode = (() => { try{ return localStorage.getItem(THEME_MODE_KEY) === "local" ? "local" : "online"; }catch{ return "online"; } })();
@@ -656,7 +660,7 @@ function syncSummaries(){
 document.querySelectorAll("#vTheme details.st-sec").forEach(d => d.addEventListener("toggle", () => {   // เปิดทีละหมวด
  if(d.open) document.querySelectorAll("#vTheme details.st-sec").forEach(o => { if(o !== d) o.open = false; });
 }));
-function syncThemeUI(){ syncSummaries(); syncScopeUI(); syncBannerUI(); syncHeroUI();
+function syncThemeUI(){ syncSummaries(); syncScopeUI(); syncBannerUI(); syncHeroUI(); syncSecUI();
  document.querySelectorAll("#vTheme [data-key]").forEach(box => box.querySelectorAll("button[data-v]").forEach(b => {
   const on = theme[box.dataset.key] === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
  }));
@@ -669,13 +673,13 @@ function applyTheme(){
  document.querySelectorAll(".card-icon").forEach(el => { el.dataset.ist = theme.ics; });
  if(metaTheme) metaTheme.content = SKIN_META[r.dataset.skin] || META0;
  if(lanternLayer) lanternLayer.style.setProperty("--wig", LANTERN_WIG[theme.wig]);
- applyBanner(); applyHero(); sizeLanternLayer(); buildLanterns(); syncThemeUI();
+ applyBanner(); applyHero(); applySec(); sizeLanternLayer(); buildLanterns(); syncThemeUI();
 }
 document.querySelectorAll("#vTheme [data-key]").forEach(box => box.addEventListener("click", e => {
  const b = e.target.closest("button[data-v]"); if(!b) return;
  setTheme({[box.dataset.key]: b.dataset.v});
 }));
-$("themeReset").addEventListener("click", () => { if(setTheme({...THEME_DEFAULT, banner:{...BANNER_DEFAULT}, hero:cleanHero()})) showToast("คืนค่าหน้าตาเริ่มต้นแล้ว"); });
+$("themeReset").addEventListener("click", () => { if(setTheme({...THEME_DEFAULT, banner:{...BANNER_DEFAULT}, hero:cleanHero(), sec:cleanSec()})) showToast("คืนค่าหน้าตาเริ่มต้นแล้ว"); });
 
 /* ===== ตัวเลือกขอบเขต: ส่วนกลาง / ของฉัน + โหมดผู้ดูแล ===== */
 function syncScopeUI(){
@@ -831,6 +835,27 @@ bnBox.addEventListener("pointermove", e => {
 });
 const bnEnd = () => { if(!bnDrag) return; bnDrag = null; bnBox.classList.remove("drag"); setBanner({}, true); };
 bnBox.addEventListener("pointerup", bnEnd); bnBox.addEventListener("pointercancel", bnEnd);
+
+/* ===== แสดง/ซ่อนส่วนต่างๆ บนหน้า ===== */
+const secKey = k => "sec" + k[0].toUpperCase() + k.slice(1);       // hero → data-sec-hero
+function applySec(){ const s = cleanSec(theme.sec), r = document.documentElement; SEC_LIST.forEach(([k]) => { r.dataset[secKey(k)] = s[k] ? "on" : "off"; }); }
+const secBox = $("secBox");
+secBox.innerHTML = SEC_LIST.map(([k, n, ic]) => `<div class="hd-g sec-g" data-sec="${k}"><div class="hd-h"><b>${ui(ic)}${n}</b><div class="seg hd-seg"><button type="button" data-on="1">แสดง</button><button type="button" data-on="0">ซ่อน</button></div></div></div>`).join("");
+function syncSecUI(){
+ const s = cleanSec(theme.sec);
+ secBox.querySelectorAll(".sec-g").forEach(el => el.querySelectorAll(".hd-seg button").forEach(b => { const on = (b.dataset.on === "1") === s[el.dataset.sec]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }));
+ const off = SEC_LIST.filter(([k]) => !s[k]).length, sum = document.querySelector('[data-sum="sec"]');
+ if(sum) sum.textContent = off === SEC_LIST.length ? "แสดงแค่การ์ด" : off ? `ซ่อน ${off} ส่วน` : "แสดงครบ";
+}
+function setSec(patch){
+ if(!canEditTheme()){ showToast("หน้าตาส่วนกลางแก้ได้เฉพาะผู้ดูแล — สลับเป็น “ของฉัน” เพื่อปรับเฉพาะเครื่องนี้"); return false; }
+ setPart("sec", cleanSec({...cleanSec(theme.sec), ...patch}), true); applySec(); syncSecUI(); return true;
+}
+secBox.addEventListener("click", e => { const g = e.target.closest(".sec-g"), b = e.target.closest(".hd-seg button"); if(g && b) setSec({[g.dataset.sec]: b.dataset.on === "1"}); });
+$("secOnlyCards").addEventListener("click", () => { if(setSec(Object.fromEntries(SEC_LIST.map(([k]) => [k, false])))) showToast("แสดงแค่การ์ดแล้ว"); });
+$("secAll").addEventListener("click", () => { if(setSec(Object.fromEntries(SEC_LIST.map(([k]) => [k, true])))) showToast("แสดงทุกส่วนแล้ว"); });
+$("floatGear").addEventListener("click", () => openSettings());
+searchInput.addEventListener("blur", () => { if(!searchInput.value) document.documentElement.classList.remove("show-search"); });
 
 /* ===== องค์ประกอบในส่วนหัว: แสดง/ซ่อน + เลื่อนตำแหน่ง + ขนาด ===== */
 const HERO_VAR = {brand:"hb", text:"ht", mascot:"hm"};
