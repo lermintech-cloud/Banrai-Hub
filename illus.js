@@ -177,16 +177,152 @@
    + sp(46, 44, 6, W) + sp(150, 100, 5, P)
  };
 
+ /* ===== ฉากเรื่องราว (การ์ดแนวนอน 200×95) ===== */
+ const WD = "#E2A86B", WL = "#F2C48D", WK = "#B9845A", GR = "#6CCB8F", GL = "#A8E6B8";
+ const SK = [S, "#F1C29A", "#E0A47E"], HR = ["#3B2B3A", "#5A3A2E", "#2B2F4A", "#7A4A2E"];
+ // คน: พิกัดเฉพาะตัว (เท้าอยู่ y=0 สูง 56) • aL/aR = จุดข้อศอก/มือ • hs = ทรงผม short|long|bun|cap
+ const person = o => {
+  const sk = o.skin || S, sh = o.shirt, pa = o.pants || K, hr = o.hair || HR[0];
+  const aL = o.aL || [[-10.5,-28],[-10.5,-21]], aR = o.aR || [[10.5,-28],[10.5,-21]];
+  const arm = (sx, pts) => `<path d="M${sx} -36.5L${pts.map(p => p.join(" ")).join("L")}" fill="none" stroke="${sh}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const hand = pts => { const p = pts[pts.length - 1]; return `<circle cx="${p[0]}" cy="${p[1]}" r="2.3" fill="${sk}"/>`; };
+  let g = "";
+  if(o.hs === "long") g += `<path d="M-9.6 -48Q-10.6 -35 -7 -33.5H7Q10.6 -35 9.6 -48Z" fill="${hr}"/>`;
+  if(o.hs === "bun") g += `<circle cx="0" cy="-57.5" r="4.3" fill="${hr}"/>`;
+  if(o.back) g += o.back;
+  if(!o.noLegs){
+   g += o.skirt ? `<rect x="-5.5" y="-15" width="3.6" height="14" fill="${sk}"/><rect x="1.9" y="-15" width="3.6" height="14" fill="${sk}"/><path d="M-8.5 -20L-10.5 -10H10.5L8.5 -20Z" fill="${pa}"/>`
+    : `<rect x="-7" y="-19.5" width="6" height="18.5" rx="1.5" fill="${pa}"/><rect x="1" y="-19.5" width="6" height="18.5" rx="1.5" fill="${pa}"/>`;
+   g += `<ellipse cx="-4.3" cy="-1" rx="4.3" ry="2" fill="${K}"/><ellipse cx="4.3" cy="-1" rx="4.3" ry="2" fill="${K}"/>`;
+  }
+  g += `<rect x="-2.3" y="-42" width="4.6" height="3.5" fill="${sk}"/><path d="M-9 -36.5Q-9 -40 -5.5 -40H5.5Q9 -40 9 -36.5L8 -18.5H-8Z" fill="${sh}"/><path d="M-3 -40L0 -36.8 3 -40Z" fill="${W}" opacity=".85"/>`;
+  g += `<circle cx="0" cy="-48" r="8.4" fill="${sk}"/>`;
+  g += o.hs === "cap" ? `<path d="M-8.9 -49A8.9 8.9 0 0 1 8.9 -49Z" fill="${o.capC || B}"/><rect x="-1" y="-50.5" width="13" height="2.6" rx="1.3" fill="${o.capC || B}"/>`
+   : `<path d="M-9 -47A9 9 0 0 1 9 -47Q2.1 -52.8 -9 -47Z" fill="${hr}"/>`;
+  g += `<circle cx="-3" cy="-46.6" r="1.1" fill="${K}"/><circle cx="3" cy="-46.6" r="1.1" fill="${K}"/><ellipse cx="-5.4" cy="-43.6" rx="1.7" ry="1.05" fill="${P}" opacity=".5"/><ellipse cx="5.4" cy="-43.6" rx="1.7" ry="1.05" fill="${P}" opacity=".5"/>`
+   + `<path d="M-2.1 -43.6q2.1 ${o.open ? 2.6 : 1.7} 4.2 0" fill="${o.open ? "#C0395A" : "none"}" stroke="${K}" stroke-width=".9" stroke-linecap="round"/>`;
+  g += arm(-7, aL) + arm(7, aR) + (o.hold || "") + hand(aL) + hand(aR);
+  return g;
+ };
+ const at = (x, y, sc, flip, g) => `<g transform="translate(${x} ${y}) scale(${flip ? -sc : sc} ${sc})">${g}</g>`;
+ const room = (a, floor = 84) => `<rect width="200" height="95" fill="${mix(a, W, .86)}"/><rect y="${floor}" width="200" height="${95 - floor}" fill="${mix(mix(a, W, .55), "#D9B48A", .45)}"/><rect y="${floor - 1.5}" width="200" height="2" fill="${mix(a, W, .62)}"/>`;
+ const sky = (a, sun = [130, 15]) => `<rect width="200" height="95" fill="${mix(a, W, .84)}"/><circle cx="${sun[0]}" cy="${sun[1]}" r="8" fill="${Y}" opacity=".95"/>`
+  + `<path d="M58 30a6 6 0 0 1 11-3 5 5 0 0 1 6 5H52a4 4 0 0 1 6-2z" fill="${W}" opacity=".9"/><path d="M170 42a5 5 0 0 1 9-2 4 4 0 0 1 5 4h-18a3.5 3.5 0 0 1 4-2z" fill="${W}" opacity=".85"/>`
+  + `<path d="M0 72Q40 58 90 68T200 64V95H0Z" fill="${GL}"/><rect y="84" width="200" height="11" fill="${GR}"/>`;
+ const tree = (x, y, r = 11) => `<rect x="${x-2}" y="${y}" width="4" height="${86 - y}" rx="1.5" fill="#9B6A4C"/><circle cx="${x}" cy="${y - r*.4}" r="${r}" fill="#4CC38A"/><circle cx="${x - r*.6}" cy="${y + r*.2}" r="${r*.7}" fill="#3FB07B"/>`;
+ const sdesk = (x, y = 70) => `<rect x="${x-15}" y="${y}" width="30" height="4" rx="1" fill="${WL}"/><rect x="${x-13}" y="${y+4}" width="26" height="${88-y-4}" fill="${WD}"/>`;
+ const desk = (x1, x2, y = 64) => `<rect x="${x1}" y="${y}" width="${x2-x1}" height="4.5" rx="1.5" fill="${WL}"/><rect x="${x1+3}" y="${y+4.5}" width="${x2-x1-6}" height="${88-y-4}" fill="${WD}"/><rect x="${x1+8}" y="${y+10}" width="${x2-x1-16}" height="2" rx="1" fill="${WK}" opacity=".5"/>`;
+ const bubble = (x, y, c = T) => `<circle cx="${x}" cy="${y}" r="5.2" fill="${c}"/><path d="M${x-2.2} ${y}l1.6 1.6 3-3.4" fill="none" stroke="${W}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const openBook = (c, y = -33) => `<path d="M0 ${y}Q-6 ${y-3} -12 ${y-1}V${y+9}Q-6 ${y+7} 0 ${y+10}Q6 ${y+7} 12 ${y+9}V${y-1}Q6 ${y-3} 0 ${y}Z" fill="${W}" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 ${y}V${y+10}" stroke="${c}" stroke-width="1"/>`;
+ const tablet = `<rect x="9" y="-40" width="11" height="15" rx="1.6" fill="${K}"/><rect x="10.3" y="-38.7" width="8.4" height="12.4" rx="1" fill="${W}"/><path d="M11.6 -35h5.6M11.6 -31.5h5.6M11.6 -28h3.6" stroke="${G}" stroke-width="1.2"/>`;
+ const confetti = (pts) => pts.map(([x, y, c, r], i) => i % 2 ? `<rect x="${x}" y="${y}" width="3" height="1.6" rx=".6" fill="${c}" transform="rotate(${r} ${x} ${y})"/>` : `<circle cx="${x}" cy="${y}" r="1.4" fill="${c}"/>`).join("");
+ const shelf = (x, y, w, h, n) => { let g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${WK}"/><rect x="${x+2.5}" y="${y+2.5}" width="${w-5}" height="${h-5}" fill="${mix(WK, W, .55)}"/>`;
+  const rows = n, rh = (h - 5) / rows, cs = [P, Y, T, B, "#8B5CF6", "#FF8A3D"];
+  for(let r = 0; r < rows; r++){ let bx = x + 4, k = r * 2; const by = y + 2.5 + (r + 1) * rh;
+   while(bx < x + w - 7){ const bw = 3 + (k % 3), bh = rh - 3 - (k % 2) * 2; g += `<rect x="${bx}" y="${by - bh}" width="${bw}" height="${bh}" rx=".6" fill="${cs[k % 6]}"/>`; bx += bw + .8; k++; }
+   g += `<rect x="${x+2.5}" y="${by - .8}" width="${w-5}" height="2" fill="${WK}"/>`; }
+  return g; };
+
+ const SC = {
+  users: (a, d) => room(a)
+   + `<rect x="112" y="11" width="80" height="42" rx="3" fill="#C99A63"/><rect x="115" y="14" width="74" height="36" rx="2" fill="#2E5E4E"/>`
+   + [22, 31, 40].map(y => `<path d="M120 ${y}l2.3 2.3 4-4.6" fill="none" stroke="${W}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="130" y="${y-1}" width="${y === 31 ? 22 : 32}" height="2.2" rx="1.1" fill="${W}" opacity=".75"/>`).join("")
+   + at(166, 88, 1, true, person({shirt:a, pants:d, skirt:true, hs:"long", hair:HR[1], aR:[[11,-30],[12,-33]], hold:tablet}))
+   + at(26, 92, .66, false, person({shirt:B, pants:K, hair:HR[0]}))
+   + at(60, 92, .66, false, person({shirt:P, pants:K, hs:"bun", hair:HR[3], skin:SK[1], open:true, aR:[[11,-44],[12,-57]]}))
+   + at(94, 92, .66, false, person({shirt:Y, pants:K, hair:HR[2], skin:SK[2], open:true, aR:[[11,-44],[12,-57]]}))
+   + sdesk(26) + sdesk(60) + sdesk(94) + bubble(70, 42) + bubble(104, 42),
+  home: (a, d) => sky(a, [118, 16]) + tree(20, 58, 12) + tree(44, 66, 8)
+   + `<path d="M154 84Q126 89 96 95H128Q144 90 164 84Z" fill="#F3E3C3"/>`
+   + `<rect x="140" y="52" width="46" height="33" fill="${W}"/><path d="M134 55L163 31L192 55Z" fill="${a}" stroke="${a}" stroke-width="4" stroke-linejoin="round"/><rect x="171" y="60" width="9" height="9" rx="1.5" fill="${Y}"/><path d="M175.5 60v9M171 64.5h9" stroke="${W}" stroke-width="1.2"/>`
+   + `<rect x="148" y="64" width="13" height="21" rx="2" fill="${d}"/>`
+   + at(152, 88, .92, true, person({shirt:P, pants:K, skirt:true, hs:"bun", hair:HR[0], skin:SK[1], open:true, aR:[[11,-42],[14,-52]]}))
+   + at(106, 89, 1, false, person({shirt:a, pants:K, hair:HR[2], open:true, aR:[[12,-42],[15,-51]], aL:[[-10,-28],[-12,-22]], hold:`<rect x="-17" y="-23" width="9" height="10" rx="1.5" fill="${d}"/><path d="M-15 -23v-2.5h5v2.5" fill="none" stroke="${d}" stroke-width="1.2"/>`}))
+   + `<path d="M130 44s-4-2.6-4-5.2a2 2 0 0 1 4-.6 2 2 0 0 1 4 .6c0 2.6-4 5.2-4 5.2z" fill="${P}"/>`,
+  book: (a, d) => room(a) + shelf(138, 14, 54, 70, 3)
+   + `<rect x="30" y="74" width="14" height="12" rx="2" fill="${d}"/><path d="M37 74c-6-6-9-14-4-20 3 5 4 12 4 20zM37 74c4-8 10-12 15-11-2 6-8 10-15 11zM37 74c-6-3-12-2-14 2 5 2 10 1 14-2z" fill="#3FB07B"/>`
+   + `<rect x="62" y="80" width="22" height="4" rx="1" fill="${P}"/><rect x="64" y="76" width="18" height="4" rx="1" fill="${T}"/><rect x="61" y="72" width="20" height="4" rx="1" fill="${Y}"/>`
+   + at(108, 88, 1, false, person({shirt:a, pants:d, skirt:true, hs:"long", hair:HR[0], aL:[[-9,-29],[-8,-32]], aR:[[9,-29],[8,-32]], hold:openBook(d, -35)}))
+   + `<circle cx="124" cy="33" r="4.5" fill="${Y}"/><rect x="122.3" y="37" width="3.4" height="2.6" rx=".8" fill="${G}"/><path d="M124 25v-3M130 28l2-2M118 28l-2-2" stroke="${Y}" stroke-width="1.4" stroke-linecap="round"/>`,
+  edit: (a, d) => room(a)
+   + `<rect x="18" y="30" width="38" height="32" rx="2" fill="${W}"/><rect x="21" y="33" width="15" height="12" fill="${mix(B, W, .7)}"/><rect x="38" y="33" width="15" height="12" fill="${mix(B, W, .7)}"/><rect x="21" y="47" width="15" height="12" fill="${mix(B, W, .7)}"/><rect x="38" y="47" width="15" height="12" fill="${mix(B, W, .7)}"/>`
+   + at(150, 92, 1, false, person({shirt:a, pants:K, hair:HR[1], skin:SK[1], aR:[[12,-27],[16,-22]], aL:[[-12,-27],[-16,-24]]}))
+   + desk(78, 196)
+   + `<rect x="104" y="44" width="28" height="19" rx="2" fill="${K}"/><rect x="106" y="46" width="24" height="15" rx="1" fill="${W}"/><rect x="109" y="54" width="3.5" height="5" fill="${T}"/><rect x="114" y="50" width="3.5" height="9" fill="${Y}"/><rect x="119" y="52" width="3.5" height="7" fill="${P}"/><rect x="124" y="48" width="3.5" height="11" fill="${a}"/><path d="M100 64h36l-3-2.2h-30z" fill="${G}"/>`
+   + `<path d="M158 64l4-7h22l-4 7z" fill="${W}"/><path d="M164 60h12" stroke="${G}" stroke-width="1"/>` + `<g transform="translate(184 60) scale(.38)">${pencil(0, 0, -150, 40)}</g>`
+   + `<circle cx="180" cy="40" r="7.5" fill="${P}"/><text x="180" y="42.6" text-anchor="middle" font-size="7.5" font-weight="800" font-family="Arial,sans-serif" fill="${W}">A+</text>`,
+  chart: (a, d) => room(a)
+   + `<rect x="96" y="10" width="92" height="52" rx="3" fill="${G}"/><rect x="99" y="13" width="86" height="46" rx="2" fill="${W}"/>`
+   + `<rect x="108" y="40" width="10" height="14" rx="1.5" fill="${T}"/><rect x="124" y="32" width="10" height="22" rx="1.5" fill="${Y}"/><rect x="140" y="36" width="10" height="18" rx="1.5" fill="${P}"/><rect x="156" y="24" width="10" height="30" rx="1.5" fill="${a}"/>`
+   + `<path d="M106 30L126 22L144 26L170 17" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M164 16h6.5v6.5" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
+   + `<rect x="138" y="62" width="4" height="22" fill="${G}"/>`
+   + at(72, 88, 1, false, person({shirt:a, pants:d, skirt:true, hs:"bun", hair:HR[2], skin:SK[1], open:true, aR:[[13,-39],[22,-46]], hold:`<path d="M22 -46L38 -60" stroke="#9B6A4C" stroke-width="1.6" stroke-linecap="round"/>`}))
+   + `<circle cx="28" cy="88" r="8" fill="${HR[0]}"/><ellipse cx="28" cy="97" rx="13" ry="7" fill="${B}"/><circle cx="160" cy="90" r="8" fill="${HR[3]}"/><ellipse cx="160" cy="99" rx="13" ry="7" fill="${P}"/>`,
+  file: (a, d) => room(a)
+   + `<rect x="16" y="50" width="48" height="2.5" rx="1" fill="${WK}"/>` + [P, Y, T, B, a, "#8B5CF6"].map((c, i) => `<rect x="${19 + i*7}" y="${33 + (i % 2) * 2}" width="6" height="${17 - (i % 2) * 2}" rx="1" fill="${c}"/>`).join("")
+   + `<circle cx="146" cy="26" r="8" fill="${W}" stroke="${G}" stroke-width="1.6"/><path d="M146 21v5l3.5 2" fill="none" stroke="${K}" stroke-width="1.3" stroke-linecap="round"/>`
+   + at(108, 89, 1, false, person({shirt:a, pants:K, hs:"long", hair:HR[1], aR:[[12,-30],[19,-31]], aL:[[-12,-28],[-14,-24]]}))
+   + desk(70, 196)
+   + `<path d="M124 64l5-9h26l-5 9z" fill="${W}"/><path d="M130 58.5h3M135 58.5h14M128 61.5h3M133 61.5h14" stroke="${G}" stroke-width="1.1"/>` + `<g transform="translate(130 59) scale(.38)">${pencil(0, 0, -150, 40)}</g>`
+   + `<rect x="166" y="54" width="26" height="10" rx="1" fill="${W}" stroke="${G}" stroke-width="1"/><rect x="168" y="50" width="26" height="4" rx="1" fill="${mix(a, W, .5)}"/><rect x="165" y="46" width="26" height="4" rx="1" fill="${W}" stroke="${G}" stroke-width="1"/>`,
+  filecheck: (a, d) => room(a)
+   + `<path d="M0 6Q100 22 200 6" fill="none" stroke="${G}" stroke-width="1"/>` + [[14,9,P],[34,12,Y],[54,14,T],[74,15.5,B],[94,16,a],[114,16,P],[134,15,Y],[154,13.5,T],[174,11,B]].map(([x, y, c]) => `<path d="M${x-5} ${y}h10l-5 8z" fill="${c}"/>`).join("")
+   + at(52, 88, .92, false, person({shirt:T, pants:K, hair:HR[1], skin:SK[1], open:true, aL:[[-11,-42],[-13,-52]], aR:[[11,-42],[13,-52]]}))
+   + at(108, 88, .78, false, person({shirt:a, pants:K, hs:"bun", hair:HR[0], open:true, aL:[[-8,-48],[-8,-53]], aR:[[8,-48],[8,-53]], hold:`<rect x="-12" y="-71" width="24" height="17" rx="1.5" fill="${W}" stroke="${G}" stroke-width="1"/><path d="M-8 -66h10M-8 -62h7" stroke="${G}" stroke-width="1.4"/><circle cx="6" cy="-60" r="4" fill="${T}"/><path d="M4.3 -60l1.2 1.2 2.4-2.6" fill="none" stroke="${W}" stroke-width="1.2" stroke-linecap="round"/>`}))
+   + at(160, 88, 1, true, person({shirt:d, pants:K, skirt:true, hs:"long", hair:HR[2], skin:SK[2], open:true, aL:[[-7,-30],[0,-33]], aR:[[7,-30],[1,-34]]}))
+   + confetti([[80,30,P,20],[134,28,Y,-30],[94,22,T,0],[146,40,B,40],[70,44,Y,0],[128,46,P,60],[184,34,T,0],[30,30,Y,-20]]),
+  blocks: (a, d) => room(a)
+   + [["A",P],["B",Y],["C",T],["D",B]].map(([L, c], i) => `<rect x="${20 + i*14}" y="${34 + (i % 2) * 3}" width="11" height="11" rx="2" fill="${c}"/><text x="${25.5 + i*14}" y="${42.5 + (i % 2) * 3}" text-anchor="middle" font-size="8" font-weight="800" font-family="Arial,sans-serif" fill="${W}">${L}</text>`).join("")
+   + `<ellipse cx="95" cy="89" rx="62" ry="5" fill="${P}" opacity=".3"/>`
+   + cube(108, 75, 12, a, "A") + cube(122, 75, 12, Y, "B") + cube(115, 61, 12, P, "C")
+   + `<circle cx="58" cy="82" r="6" fill="${T}"/><path d="M52 82a6 6 0 0 0 12 0" fill="${B}"/>`
+   + at(88, 88, .62, false, person({shirt:B, pants:K, hair:HR[1], skin:SK[1], open:true, aR:[[12,-34],[22,-38]]}))
+   + at(168, 88, 1, true, person({shirt:a, pants:d, skirt:true, hs:"bun", hair:HR[0], aR:[[11,-30],[12,-33]], hold:tablet})),
+  clipboard: (a, d) => room(a)
+   + `<rect x="16" y="28" width="52" height="40" rx="2" fill="${W}" stroke="${G}" stroke-width="1"/>` + [0, 1, 2].map(r => `<circle cx="23" cy="${37 + r*11}" r="3" fill="${[P, T, B][r]}"/>` + [0, 1, 2, 3].map(c => sp(33 + c*9, 37 + r*11, 3.4, c < 4 - r ? Y : G)).join("")).join("")
+   + at(112, 88, .64, false, person({shirt:P, pants:K, hs:"bun", hair:HR[3], skin:SK[1], open:true, aR:[[12,-44],[13,-58]], hold:sp(13, -64, 9, Y)}))
+   + at(158, 88, 1, true, person({shirt:a, pants:d, skirt:true, hs:"long", hair:HR[0], open:true, aR:[[11,-30],[12,-33]], hold:`<rect x="9" y="-41" width="12" height="16" rx="1.5" fill="${WK}"/><rect x="10.5" y="-38.5" width="9" height="12" fill="${W}"/><rect x="12.5" y="-42" width="5" height="2.5" rx="1" fill="${G}"/>`}))
+   + sp(90, 40, 4, Y) + sp(136, 30, 3, W) + sp(84, 60, 2.5, P),
+  bookcheck: (a, d) => room(a) + shelf(140, 46, 52, 38, 2)
+   + `<ellipse cx="74" cy="80" rx="27" ry="11" fill="${a}"/><ellipse cx="66" cy="74" rx="16" ry="9" fill="${mix(a, W, .25)}"/>`
+   + at(72, 84, .6, false, person({shirt:Y, pants:K, hair:HR[0], skin:SK[2], noLegs:true, aL:[[-9,-29],[-8,-32]], aR:[[9,-29],[8,-32]], hold:openBook(P, -35)}))
+   + at(110, 88, .6, false, person({shirt:T, pants:K, hs:"bun", hair:HR[1], open:true, aL:[[-12,-34],[-20,-36]]}))
+   + bubble(166, 36) + sp(124, 40, 3.5, Y) + sp(40, 44, 3, W),
+  school: (a, d) => sky(a, [74, 14]) + tree(16, 64, 10)
+   + `<rect x="98" y="46" width="88" height="39" fill="${W}"/><path d="M92 48L142 27L192 48Z" fill="${a}" stroke="${a}" stroke-width="4" stroke-linejoin="round"/><circle cx="142" cy="39" r="5" fill="${W}"/><path d="M142 36v3l2 1.5" fill="none" stroke="${K}" stroke-width="1" stroke-linecap="round"/>`
+   + [104, 118, 158, 172].map(x => `<rect x="${x}" y="53" width="9" height="9" rx="1.5" fill="${Y}"/><rect x="${x}" y="68" width="9" height="9" rx="1.5" fill="${Y}"/>`).join("")
+   + `<rect x="135" y="64" width="14" height="21" rx="2" fill="${d}"/><rect x="86" y="14" width="1.8" height="71" fill="${G}"/><path d="M87.8 15h14v3.3h-14zM87.8 18.3h14v3.4h-14z" fill="${P}"/><path d="M87.8 21.7h14v3.3h-14z" fill="${B}"/>`
+   + at(40, 88, .6, false, person({shirt:W, pants:B, hair:HR[0], back:`<rect x="-13" y="-38" width="7" height="13" rx="2" fill="${P}"/>`}))
+   + at(60, 88, .6, false, person({shirt:W, pants:B, skirt:true, hs:"bun", hair:HR[1], skin:SK[1], open:true, back:`<rect x="-13" y="-38" width="7" height="13" rx="2" fill="${Y}"/>`, aR:[[11,-42],[13,-50]]})),
+  wrench: (a, d) => room(a)
+   + `<path d="M150 0v14" stroke="${G}" stroke-width="1.2"/><path d="M141 22q9-12 18 0z" fill="${a}"/><circle cx="150" cy="24" r="3" fill="${Y}"/><path d="M150 31v3M143 29l-2 2M157 29l2 2" stroke="${Y}" stroke-width="1.3" stroke-linecap="round"/>`
+   + `<path d="M132 88L142 36M164 88L156 36" stroke="#AEB9CF" stroke-width="2.6" stroke-linecap="round"/>` + [80, 68, 56, 44].map(y => `<path d="M${132 + (88 - y) * .19} ${y}H${164 - (88 - y) * .15}" stroke="#AEB9CF" stroke-width="2.2"/>`).join("")
+   + at(149, 68, .88, false, person({shirt:"#FF8A3D", pants:B, hs:"cap", capC:d, skin:SK[1], aR:[[6,-46],[2,-56]], aL:[[-10,-30],[-8,-24]]}))
+   + `<rect x="92" y="74" width="28" height="14" rx="2" fill="${a}"/><rect x="92" y="74" width="28" height="4" rx="2" fill="${d}"/><path d="M100 74v-3.5h12V74" fill="none" stroke="${K}" stroke-width="1.6"/><rect x="104" y="77" width="4" height="3" rx="1" fill="${Y}"/>`
+   + `<path d="M40 74h18l-2 14H42z" fill="${B}"/><path d="M38 74h22" stroke="${mix(B, K, .3)}" stroke-width="2"/><path d="M52 74L70 36" stroke="#9B6A4C" stroke-width="2" stroke-linecap="round"/><path d="M66 32l8 3-2 5-8-3z" fill="${W}" stroke="${G}" stroke-width="1"/>`,
+  calendar: (a, d) => room(a)
+   + `<rect x="120" y="12" width="66" height="58" rx="3" fill="${W}"/><path d="M120 15a3 3 0 0 1 3-3h60a3 3 0 0 1 3 3v8h-66z" fill="${a}"/><rect x="132" y="8" width="3" height="8" rx="1.5" fill="${K}"/><rect x="171" y="8" width="3" height="8" rx="1.5" fill="${K}"/>`
+   + [0, 1, 2, 3].map(r => [0, 1, 2, 3, 4].map(c => `<rect x="${124 + c*12}" y="${27 + r*10.5}" width="9" height="7.5" rx="1.5" fill="${({"0,2":P, "1,4":T, "2,1":Y, "3,3":B})[r + "," + c] || mix(a, W, .82)}"/>`).join("")).join("")
+   + `<rect x="30" y="30" width="16" height="16" rx="1.5" fill="${Y}" transform="rotate(-6 38 38)"/><rect x="50" y="34" width="16" height="16" rx="1.5" fill="${P}" opacity=".85" transform="rotate(5 58 42)"/><path d="M33 37h10M33 41h7" stroke="${W}" stroke-width="1.4" transform="rotate(-6 38 38)"/>`
+   + at(96, 88, 1, false, person({shirt:a, pants:d, skirt:true, hs:"long", hair:HR[0], skin:SK[1], aR:[[12,-41],[22,-48]], hold:`<rect x="20" y="-56" width="10" height="10" rx="1" fill="${Y}" transform="rotate(8 25 -51)"/>`, aL:[[-9,-29],[-6,-31]]})),
+  calendarcheck: (a, d) => sky(a, [182, 50])
+   + `<path d="M120 26l18-6-5 15-4-5z" fill="${W}"/><path d="M126 25l-14 3" stroke="${W}" stroke-width="1.4" stroke-dasharray="2 2.5" stroke-linecap="round"/>`
+   + `<rect x="20" y="38" width="26" height="24" rx="2" fill="${W}"/><rect x="20" y="38" width="26" height="7" rx="2" fill="${a}"/>` + bubble(33, 54)
+   + `<rect x="166" y="46" width="2" height="40" fill="${G}"/><circle cx="167" cy="44" r="7" fill="${a}"/><rect x="163" y="42" width="8" height="4" rx="1" fill="${W}"/>`
+   + at(94, 88, 1, false, person({shirt:a, pants:d, skirt:true, hs:"bun", hair:HR[2], open:true, aL:[[-11,-42],[-14,-51]], aR:[[11,-28],[16,-22]], hold:`<path d="M16 -22L21 -32" stroke="${G}" stroke-width="1.4"/>`}))
+   + `<rect x="112" y="62" width="16" height="22" rx="2.5" fill="${P}"/><path d="M116 62v-6h8v6" fill="none" stroke="${G}" stroke-width="1.4"/><circle cx="115" cy="85.5" r="2" fill="${K}"/><circle cx="125" cy="85.5" r="2" fill="${K}"/><rect x="112" y="70" width="16" height="2.5" fill="${mix(P, K, .2)}"/>`
+ };
+
  window.illusArt = function(icon, color){
   const a = /^#[0-9a-f]{6}$/i.test(color || "") ? color : "#8A6CFF", d = mix(a, K, .28);
-  const draw = A[icon] || A.link;
   const ca = hex(a); Y = (Math.abs(ca[0] - 255) + Math.abs(ca[1] - 201) + Math.abs(ca[2] - 60) < 150) ? "#FF8A3D" : "#FFC93C";   // ปุ่มสีเหลือง → ใช้ส้มแทนให้ตัดกัน
-  // ฉากหลังร่วม (การ์ดแนวตั้ง 200×190): ด้านบนเว้นให้ชื่อระบบ วัตถุอยู่ครึ่งล่าง
-  const bg = `<circle cx="176" cy="18" r="36" fill="${W}" opacity=".3"/><circle cx="18" cy="182" r="34" fill="${W}" opacity=".18"/>`
-   + `<path d="M150 78a9 9 0 0 1 17-4 7 7 0 0 1 9 7h-32a6 6 0 0 1 6-3z" fill="${W}" opacity=".7"/>`
-   + `<path d="M0 166Q46 150 96 160T200 156V190H0z" fill="${mix(a, W, .5)}" opacity=".6"/>`
-   + `<circle cx="188" cy="118" r="2.5" fill="${W}" opacity=".8"/><circle cx="12" cy="104" r="2" fill="${W}" opacity=".8"/>`;
-  return `<svg class="art-svg" viewBox="0 0 200 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${bg}<g transform="translate(-7 38) scale(1.11)"><g class="art-obj">${draw(a, d)}</g></g></svg>`;
+  let body;
+  if(SC[icon]) body = SC[icon](a, d);
+  else {   // ไอคอนอื่น: คนกำลังนำเสนอของชิ้นนั้น
+   const obj = (A[icon] || A.link)(a, d);
+   body = room(a) + `<g transform="translate(76 20) scale(.55)">${obj}</g>` + at(52, 88, 1, false, person({shirt:a, pants:d, hs:"long", hair:HR[0], open:true, aR:[[12,-36],[21,-40]]}));
+  }
+  return `<svg class="art-svg" viewBox="0 0 200 95" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="art-obj">${body}</g></svg>`;
  };
  window.illusBg = c => { const a = /^#[0-9a-f]{6}$/i.test(c || "") ? c : "#8A6CFF"; return `linear-gradient(170deg,${mix(a, W, .9)} 0%,${mix(a, W, .74)} 45%,${mix(a, W, .56)} 100%)`; };
  window.illusInk = c => mix(/^#[0-9a-f]{6}$/i.test(c || "") ? c : "#8A6CFF", K, .62);   // สีตัวหนังสือบนภาพ
