@@ -22,9 +22,8 @@
   try{var _t=JSON.parse(localStorage.getItem("banrai-hub-theme-v1")||"{}"),_r=document.documentElement;["cards","tint","tex","lantern","skin","layout","ics","shape","isize","iw","accent","motion"].forEach(function(k){if(_t[k])_r.dataset[k]=_t[k]});if(_t.skin==="auto")_r.dataset.skin=matchMedia("(prefers-color-scheme: dark)").matches?"midnight":"classic"}catch(e){}</script>
   <link rel="stylesheet" href="./style.css?v=ios1">
   <link rel="preload" href="./fonts/Mali-Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./themes.css?v=sec1">
+  <link rel="stylesheet" href="./themes.css?v=nohs1">
   <link rel="stylesheet" href="./eservice.css?v=ios1">
-  <link rel="stylesheet" href="./home.css?v=hs1">
 </head>
 <body>
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -75,9 +74,6 @@
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 13h7M9 17h7"/></symbol>
 </defs></svg>
-<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-  <linearGradient id="hsGold" gradientUnits="userSpaceOnUse" x1="4" y1="2" x2="20" y2="22"><stop offset="0" stop-color="#FFF1C1"/><stop offset=".35" stop-color="#E9C46A"/><stop offset=".65" stop-color="#C9973B"/><stop offset="1" stop-color="#F6DC8F"/></linearGradient>
-</defs></svg>
   <div class="splash" id="splash" aria-hidden="true"><div class="splash-in"><img src="./icons/splash-logo.png" alt=""><b>Ban Rai School Hub</b><small>โรงเรียนบ้านไร่</small></div></div>
 
     <main class="app-shell">
@@ -110,18 +106,6 @@
       <button id="clearSearch" class="clear-search" type="button" aria-label="ล้างคำค้น" hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
     </section>
 
-    <section class="hs" id="hs" data-ic="luxe" data-wp="aurora" aria-label="หน้าจอของฉัน">
-      <div class="hs-bar">
-        <div class="hs-ttl"><b>หน้าจอของฉัน</b><small id="hsHint">แตะค้างที่ไอคอนเพื่อจัดเรียง • เลือกปุ่มเองได้</small></div>
-        <div class="hs-acts">
-          <button class="hs-pill" id="hsLook" type="button" aria-label="ปรับแต่งไอคอนและวอลเปเปอร์" title="ปรับแต่ง"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r=".6"/><circle cx="10.5" cy="7.5" r=".6"/><circle cx="15.5" cy="8" r=".6"/></svg></button>
-          <button class="hs-pill" id="hsAdd" type="button" aria-label="เลือกปุ่มมาวาง" title="เลือกปุ่มมาวาง"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-          <button class="hs-pill" id="hsEdit" type="button">แก้ไข</button>
-        </div>
-      </div>
-      <div class="hs-grid" id="hsGrid"></div>
-      <div class="hs-dock" id="hsDock"></div>
-    </section>
 
     <section class="es-card" id="esCard" aria-label="บริการ สพป." hidden>
       <div class="es-top">
@@ -226,24 +210,6 @@
     <div class="es-chips" id="esChips"></div>
     <div class="es-pinbar" id="esPinBar" hidden><span><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>ทางลัดของคุณ — จำไว้ในเครื่องนี้</span><button type="button" id="esPinReset"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>ใช้ตามส่วนกลาง</button></div>
     <div class="es-body" id="esBody"></div>
-  </dialog>
-
-  <dialog id="hsSheet" class="es-dialog hs-sheet" aria-label="เลือกปุ่มมาวางบนหน้าจอของฉัน">
-    <div class="es-grab" aria-hidden="true"></div>
-    <div class="es-head">
-      <div><p class="section-kicker">My Home Screen</p><h2>เลือกปุ่มมาวาง</h2><small id="hsShSub"></small></div>
-      <button type="button" class="dialog-close" id="hsShClose" aria-label="ปิด"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-    </div>
-    <div class="hs-sh-scroll" id="hsShScroll">
-    <div class="hs-look" id="hsLookBox">
-      <div class="hs-look-row"><span>สไตล์ไอคอน</span><div class="hs-opts" id="hsIcOpts"></div></div>
-      <div class="hs-look-row"><span>วอลเปเปอร์</span><div class="hs-opts" id="hsWpOpts"></div></div>
-    </div>
-    <label class="es-search"><span aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span><input id="hsSearch" type="search" placeholder="ค้นหาปุ่ม เช่น ปพ.6, ระบบลา, เงินเดือน..." autocomplete="off"></label>
-    <div class="es-chips" id="hsChips"></div>
-    <div class="hs-sh-body" id="hsShBody"></div>
-    </div>
-    <div class="hs-sh-foot"><button type="button" class="st-btn ghost" id="hsReset">คืนค่าเริ่มต้น</button><button type="button" class="st-btn primary" id="hsShDone">เสร็จแล้ว</button></div>
   </dialog>
 
   <dialog id="settingsDialog" class="settings-dialog">
@@ -478,7 +444,6 @@
   <script src="./config.js"></script>
   <script src="./eservice-data.js"></script>
   <script src="./illus.js?v=sec1"></script>
-  <script src="./app.js?v=sec2"></script>
-  <script src="./home.js?v=hs1"></script>
+  <script src="./app.js?v=nohs1"></script>
 </body>
 </html>
