@@ -205,10 +205,10 @@
   return g;
  };
  const at = (x, y, sc, flip, g) => `<g transform="translate(${x} ${y}) scale(${flip ? -sc : sc} ${sc})">${g}</g>`;
- const room = (a, floor = 84) => `<rect width="200" height="95" fill="${mix(a, W, .86)}"/><rect y="${floor}" width="200" height="${95 - floor}" fill="${mix(mix(a, W, .55), "#D9B48A", .45)}"/><rect y="${floor - 1.5}" width="200" height="2" fill="${mix(a, W, .62)}"/>`;
- const sky = (a, sun = [130, 15]) => `<rect width="200" height="95" fill="${mix(a, W, .84)}"/><circle cx="${sun[0]}" cy="${sun[1]}" r="8" fill="${Y}" opacity=".95"/>`
+ const room = (a, floor = 84) => `<rect width="200" height="95" fill="${mix(a, W, .6)}"/><circle cx="34" cy="8" r="40" fill="${W}" opacity=".18"/><rect y="${floor}" width="200" height="${95 - floor}" fill="${mix(a, "#FFB85C", .3)}"/><rect y="${floor - 1.5}" width="200" height="2" fill="${mix(a, K, .12)}"/>`;
+ const sky = (a, sun = [130, 15]) => `<rect width="200" height="95" fill="${mix(a, W, .58)}"/><circle cx="${sun[0]}" cy="${sun[1]}" r="8" fill="${Y}" opacity=".95"/>`
   + `<path d="M58 30a6 6 0 0 1 11-3 5 5 0 0 1 6 5H52a4 4 0 0 1 6-2z" fill="${W}" opacity=".9"/><path d="M170 42a5 5 0 0 1 9-2 4 4 0 0 1 5 4h-18a3.5 3.5 0 0 1 4-2z" fill="${W}" opacity=".85"/>`
-  + `<path d="M0 72Q40 58 90 68T200 64V95H0Z" fill="${GL}"/><rect y="84" width="200" height="11" fill="${GR}"/>`;
+  + `<path d="M0 72Q40 58 90 68T200 64V95H0Z" fill="#7EE08F"/><rect y="84" width="200" height="11" fill="#2FBF6A"/>`;
  const tree = (x, y, r = 11) => `<rect x="${x-2}" y="${y}" width="4" height="${86 - y}" rx="1.5" fill="#9B6A4C"/><circle cx="${x}" cy="${y - r*.4}" r="${r}" fill="#4CC38A"/><circle cx="${x - r*.6}" cy="${y + r*.2}" r="${r*.7}" fill="#3FB07B"/>`;
  const sdesk = (x, y = 70) => `<rect x="${x-15}" y="${y}" width="30" height="4" rx="1" fill="${WL}"/><rect x="${x-13}" y="${y+4}" width="26" height="${88-y-4}" fill="${WD}"/>`;
  const desk = (x1, x2, y = 64) => `<rect x="${x1}" y="${y}" width="${x2-x1}" height="4.5" rx="1.5" fill="${WL}"/><rect x="${x1+3}" y="${y+4.5}" width="${x2-x1-6}" height="${88-y-4}" fill="${WD}"/><rect x="${x1+8}" y="${y+10}" width="${x2-x1-16}" height="2" rx="1" fill="${WK}" opacity=".5"/>`;
