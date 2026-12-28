@@ -1176,3 +1176,12 @@ if(cached){            // มีของเดิม: แสดงทันท�
   if(source === "offline") showToast("เชื่อมต่อออนไลน์ไม่ได้ แสดงรายการเริ่มต้นแทน");
  });
 }
+
+/* ลิงก์ลองหน้าตา: ?look=<รหัสชุดสำเร็จรูป> เช่น ?look=techlight / ?look=tech / ?look=online (กลับไปใช้ส่วนกลาง) — มีผลเฉพาะเครื่องที่เปิดลิงก์ */
+(() => {
+ const q = new URLSearchParams(location.search), look = q.get("look"); if(!look) return;
+ const p = PRESETS.find(x => x.id === look);
+ if(look === "online") setThemeMode("online");
+ else if(p){ setThemeMode("local"); setTheme({...VISUAL_DEFAULT, ...p.set}); showToast("ใช้ชุด “" + p.n + "” เฉพาะเครื่องนี้"); }
+ history.replaceState(null, "", location.pathname);
+})();
