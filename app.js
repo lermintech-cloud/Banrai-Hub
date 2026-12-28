@@ -121,8 +121,14 @@ function getFavorites(){try{return JSON.parse(localStorage.getItem(favoritesKey)
 function saveFavorites(ids){try{localStorage.setItem(favoritesKey,JSON.stringify(ids))}catch{}}
 
 const cardArt = s => window.illusArt ? `<span class="card-art" style="background:${window.illusBg(s.color)}">${window.illusArt(s.icon, s.color)}</span>` : "";   // ภาพประกอบ (แสดงเฉพาะรูปแบบ "การ์ดภาพประกอบ")
+/* ลายวงจรบนการ์ด (แสดงเฉพาะชุดเทคโนโลยี) สลับ 3 แบบตามชื่อ */
+const TECH_PATHS = [["M200 16H132l-12 12H84","M200 34H150l-10 10h-34",84,28,106,44],["M200 26H140l-14-14H92","M200 46H158l-10-10h-38",92,12,110,36],["M200 12H150l-20 20H88","M200 30H164l-14 14h-32",88,32,118,44]];
+function cardTech(s){
+ const p = TECH_PATHS[[...String(s.name)].reduce((n, c) => n + c.charCodeAt(0), 0) % 3];
+ return `<svg class="card-tech" viewBox="0 0 200 60" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><path class="ln" d="${p[0]}"/><path class="ln b" d="${p[1]}"/><path class="fl" pathLength="100" d="${p[0]}"/><circle cx="${p[2]}" cy="${p[3]}" r="2.6"/><circle cx="${p[4]}" cy="${p[5]}" r="2.6"/></svg>`;
+}
 function cardInner(s){
- return `${cardArt(s)}<div class="card-head"><span class="card-icon" data-ist="${theme.ics}">${svgIcon(s.icon)}</span><button type="button" class="favorite-btn" title="รายการโปรด">${ui("star")}</button></div><h4 class="card-title">${esc(s.name)}</h4><p class="card-description">${esc(s.desc)}</p><div class="card-footer"><span class="card-tag"${s.tag?"":" hidden"}>${esc(s.tag)}</span><span class="card-open" aria-hidden="true">${ui("open")}</span></div>`;
+ return `${cardArt(s)}${cardTech(s)}<div class="card-head"><span class="card-icon" data-ist="${theme.ics}">${svgIcon(s.icon)}</span><button type="button" class="favorite-btn" title="รายการโปรด">${ui("star")}</button></div><h4 class="card-title">${esc(s.name)}</h4><p class="card-description">${esc(s.desc)}</p><div class="card-footer"><span class="card-tag"${s.tag?"":" hidden"}>${esc(s.tag)}</span><span class="card-open" aria-hidden="true">${ui("open")}</span></div>`;
 }
 function showSkeleton(){
  const n = {student:2,academic:4,operations:3,dept_hr:0,dept_budget:0,dept_general:0,docs:0,ict:0,community:0,forms:0};
@@ -486,6 +492,10 @@ const THEME_OPTS = {cards:["pastel","plain"],tint:["soft","mid","vivid"],tex:["n
 const THEME_DEFAULT = {cards:"plain",tint:"soft",tex:"none",lantern:"off",count:"mid",wig:"soft",skin:"classic",layout:"illus",ics:"ios",shape:"auto",isize:"m",iw:"reg",accent:"own",motion:"on"};
 const ROOT_KEYS = ["cards","tint","tex","lantern","skin","layout","ics","shape","isize","iw","accent","motion"];   // ค่าที่ส่งให้ CSS ผ่าน data-* บน <html>
 const VISUAL_DEFAULT = (({lantern,count,wig,...v}) => v)(THEME_DEFAULT);                                         // ชุดสำเร็จรูปไม่แตะโคมลอย
+/* ชุด "เทคโนโลยี" = มิดไนต์ + ไอคอนนีออน + รูปแบบการ์ด (ใช้ค่าที่หลังบ้านรู้จักอยู่แล้ว จึงไม่ต้องอัปเดต Code.gs)
+   เมื่อครบสามค่านี้ <html data-tech="on"> → ส่วนหัวเป็นแผงวงจรแสงวิ่งแทนรูปแบนเนอร์ (รูปเดิมไม่ถูกลบ เปลี่ยนชุดแล้วกลับมาเอง) */
+const TECH_SET = {skin:"midnight",ics:"neon",layout:"card",shape:"squircle",tex:"none"};
+const isTech = t => ["skin","ics","layout"].every(k => t[k] === TECH_SET[k]);
 const LANTERN_N = {low:5,mid:8,high:12}, LANTERN_WIG = {soft:.6,mid:1,strong:1.7};
 /* --- หน้าตา 2 ระดับ ---
    ส่วนกลาง (online) = ผู้ดูแลตั้งครั้งเดียว ทุกคนเห็นเหมือนกัน — เก็บในหลังบ้าน
@@ -616,6 +626,7 @@ const ICS_DEMO = {   // สีตัวอย่าง + พื้นหลั�
 };
 const PRESETS = [
  {id:"classic",n:"ภาพประกอบสดใส",set:{}},
+ {id:"tech",n:"เทคโนโลยี",set:TECH_SET},
  {id:"plaincard",n:"การ์ดเรียบ",set:{layout:"card"}},
  {id:"iphone",n:"iPhone",set:{skin:"aurora",layout:"grid",ics:"ios",shape:"squircle"}},
  {id:"glass",n:"กระจกออโรร่า",set:{skin:"aurora",ics:"glass",tint:"soft",tex:"none"}},
@@ -670,6 +681,7 @@ function syncThemeUI(){ syncSummaries(); syncScopeUI(); syncBannerUI(); syncHero
 }
 function applyTheme(){
  const r = document.documentElement;
+ r.dataset.tech = isTech(theme) ? "on" : "off";
  ROOT_KEYS.forEach(k => { r.dataset[k] = k === "skin" ? resolveSkin(theme.skin) : theme[k]; });
  document.querySelectorAll(".card-icon").forEach(el => { el.dataset.ist = theme.ics; });
  if(metaTheme) metaTheme.content = SKIN_META[r.dataset.skin] || META0;
@@ -751,10 +763,10 @@ function paintBanner(el, b){
  });
 }
 function applyBanner(){
- const b = cleanBanner(theme.banner), r = document.documentElement;
- r.dataset.bn = b.url ? "on" : "off";
- r.style.setProperty("--bn-h", b.h ? b.h + "px" : "0px");
- paintBanner(heroBanner, b); paintBanner(bnStage, b);
+ const b = cleanBanner(theme.banner), r = document.documentElement, shown = isTech(theme) ? cleanBanner() : b;
+ r.dataset.bn = shown.url ? "on" : "off";
+ r.style.setProperty("--bn-h", shown.h ? shown.h + "px" : "0px");
+ paintBanner(heroBanner, shown); paintBanner(bnStage, b);
  [["bnZoom", b.zoom, b.zoom + "%"], ["bnX", b.x, Math.round(b.x) + "%"], ["bnY", b.y, Math.round(b.y) + "%"], ["bnH", b.h, b.h ? b.h + "px" : "อัตโนมัติ"],
   ["bnOv", b.ov, b.ov === 0 ? "ไม่มี" : b.ov > 0 ? "ดำ " + b.ov + "%" : "ขาว " + (-b.ov) + "%"]].forEach(([id, v, t]) => {
   const el = $(id); if(el && String(el.value) !== String(v)) el.value = v; const lab = $(id + "V"); if(lab) lab.textContent = t;
@@ -763,7 +775,7 @@ function applyBanner(){
 function showBnMsg(t){ const m = $("bnMsg"); m.textContent = t; m.hidden = !t; }
 function syncBannerUI(){
  const b = cleanBanner(theme.banner), has = !!b.url;
- const sum = document.querySelector('[data-sum="banner"]'); if(sum) sum.textContent = has ? "มีรูปแบนเนอร์" : "ยังไม่มีรูป";
+ const sum = document.querySelector('[data-sum="banner"]'); if(sum) sum.textContent = has ? (isTech(theme) ? "ชุดเทคโนโลยีใช้แผงวงจรแทนรูป" : "มีรูปแบนเนอร์") : "ยังไม่มีรูป";
  if(document.activeElement !== $("bnUrl")) $("bnUrl").value = b.url.startsWith("data:") ? "" : b.url;
  $("bnUrl").placeholder = b.url.startsWith("data:") ? "(ใช้รูปที่อัปโหลดจากเครื่อง)" : "https://… หรือ banners/hero.jpg";
  $("bnStage").parentElement.classList.toggle("has", has);
@@ -861,7 +873,7 @@ searchInput.addEventListener("blur", () => { if(!searchInput.value) document.doc
 /* ===== องค์ประกอบในส่วนหัว: แสดง/ซ่อน + เลื่อนตำแหน่ง + ขนาด ===== */
 const HERO_VAR = {brand:"hb", text:"ht", mascot:"hm"};
 function applyHero(){
- const h = cleanHero(theme.hero), r = document.documentElement;
+ const h = cleanHero(isTech(theme) ? null : theme.hero), r = document.documentElement;
  for(const k in h){ const v = HERO_VAR[k], g = h[k];
   r.dataset[v] = g.on ? "on" : "off";
   r.style.setProperty(`--${v}-dx`, g.dx); r.style.setProperty(`--${v}-dy`, g.dy); r.style.setProperty(`--${v}-sz`, g.sz / 100); }
