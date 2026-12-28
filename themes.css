@@ -354,3 +354,67 @@ html[data-sec-hero="off"][data-sec-search="off"][data-sec-es="off"][data-sec-tit
 @media(min-width:761px){html[data-sec-hero="off"] .float-gear{position:fixed;z-index:21;top:16px;right:20px;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:var(--sk-nav);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);color:var(--sk-ink);font-size:21px;cursor:pointer;box-shadow:0 0 0 .5px var(--sk-line),0 8px 22px rgba(0,0,0,.12)}}
 .sec-quick{margin:0 0 6px}
 .sec-g{padding:10px 0}
+
+/* ===== ชุด "เทคโนโลยี" (data-tech="on" = มิดไนต์ + ไอคอนนีออน + การ์ด) — แผงวงจรแสงวิ่ง แนวเดียวกับเว็บสารสนเทศ ===== */
+.tech-lines,.tech-ring,.card-tech{display:none}
+.brand-mark{position:relative;display:block;flex:none}
+.brand-mark .brand-logo{display:block}
+html:root[data-tech="on"]{--tg:#FFC83D;--sk-hero-hl:#8FDCFF;
+  --sk-hero:linear-gradient(rgba(125,211,252,.09) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(125,211,252,.09) 1px,transparent 1px) 0 0/28px 28px,radial-gradient(60% 120% at 100% 0%,rgba(14,116,214,.42),transparent 65%),radial-gradient(45% 90% at 0% 100%,rgba(91,63,214,.32),transparent 65%),linear-gradient(135deg,#0B1536 0%,#081027 55%,#0A1B45 100%);}
+html:root[data-tech="on"][data-skin="midnight"]{
+  --sk-bg:linear-gradient(rgba(125,211,252,.035) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(125,211,252,.035) 1px,transparent 1px) 0 0/32px 32px,radial-gradient(80% 50% at 100% 0%,rgba(14,116,214,.24),transparent 65%),#080E22;
+  --sk-surf:#101834;--sk-surf2:#162042;--sk-line:rgba(125,211,252,.16);--sk-acc:#6CC5FF}
+html:root[data-tech="on"] .hero{box-shadow:inset 0 0 0 1px rgba(125,211,252,.28),0 24px 48px -22px rgba(0,0,0,.8)}
+html:root[data-tech="on"] .hero:before{display:block;width:auto;height:3px;inset:0 0 auto;border-radius:0;background:linear-gradient(90deg,#38BDF8,var(--tg) 45%,#7C5CFF 80%,transparent)}
+html:root[data-tech="on"] .tech-lines{display:block;position:absolute;right:0;top:0;z-index:-1;width:50%;height:100%;fill:none;stroke-width:1.5}
+.tech-lines .ln{stroke:#38BDF8;stroke-opacity:.5}.tech-lines .ln.g{stroke:var(--tg);stroke-opacity:.75}
+.tech-lines .nd{fill:#0A1130;stroke:#7DD3FC;stroke-width:2}.tech-lines .nd.g{stroke:var(--tg)}
+.tech-lines .fl path{stroke:#A5E8FF;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:7 93;animation:techFlow 5s linear infinite}
+.tech-lines .fl path.g{stroke:var(--tg);animation-duration:6.5s;animation-delay:-2s}
+.tech-lines .fl path:nth-child(3){animation-duration:7.5s;animation-delay:-4s}
+html:root[data-tech="on"] .brand{gap:16px}
+html:root[data-tech="on"] .brand-mark{display:grid;place-items:center;width:92px;height:92px}
+html:root[data-tech="on"] .brand-logo{width:64px;height:64px;padding:5px;object-fit:contain;border-radius:50%;background:#fff;filter:none}
+html:root[data-tech="on"] .tech-ring{display:block;position:absolute;inset:0;width:100%;height:100%;fill:none}
+.tech-ring .tk{stroke:#7DD3FC;stroke-opacity:.4;stroke-width:7;stroke-dasharray:1.8 8.75}
+.tech-ring .ar{stroke:var(--tg);stroke-width:4;stroke-linecap:round;stroke-dasharray:26 8 4 12 26 8 4 12}
+.tech-ring g{transform-origin:88px 88px;animation:techSpin 40s linear infinite}
+html:root[data-tech="on"] .hero-top{align-items:flex-start}
+html:root[data-tech="on"] .brand{align-items:center}
+/* การ์ด */
+html:root[data-tech="on"] :is(.card-grid,.theme-preview,.form-preview) .system-card{overflow:hidden;isolation:isolate;
+  background:linear-gradient(color-mix(in srgb,var(--accent) 9%,transparent) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,color-mix(in srgb,var(--accent) 9%,transparent) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(155deg,color-mix(in srgb,var(--accent) 24%,#0C1330) 0%,#0B122D 62%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 42%,transparent),0 14px 26px -18px color-mix(in srgb,var(--accent) 80%,#000)}
+html:root[data-tech="on"] .card-grid .system-card:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 85%,#fff),0 18px 32px -16px color-mix(in srgb,var(--accent) 90%,#000)}
+html:root[data-tech="on"] .card-tech{display:block;position:absolute;top:0;right:0;z-index:-1;width:100%;max-width:270px;fill:none;stroke:color-mix(in srgb,var(--accent) 72%,#fff);stroke-width:1.1}
+.card-tech .ln{stroke-opacity:.42}.card-tech .ln.b{stroke-opacity:.26}
+.card-tech circle{fill:#0B122D;stroke-opacity:.8}
+.card-tech .fl{stroke:color-mix(in srgb,var(--accent) 35%,#fff);stroke-width:2;stroke-linecap:round;stroke-dasharray:12 120;stroke-dashoffset:16;animation:techCard 5s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.85s)}
+html:root[data-tech="on"] .system-card:hover .card-tech .fl{animation-duration:2.4s}
+html:root[data-tech="on"] :is(.card-title){color:#F4F8FF}
+html:root[data-tech="on"] .card-description{color:#B9C8EA}
+html:root[data-tech="on"] .card-tag{color:color-mix(in srgb,var(--accent) 38%,#fff);background:color-mix(in srgb,var(--accent) 24%,#0B122D)}
+html:root[data-tech="on"] .favorite-btn:not(.is-favorite){color:#C9D6F5;background:rgba(8,14,34,.55)}
+html:root[data-tech="on"] .card-icon[data-ist="neon"]{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent),0 0 10px color-mix(in srgb,var(--accent) 34%,transparent)}
+html:root[data-tech="on"] .card-icon[data-ist="neon"] svg{filter:none}
+@keyframes techFlow{to{stroke-dashoffset:-100}}
+@keyframes techSpin{to{transform:rotate(360deg)}}
+@keyframes techCard{0%{stroke-dashoffset:16}65%,100%{stroke-dashoffset:-106}}
+html:root[data-motion="calm"] :is(.tech-lines,.card-tech) .fl{display:none}
+@media(prefers-reduced-motion:reduce){:is(.tech-lines,.card-tech) .fl{display:none}}
+@media(max-width:760px){html:root[data-tech="on"] .tech-lines{width:56%;opacity:.3}html:root[data-tech="on"] .brand-mark{width:78px;height:78px}html:root[data-tech="on"] .brand-logo{width:54px;height:54px}
+  html:root[data-tech="on"] .card-grid .system-card{min-height:150px}}
+@media(min-width:761px) and (max-width:1000px){html:root[data-tech="on"] .tech-lines{width:34%}}
+/* โทนสว่าง: พื้นฟ้าอ่อน การ์ดขาว ลายวงจรสีประจำปุ่ม (ส่วนหัวยังเป็นแผงกรมท่า) */
+html:root[data-tech="on"][data-skin="classic"]{--sk-bg:linear-gradient(rgba(7,85,201,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(7,85,201,.045) 1px,transparent 1px) 0 0/32px 32px,#E8EEF7;--sk-ink:#0B1D42;--sk-muted:#52627F;--sk-acc:#0755C9}
+html:root[data-tech="on"][data-skin="classic"] :is(.card-grid,.theme-preview,.form-preview) .system-card{
+  background:linear-gradient(color-mix(in srgb,var(--accent) 8%,transparent) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,color-mix(in srgb,var(--accent) 8%,transparent) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(155deg,color-mix(in srgb,var(--accent) 20%,#fff) 0%,#fff 62%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 34%,#fff),0 14px 26px -16px color-mix(in srgb,var(--accent) 55%,transparent)}
+html:root[data-tech="on"][data-skin="classic"] .card-tech{stroke:var(--accent)}
+html:root[data-tech="on"][data-skin="classic"] .card-tech .ln{stroke-opacity:.55}
+html:root[data-tech="on"][data-skin="classic"] .card-tech circle{fill:#fff}
+html:root[data-tech="on"][data-skin="classic"] .card-tech .fl{stroke:color-mix(in srgb,var(--accent) 78%,#0B1D42);stroke-width:2.6}
+html:root[data-tech="on"][data-skin="classic"] .card-title{color:#0B1D42}
+html:root[data-tech="on"][data-skin="classic"] .card-description{color:#475672}
+html:root[data-tech="on"][data-skin="classic"] .card-tag{color:color-mix(in srgb,var(--accent) 52%,#0B1D42);background:color-mix(in srgb,var(--accent) 15%,#fff)}
+html:root[data-tech="on"][data-skin="classic"] .favorite-btn:not(.is-favorite){color:#5A6A88;background:rgba(255,255,255,.85)}

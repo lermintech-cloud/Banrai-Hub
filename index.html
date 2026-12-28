@@ -22,7 +22,7 @@
   try{var _t=JSON.parse(localStorage.getItem("banrai-hub-theme-v1")||"{}"),_r=document.documentElement;["cards","tint","tex","lantern","skin","layout","ics","shape","isize","iw","accent","motion"].forEach(function(k){if(_t[k])_r.dataset[k]=_t[k]});if(_t.skin==="auto")_r.dataset.skin=matchMedia("(prefers-color-scheme: dark)").matches?"midnight":"classic"}catch(e){}</script>
   <link rel="stylesheet" href="./style.css?v=ios1">
   <link rel="preload" href="./fonts/Mali-Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./themes.css?v=sc3">
+  <link rel="stylesheet" href="./themes.css?v=tech1">
   <link rel="stylesheet" href="./eservice.css?v=ios1">
 </head>
 <body>
@@ -79,9 +79,16 @@
     <main class="app-shell">
     <header class="hero">
       <div class="bn-layer hero-banner" id="heroBanner" aria-hidden="true"><i></i></div>
+      <svg class="tech-lines" viewBox="0 0 520 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <g class="ln"><path d="M520 38H396l-34 34H250"/><path d="M520 74H428l-30 30h-84"/><path d="M520 226H410l-28-28h-96"/><path d="M520 262H372l-26-26H206"/></g>
+        <g class="ln g"><path d="M520 118h-74l-22 22H300"/><path d="M520 182h-58l-20-20h-92"/></g>
+        <g class="fl"><path pathLength="100" d="M520 38H396l-34 34H250"/><path class="g" pathLength="100" d="M520 118h-74l-22 22H300"/><path pathLength="100" d="M520 262H372l-26-26H206"/></g>
+        <g class="nd"><circle cx="246" cy="72" r="4"/><circle cx="310" cy="104" r="4"/><circle cx="282" cy="198" r="4"/><circle cx="202" cy="236" r="4"/></g>
+        <g class="nd g"><circle cx="296" cy="140" r="5"/><circle cx="346" cy="162" r="5"/></g>
+      </svg>
       <div class="hero-top">
         <div class="brand">
-          <img class="brand-logo" src="./icons/logo.png" alt="โลโก้โรงเรียนบ้านไร่">
+          <span class="brand-mark"><svg class="tech-ring" viewBox="0 0 176 176" aria-hidden="true"><circle class="tk" cx="88" cy="88" r="84"/><g><circle class="ar" cx="88" cy="88" r="74" pathLength="100"/></g></svg><img class="brand-logo" src="./icons/logo.png" alt="โลโก้โรงเรียนบ้านไร่"></span>
           <div><div class="brand-name">BAN RAI <span>SCHOOL</span></div><div class="brand-sub">สพป.เชียงใหม่ เขต 5</div></div>
         </div>
         <button class="gear-btn" id="settingsBtn" type="button" aria-label="ตั้งค่า" title="ตั้งค่า"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button>
@@ -444,6 +451,6 @@
   <script src="./config.js"></script>
   <script src="./eservice-data.js"></script>
   <script src="./illus.js?v=sc3"></script>
-  <script src="./app.js?v=sc2"></script>
+  <script src="./app.js?v=tech1"></script>
 </body>
 </html>
