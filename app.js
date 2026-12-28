@@ -492,10 +492,10 @@ const THEME_OPTS = {cards:["pastel","plain"],tint:["soft","mid","vivid"],tex:["n
 const THEME_DEFAULT = {cards:"plain",tint:"soft",tex:"none",lantern:"off",count:"mid",wig:"soft",skin:"classic",layout:"illus",ics:"ios",shape:"auto",isize:"m",iw:"reg",accent:"own",motion:"on"};
 const ROOT_KEYS = ["cards","tint","tex","lantern","skin","layout","ics","shape","isize","iw","accent","motion"];   // ค่าที่ส่งให้ CSS ผ่าน data-* บน <html>
 const VISUAL_DEFAULT = (({lantern,count,wig,...v}) => v)(THEME_DEFAULT);                                         // ชุดสำเร็จรูปไม่แตะโคมลอย
-/* ชุด "เทคโนโลยี" = มิดไนต์ + ไอคอนนีออน + รูปแบบการ์ด (ใช้ค่าที่หลังบ้านรู้จักอยู่แล้ว จึงไม่ต้องอัปเดต Code.gs)
+/* ชุด "เทคโนโลยี" = มิดไนต์ (มืด) หรือ iOS สว่าง (สว่าง) + ไอคอนนีออน + รูปแบบการ์ด (ใช้ค่าที่หลังบ้านรู้จักอยู่แล้ว จึงไม่ต้องอัปเดต Code.gs)
    เมื่อครบสามค่านี้ <html data-tech="on"> → ส่วนหัวเป็นแผงวงจรแสงวิ่งแทนรูปแบนเนอร์ (รูปเดิมไม่ถูกลบ เปลี่ยนชุดแล้วกลับมาเอง) */
 const TECH_SET = {skin:"midnight",ics:"neon",layout:"card",shape:"squircle",tex:"none"};
-const isTech = t => ["skin","ics","layout"].every(k => t[k] === TECH_SET[k]);
+const isTech = t => ["midnight","classic"].includes(t.skin) && t.ics === TECH_SET.ics && t.layout === TECH_SET.layout;   // classic = โทนสว่าง
 const LANTERN_N = {low:5,mid:8,high:12}, LANTERN_WIG = {soft:.6,mid:1,strong:1.7};
 /* --- หน้าตา 2 ระดับ ---
    ส่วนกลาง (online) = ผู้ดูแลตั้งครั้งเดียว ทุกคนเห็นเหมือนกัน — เก็บในหลังบ้าน
@@ -626,7 +626,8 @@ const ICS_DEMO = {   // สีตัวอย่าง + พื้นหลั�
 };
 const PRESETS = [
  {id:"classic",n:"ภาพประกอบสดใส",set:{}},
- {id:"tech",n:"เทคโนโลยี",set:TECH_SET},
+ {id:"tech",n:"เทคโนโลยี มืด",set:TECH_SET},
+ {id:"techlight",n:"เทคโนโลยี สว่าง",set:{...TECH_SET,skin:"classic"}},
  {id:"plaincard",n:"การ์ดเรียบ",set:{layout:"card"}},
  {id:"iphone",n:"iPhone",set:{skin:"aurora",layout:"grid",ics:"ios",shape:"squircle"}},
  {id:"glass",n:"กระจกออโรร่า",set:{skin:"aurora",ics:"glass",tint:"soft",tex:"none"}},
