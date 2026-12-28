@@ -121,12 +121,7 @@ function getFavorites(){try{return JSON.parse(localStorage.getItem(favoritesKey)
 function saveFavorites(ids){try{localStorage.setItem(favoritesKey,JSON.stringify(ids))}catch{}}
 
 const cardArt = s => window.illusArt ? `<span class="card-art" style="background:${window.illusBg(s.color)}">${window.illusArt(s.icon, s.color)}</span>` : "";   // ภาพประกอบ (แสดงเฉพาะรูปแบบ "การ์ดภาพประกอบ")
-/* ลายวงจรบนการ์ด (แสดงเฉพาะชุดเทคโนโลยี) สลับ 3 แบบตามชื่อ */
-const TECH_PATHS = [["M200 16H132l-12 12H84","M200 34H150l-10 10h-34",84,28,106,44],["M200 26H140l-14-14H92","M200 46H158l-10-10h-38",92,12,110,36],["M200 12H150l-20 20H88","M200 30H164l-14 14h-32",88,32,118,44]];
-function cardTech(s){
- const p = TECH_PATHS[[...String(s.name)].reduce((n, c) => n + c.charCodeAt(0), 0) % 3];
- return `<svg class="card-tech" viewBox="0 0 200 60" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><path class="ln" d="${p[0]}"/><path class="ln b" d="${p[1]}"/><path class="fl" pathLength="100" d="${p[0]}"/><circle cx="${p[2]}" cy="${p[3]}" r="2.6"/><circle cx="${p[4]}" cy="${p[5]}" r="2.6"/></svg>`;
-}
+const cardTech = s => window.neonArt ? window.neonArt(s.name, s.icon) : "";   // ภาพลายเส้นนีออน + แสงวิ่ง (แสดงเฉพาะชุดเทคโนโลยี) ดู neon.js
 function cardInner(s){
  return `${cardArt(s)}${cardTech(s)}<div class="card-head"><span class="card-icon" data-ist="${theme.ics}">${svgIcon(s.icon)}</span><button type="button" class="favorite-btn" title="รายการโปรด">${ui("star")}</button></div><h4 class="card-title">${esc(s.name)}</h4><p class="card-description">${esc(s.desc)}</p><div class="card-footer"><span class="card-tag"${s.tag?"":" hidden"}>${esc(s.tag)}</span><span class="card-open" aria-hidden="true">${ui("open")}</span></div>`;
 }
