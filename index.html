@@ -22,7 +22,7 @@
   try{var _t=JSON.parse(localStorage.getItem("banrai-hub-theme-v1")||"{}"),_r=document.documentElement;["cards","tint","tex","lantern","skin","layout","ics","shape","isize","iw","accent","motion"].forEach(function(k){if(_t[k])_r.dataset[k]=_t[k]});if(_t.skin==="auto")_r.dataset.skin=matchMedia("(prefers-color-scheme: dark)").matches?"midnight":"classic"}catch(e){}</script>
   <link rel="stylesheet" href="./style.css?v=ios1">
   <link rel="preload" href="./fonts/Mali-Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./themes.css?v=tech2">
+  <link rel="stylesheet" href="./themes.css?v=tech4">
   <link rel="stylesheet" href="./eservice.css?v=ios1">
 </head>
 <body>
@@ -86,6 +86,20 @@
         <g class="nd"><circle cx="246" cy="72" r="4"/><circle cx="310" cy="104" r="4"/><circle cx="282" cy="198" r="4"/><circle cx="202" cy="236" r="4"/></g>
         <g class="nd g"><circle cx="296" cy="140" r="5"/><circle cx="346" cy="162" r="5"/></g>
       </svg>
+      <div class="hud" id="hud" aria-hidden="true">
+        <svg viewBox="0 0 320 320"><defs><linearGradient id="hudSw" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#7DE3FF" stop-opacity=".55"/><stop offset="1" stop-color="#7DE3FF" stop-opacity="0"/></linearGradient></defs>
+          <g class="h-r1"><circle class="tk" cx="160" cy="160" r="150"/><path class="hg" d="M160 4a156 156 0 0 1 78 21M160 316a156 156 0 0 1-78-21"/></g>
+          <g class="h-r2"><circle class="s1" cx="160" cy="160" r="132" pathLength="100"/><path class="hf" d="M160 22l6 11h-12zM160 298l6-11h-12z"/></g>
+          <g class="h-r3"><circle class="s2" cx="160" cy="160" r="114" pathLength="120"/></g>
+          <g class="h-r4"><circle class="s3" cx="160" cy="160" r="98" pathLength="100"/></g>
+          <g class="h-sw"><path d="M160 160L160 46A114 114 0 0 0 79.4 79.4z" fill="url(#hudSw)" stroke="none"/><path class="hl" d="M160 160V46"/></g>
+          <circle class="cr" cx="160" cy="160" r="80"/>
+          <path class="xh" d="M160 0v18M160 302v18M0 160h18M302 160h18M160 62v12M160 246v12M62 160h12M246 160h12"/>
+          <g class="bl"><circle cx="226" cy="108" r="3.5"/><circle cx="96" cy="220" r="3"/><circle cx="238" cy="198" r="2.5"/></g>
+        </svg>
+        <div class="hud-in"><b id="hudTime">--:--</b><span id="hudDate"></span><em><i id="hudN"></i> ระบบงาน</em></div>
+      </div>
+      <span class="hud-scan" aria-hidden="true"></span>
       <div class="hero-top">
         <div class="brand">
           <span class="brand-mark"><svg class="tech-ring" viewBox="0 0 176 176" aria-hidden="true"><circle class="tk" cx="88" cy="88" r="84"/><g><circle class="ar" cx="88" cy="88" r="74" pathLength="100"/></g></svg><img class="brand-logo" src="./icons/logo.png" alt="โลโก้โรงเรียนบ้านไร่"></span>
@@ -452,6 +466,6 @@
   <script src="./eservice-data.js"></script>
   <script src="./illus.js?v=sc3"></script>
   <script src="./neon.js?v=1"></script>
-  <script src="./app.js?v=tech3"></script>
+  <script src="./app.js?v=tech4"></script>
 </body>
 </html>
