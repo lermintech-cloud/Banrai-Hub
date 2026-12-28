@@ -1,4 +1,4 @@
-const CACHE_NAME = "banrai-school-hub-v33";
+const CACHE_NAME = "banrai-school-hub-v34";
 const APP_SHELL = ["./", "./index.html", "./style.css", "./themes.css", "./eservice.css", "./eservice-data.js", "./illus.js", "./neon.js", "./fonts/Mali-Bold.woff", "./app.js", "./config.js", "./manifest.json", "./icons/logo.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/favicon.png", "./icons/splash-logo.png", "./icons/apple-touch-icon.png"];
 // cache:"reload" = ขอไฟล์จากเซิร์ฟเวอร์จริง ไม่เอาของที่เบราว์เซอร์จำไว้ (ไม่งั้นอาจเก็บไฟล์เก่าซ้ำ)
 self.addEventListener("install", event => {

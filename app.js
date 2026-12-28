@@ -122,8 +122,12 @@ function saveFavorites(ids){try{localStorage.setItem(favoritesKey,JSON.stringify
 
 const cardArt = s => window.illusArt ? `<span class="card-art" style="background:${window.illusBg(s.color)}">${window.illusArt(s.icon, s.color)}</span>` : "";   // ภาพประกอบ (แสดงเฉพาะรูปแบบ "การ์ดภาพประกอบ")
 const cardTech = s => window.neonArt ? window.neonArt(s.name, s.icon) : "";   // ภาพลายเส้นนีออน + แสงวิ่ง (แสดงเฉพาะชุดเทคโนโลยี) ดู neon.js
+/* กรอบ HUD ของการ์ด (ชุดเทคโนโลยี): มุมล็อกเป้า + เส้นสแกน + ขีดสเกล */
+const cardHud = () => '<span class="hud-fx" aria-hidden="true"><i></i><b></b><u></u></span>';
+/* โทนสีของการ์ดในชุดเทคโนโลยี: ไล่ตามลำดับการ์ด ใบที่อยู่ติดกันจะคนละสี (ไม่แก้สีที่ตั้งไว้ในระบบ) */
+const TECH_TONES = ["#22D3EE","#FBBF24","#F43F5E","#8B5CF6","#22C55E","#FB7A2B","#3B82F6","#EC4899","#A3E635","#38BDF8","#D946EF","#F59E0B","#14B8A6","#EF4444","#6366F1","#EAB308","#10B981","#F472B6"];
 function cardInner(s){
- return `${cardArt(s)}${cardTech(s)}<div class="card-head"><span class="card-icon" data-ist="${theme.ics}">${svgIcon(s.icon)}</span><button type="button" class="favorite-btn" title="รายการโปรด">${ui("star")}</button></div><h4 class="card-title">${esc(s.name)}</h4><p class="card-description">${esc(s.desc)}</p><div class="card-footer"><span class="card-tag"${s.tag?"":" hidden"}>${esc(s.tag)}</span><span class="card-open" aria-hidden="true">${ui("open")}</span></div>`;
+ return `${cardArt(s)}${cardTech(s)}${cardHud()}<div class="card-head"><span class="card-icon" data-ist="${theme.ics}">${svgIcon(s.icon)}</span><button type="button" class="favorite-btn" title="รายการโปรด">${ui("star")}</button></div><h4 class="card-title">${esc(s.name)}</h4><p class="card-description">${esc(s.desc)}</p><div class="card-footer"><span class="card-tag"${s.tag?"":" hidden"}>${esc(s.tag)}</span><span class="card-open" aria-hidden="true">${ui("open")}</span></div>`;
 }
 function showSkeleton(){
  const n = {student:2,academic:4,operations:3,dept_hr:0,dept_budget:0,dept_general:0,docs:0,ict:0,community:0,forms:0};
@@ -134,7 +138,7 @@ function renderCards(){
  systems.forEach((s, idx) => {
   const c = document.createElement("a");
   c.className = "system-card"; c.href = safeUrl(s.url); c.target = "_blank"; c.rel = "noopener noreferrer";
-  c.dataset.id = s.id; c.style.setProperty("--i", Math.min(idx, 10)); c.style.setProperty("--accent", s.color); if(window.illusInk) c.style.setProperty("--ink", window.illusInk(s.color)); c.style.setProperty("--tl", Math.max(10, String(s.name).replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, "").length));   // ความยาวชื่อ (ไม่นับสระบน/ล่าง วรรณยุกต์) → ย่อฟอนต์ชื่อยาวให้พอดีบรรทัดเดียว
+  c.dataset.id = s.id; c.style.setProperty("--ta", TECH_TONES[idx % TECH_TONES.length]); c.style.setProperty("--n", idx); c.style.setProperty("--i", Math.min(idx, 10)); c.style.setProperty("--accent", s.color); if(window.illusInk) c.style.setProperty("--ink", window.illusInk(s.color)); c.style.setProperty("--tl", Math.max(10, String(s.name).replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, "").length));   // ความยาวชื่อ (ไม่นับสระบน/ล่าง วรรณยุกต์) → ย่อฟอนต์ชื่อยาวให้พอดีบรรทัดเดียว
   c.innerHTML = cardInner(s);
   c.querySelector(".favorite-btn").addEventListener("click", e => {
    e.preventDefault(); e.stopPropagation();
@@ -1176,6 +1180,16 @@ if(cached){            // มีของเดิม: แสดงทันท�
   if(source === "offline") showToast("เชื่อมต่อออนไลน์ไม่ได้ แสดงรายการเริ่มต้นแทน");
  });
 }
+
+/* นาฬิกาในวงเรดาร์ (ชุดเทคโนโลยี): เวลา วันที่ พ.ศ. และจำนวนระบบจริง */
+function tickHud(){
+ if(document.documentElement.dataset.tech !== "on") return;
+ const d = new Date();
+ $("hudTime").textContent = d.toLocaleTimeString("th-TH", {hour:"2-digit", minute:"2-digit", hour12:false});
+ $("hudDate").textContent = d.toLocaleDateString("th-TH", {weekday:"short", day:"numeric", month:"short", year:"numeric"});
+ $("hudN").textContent = systems.length;
+}
+setInterval(tickHud, 1000); tickHud();
 
 /* ลิงก์ลองหน้าตา: ?look=<รหัสชุดสำเร็จรูป> เช่น ?look=techlight / ?look=tech / ?look=online (กลับไปใช้ส่วนกลาง) — มีผลเฉพาะเครื่องที่เปิดลิงก์ */
 (() => {
