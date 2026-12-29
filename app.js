@@ -22,7 +22,7 @@ const DEFAULT_SYSTEMS = [
  {id:"semis",name:"SEMIS",desc:"ระบบบริหารจัดการโรงเรียน (SEMIS)",group:"operations",tag:"บริหารโรงเรียน",url:"https://script.google.com/macros/s/AKfycbytXB6CZ2qjXceoY3iW3jvirOFVGChJmhG2t0yVGoMyCKd4vrfyjjqi-9dNmb8l-HpErQ/exec?school=S003",icon:"school",color:"#7CB518"},
  {id:"janitor",name:"ระบบภารโรง",desc:"แจ้งงานและติดตามงานอาคารสถานที่",group:"operations",tag:"อาคารสถานที่",url:"https://lermintech-cloud.github.io/SATID/",icon:"wrench",color:"#E5B800"},
  {id:"calendar",name:"ปฏิทินวิชาการ",desc:"ดูปฏิทินและกิจกรรมสำคัญของโรงเรียน",group:"operations",tag:"ปฏิทิน",url:"https://lermintech-cloud.github.io/school-smart-miniapp/",icon:"calendar",color:"#00BFA5"},
- {id:"leave",name:"ระบบลา",desc:"เข้าสู่ระบบจัดการการลาของบุคลากร",group:"operations",tag:"งานบุคลากร",url:"https://script.google.com/macros/s/AKfycbzs09_lWx4swr4Zy_r1QTFGsjiwWIPmLujKLoXlRrriPuOxOiSHGmMaml8azHi1FmAE/exec",icon:"calendarcheck",color:"#FF3D81"}
+ {id:"leave",name:"ระบบลา",desc:"เข้าสู่ระบบจัดการการลาของบุคลากร",group:"operations",tag:"งานบุคลากร",url:"https://banrai-leave.pages.dev/",icon:"calendarcheck",color:"#FF3D81"}
 ];
 
 const iconPaths={
