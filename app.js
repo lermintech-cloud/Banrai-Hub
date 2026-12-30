@@ -183,6 +183,7 @@ function applyFilters(){
  document.querySelectorAll(".filter-chip").forEach(b => b.classList.toggle("active", b.dataset.filter === activeFilter));
  syncCatNav();
  updateFavoriteButtons();
+ queueFit();
 }
 function animateNumber(el,to){
  const from = parseInt(el.textContent) || 0;
@@ -213,6 +214,7 @@ function showView(name){
  if(!sub){ stTab = name === "vTheme" ? "theme" : name === "vEs" ? "es" : name === "vQuick" ? "quick" : (name === "vLogin" && (stTab === "es" || stTab === "theme")) ? stTab : "manage"; $("stTabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.tab === stTab)); }
  $("stTitle").textContent = name === "vForm" ? (admin.editing ? "แก้ไขปุ่ม" : "เพิ่มปุ่มใหม่")
   : name === "vEsForm" ? (esf.mode === "cat" ? (esf.editing ? "แก้ไขหมวด" : "เพิ่มหมวด") : (esf.editing ? "แก้ไขลิงก์" : "เพิ่มลิงก์")) : "ตั้งค่า";
+ queueFit();
 }
 function showManage(){
  if(!API) showView("vSetup");
@@ -331,6 +333,7 @@ function updatePreview(){
  const d = formData(), p = $("itemPreview");
  p.style.setProperty("--accent", d.color); if(window.illusInk) p.style.setProperty("--ink", window.illusInk(d.color));
  p.innerHTML = cardInner({...d, name:d.name || "ชื่อปุ่ม", desc:d.desc || "คำอธิบายสั้นๆ ของระบบ", tag:d.tag});
+ queueFit();
 }
 function openForm(id){
  admin.editing = id; const s = id ? admin.draft.find(x => x.id === id) : null;
@@ -487,10 +490,10 @@ const THEME_KEY = "banrai-hub-theme-v1";
 const THEME_OPTS = {cards:["pastel","plain"],tint:["soft","mid","vivid"],tex:["none","dots","grain","gingham","linen"],lantern:["on","off"],count:["low","mid","high"],wig:["soft","mid","strong"],
  skin:["classic","auto","midnight","aurora","candy","sakura","forest","sunset","graphite"],layout:["illus","card","grid","list","tile"],
  ics:["classic","ios","glass","jelly","tonal","neu","neon","outline"],shape:["auto","squircle","circle","rounded","square","leaf"],
- isize:["s","m","l"],iw:["thin","reg","bold"],accent:["own","theme"],motion:["on","calm"]};
-const THEME_DEFAULT = {cards:"plain",tint:"soft",tex:"none",lantern:"off",count:"mid",wig:"soft",skin:"classic",layout:"illus",ics:"ios",shape:"auto",isize:"m",iw:"reg",accent:"own",motion:"on"};
-const ROOT_KEYS = ["cards","tint","tex","lantern","skin","layout","ics","shape","isize","iw","accent","motion"];   // ค่าที่ส่งให้ CSS ผ่าน data-* บน <html>
-const VISUAL_DEFAULT = (({lantern,count,wig,...v}) => v)(THEME_DEFAULT);                                         // ชุดสำเร็จรูปไม่แตะโคมลอย
+ isize:["s","m","l"],iw:["thin","reg","bold"],accent:["own","theme"],motion:["on","calm"],tsize:["m","l","xl"]};
+const THEME_DEFAULT = {cards:"plain",tint:"soft",tex:"none",lantern:"off",count:"mid",wig:"soft",skin:"classic",layout:"illus",ics:"ios",shape:"auto",isize:"m",iw:"reg",accent:"own",motion:"on",tsize:"m"};
+const ROOT_KEYS = ["cards","tint","tex","lantern","skin","layout","ics","shape","isize","iw","accent","motion","tsize"];   // ค่าที่ส่งให้ CSS ผ่าน data-* บน <html>
+const VISUAL_DEFAULT = (({lantern,count,wig,tsize,...v}) => v)(THEME_DEFAULT);                                   // ชุดสำเร็จรูปไม่แตะโคมลอยและขนาดชื่อปุ่ม
 /* ชุด "เทคโนโลยี" = มิดไนต์ (มืด) หรือ iOS สว่าง (สว่าง) + ไอคอนนีออน + รูปแบบการ์ด (ใช้ค่าที่หลังบ้านรู้จักอยู่แล้ว จึงไม่ต้องอัปเดต Code.gs)
    เมื่อครบสามค่านี้ <html data-tech="on"> → ส่วนหัวเป็นแผงวงจรแสงวิ่งแทนรูปแบนเนอร์ (รูปเดิมไม่ถูกลบ เปลี่ยนชุดแล้วกลับมาเอง) */
 const TECH_SET = {skin:"midnight",ics:"neon",layout:"card",shape:"squircle",tex:"none"};
@@ -561,6 +564,29 @@ function themeApplyOnline(data, ver){          // รับค่าจากห
  if(themeDraft) return;                        // กำลังแก้อยู่ ไม่ทับ
  if(JSON.stringify(resolveTheme()) !== JSON.stringify(theme)) syncTheme(); else syncThemeUI();
 }
+
+/* ขนาดชื่อปุ่ม "ใหญ่/ใหญ่เต็มการ์ด": หาขนาดฟอนต์ใหญ่สุดที่ชื่อลงการ์ดพอดี ไม่เกิน 2 บรรทัด ไม่ตัดกลางคำ
+   เพดานขนาดมาจาก --tmax ใน themes.css • การ์ดที่ซ่อนอยู่จะวัดใหม่เมื่อถูกแสดง */
+function fitTitles(){
+ const on = theme.tsize !== "m";
+ document.querySelectorAll(".system-card .card-title").forEach(t => {
+  t.style.removeProperty("--fs"); if(!on || !t.offsetParent) return;
+  const cs = getComputedStyle(t), max = parseFloat(cs.getPropertyValue("--tmax")) || 20, lh = parseFloat(cs.getPropertyValue("--tlh")) || 1.4;
+  const room = theme.layout === "illus" ? t.closest(".system-card").clientHeight - 8 : Infinity;
+  const fits = px => { t.style.setProperty("--fs", px + "px"); const h = t.offsetHeight;
+   if(t.scrollWidth > t.clientWidth + 1 || h > px * lh * 2 + 8) return false;
+   if(theme.layout === "grid") return t.scrollHeight <= t.clientHeight + px * .5;      // กันชื่อโดนตัดเป็น …
+   return h + (h > px * lh * 1.5 + 8 ? px * .45 : 0) <= room; };                        // สองบรรทัด: เผื่อที่ให้สระ/วรรณยุกต์
+  if(fits(max)) return;
+  let lo = 9, hi = max;
+  while(hi - lo > .5){ const mid = (lo + hi) / 2; if(fits(mid)) lo = mid; else hi = mid; }
+  fits(lo);
+ });
+}
+let fitTimer = 0;
+const queueFit = () => { cancelAnimationFrame(fitTimer); fitTimer = requestAnimationFrame(fitTitles); };
+window.addEventListener("resize", queueFit);
+if(document.fonts){ document.fonts.ready.then(queueFit); if(document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", queueFit); }
 
 /* ตัวอย่างการ์ดในหน้าตั้งค่า */
 const THEME_SAMPLES = [
@@ -664,7 +690,7 @@ $("presetRow").addEventListener("click", e => {
 const nameOf = (list, v) => (list.find(x => x[0] === v) || [v, v])[1];
 function syncSummaries(){
  const set = (k, t) => { const e = document.querySelector(`[data-sum="${k}"]`); if(e) e.textContent = t; };
- set("skin", nameOf(SKIN_LIST, theme.skin)); set("layout", nameOf(LAYOUT_LIST, theme.layout));
+ set("skin", nameOf(SKIN_LIST, theme.skin)); set("layout", nameOf(LAYOUT_LIST, theme.layout) + " · ชื่อปุ่ม" + {m:"ปกติ",l:"ใหญ่",xl:"ใหญ่เต็มการ์ด"}[theme.tsize]);
  set("ics", nameOf(ICS_LIST, theme.ics) + " · " + nameOf(SHAPE_LIST, theme.shape) + " · " + {s:"เล็ก",m:"กลาง",l:"ใหญ่"}[theme.isize]);
  set("cards", theme.cards === "plain" ? "ขาวเรียบ (iOS)" : "ไล่สีอ่อน");
  set("lantern", theme.lantern === "on" ? "เปิด" : "ปิด"); set("motion", theme.motion === "calm" ? "ลดเอฟเฟกต์" : "ปกติ");
@@ -686,7 +712,7 @@ function applyTheme(){
  document.querySelectorAll(".card-icon").forEach(el => { el.dataset.ist = theme.ics; });
  if(metaTheme) metaTheme.content = SKIN_META[r.dataset.skin] || META0;
  if(lanternLayer) lanternLayer.style.setProperty("--wig", LANTERN_WIG[theme.wig]);
- applyBanner(); applyHero(); applySec(); sizeLanternLayer(); buildLanterns(); syncThemeUI();
+ applyBanner(); applyHero(); applySec(); sizeLanternLayer(); buildLanterns(); syncThemeUI(); fitTitles();
 }
 document.querySelectorAll("#vTheme [data-key]").forEach(box => box.addEventListener("click", e => {
  const b = e.target.closest("button[data-v]"); if(!b) return;
@@ -731,7 +757,13 @@ $("themeSaveOnline").addEventListener("click", async () => {
  const btn = $("themeSaveOnline"); btn.disabled = true; btn.textContent = "กำลังบันทึก...";
  const r = await apiPost({action:"themeSave", password:admin.pass, theme:themeDraft, baseVersion:themeVersion});
  btn.textContent = "บันทึกเป็นหน้าตาส่วนกลาง";
- if(r.ok){ themeDraft = null; themeDirty = false; themeApplyOnline(r.theme, r.version); syncTheme(); showToast("บันทึกหน้าตาส่วนกลางแล้ว — ทุกเครื่องจะเห็นแบบนี้"); return; }
+ if(r.ok){
+  const lostSize = themeDraft.tsize !== "m" && (!r.theme || r.theme.tsize !== themeDraft.tsize);   // Code.gs รุ่นเก่าไม่รู้จักขนาดชื่อปุ่ม
+  themeDraft = null; themeDirty = false; themeApplyOnline(r.theme, r.version); syncTheme();
+  if(lostSize) alert("บันทึกหน้าตาส่วนกลางแล้ว แต่ “ขนาดชื่อปุ่ม” ยังไม่ถูกบันทึก\nต้องอัปเดต Code.gs ใน Apps Script เป็นฉบับล่าสุดก่อน");
+  else showToast("บันทึกหน้าตาส่วนกลางแล้ว — ทุกเครื่องจะเห็นแบบนี้");
+  return;
+ }
  if(r.error === "version_conflict"){
   if(confirm("หน้าตาส่วนกลางถูกแก้ไขโดยผู้อื่นไปก่อนแล้ว\nต้องการโหลดฉบับล่าสุดมาแทนที่การแก้ไขของคุณหรือไม่?")){ themeDraft = null; themeDirty = false; await loadSystems(false); syncTheme(); }
   syncScopeUI(); return;

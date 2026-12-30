@@ -36,7 +36,8 @@ const THEME_OPTS = {
   layout: ['illus', 'card', 'grid', 'list', 'tile'],
   ics: ['classic', 'ios', 'glass', 'jelly', 'tonal', 'neu', 'neon', 'outline'],
   shape: ['auto', 'squircle', 'circle', 'rounded', 'square', 'leaf'],
-  isize: ['s', 'm', 'l'], iw: ['thin', 'reg', 'bold'], accent: ['own', 'theme'], motion: ['on', 'calm']
+  isize: ['s', 'm', 'l'], iw: ['thin', 'reg', 'bold'], accent: ['own', 'theme'], motion: ['on', 'calm'],
+  tsize: ['m', 'l', 'xl']                     // ขนาดชื่อปุ่ม
 };
 const MAX_ES_LINKS = 150;
 
@@ -257,6 +258,7 @@ function validateTheme_(o) {
   if (!o || typeof o !== 'object') return 'invalid_theme';
   const out = {};
   for (const k in THEME_OPTS) {
+    if (k === 'tsize' && o[k] === undefined) { out[k] = 'm'; continue; }   // หน้าเว็บรุ่นเก่ายังไม่ส่งค่านี้
     if (THEME_OPTS[k].indexOf(o[k]) < 0) return 'invalid_theme';
     out[k] = o[k];
   }
