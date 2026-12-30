@@ -127,7 +127,7 @@ const cardHud = () => '<span class="hud-fx" aria-hidden="true"><i></i><b></b><u>
 /* โทนสีของการ์ดในชุดเทคโนโลยี: ไล่ตามลำดับการ์ด ใบที่อยู่ติดกันจะคนละสี (ไม่แก้สีที่ตั้งไว้ในระบบ) */
 const TECH_TONES = ["#22D3EE","#FBBF24","#F43F5E","#8B5CF6","#22C55E","#FB7A2B","#3B82F6","#EC4899","#A3E635","#38BDF8","#D946EF","#F59E0B","#14B8A6","#EF4444","#6366F1","#EAB308","#10B981","#F472B6"];
 function cardInner(s){
- return `${cardArt(s)}${cardTech(s)}${cardHud()}<div class="card-head"><span class="card-icon" data-ist="${theme.ics}">${svgIcon(s.icon)}</span><button type="button" class="favorite-btn" title="รายการโปรด">${ui("star")}</button></div><h4 class="card-title">${esc(s.name)}</h4><p class="card-description">${esc(s.desc)}</p><div class="card-footer"><span class="card-tag"${s.tag?"":" hidden"}>${esc(s.tag)}</span><span class="card-open" aria-hidden="true">${ui("open")}</span></div>`;
+ return `${cardArt(s)}${cardTech(s)}${cardHud()}<div class="card-head"><span class="card-icon" data-ist="${theme.ics}">${svgIcon(s.icon)}</span><button type="button" class="favorite-btn" title="รายการโปรด">${ui("star")}</button></div><h4 class="card-title">${esc(s.name).replace(/(\.{2,}|…|\/)(?=\S)/g, "$1<wbr>")}</h4><p class="card-description">${esc(s.desc)}</p><div class="card-footer"><span class="card-tag"${s.tag?"":" hidden"}>${esc(s.tag)}</span><span class="card-open" aria-hidden="true">${ui("open")}</span></div>`;
 }
 function showSkeleton(){
  const n = {student:2,academic:4,operations:3,dept_hr:0,dept_budget:0,dept_general:0,docs:0,ict:0,community:0,forms:0};
@@ -572,8 +572,10 @@ function fitTitles(){
  document.querySelectorAll(".system-card .card-title").forEach(t => {
   t.style.removeProperty("--fs"); if(!on || !t.offsetParent) return;
   const cs = getComputedStyle(t), max = parseFloat(cs.getPropertyValue("--tmax")) || 20, lh = parseFloat(cs.getPropertyValue("--tlh")) || 1.4;
+  const tech = theme.tsize === "xl" && isTech(theme) && !!t.closest(".card-grid"), techRoom = parseFloat(cs.getPropertyValue("--troom")) || 100;
   const room = theme.layout === "illus" ? t.closest(".system-card").clientHeight - 8 : Infinity;
   const fits = px => { t.style.setProperty("--fs", px + "px"); const h = t.offsetHeight;
+   if(tech) return t.scrollWidth <= t.clientWidth + 1 && h <= techRoom;                 // ชุดเทคโนโลยี: ได้ถึง 3 บรรทัด ขอแค่ไม่ดันการ์ดให้สูงขึ้น
    if(t.scrollWidth > t.clientWidth + 1 || h > px * lh * 2 + 8) return false;
    if(theme.layout === "grid") return t.scrollHeight <= t.clientHeight + px * .5;      // กันชื่อโดนตัดเป็น …
    return h + (h > px * lh * 1.5 + 8 ? px * .45 : 0) <= room; };                        // สองบรรทัด: เผื่อที่ให้สระ/วรรณยุกต์

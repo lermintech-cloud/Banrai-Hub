@@ -489,3 +489,12 @@ html:root[data-tsize="xl"][data-layout="illus"] .card-art:after{background:rgba(
 @media(min-width:761px){html:root[data-tsize="l"][data-layout="illus"] .card-title{--tmax:26px}html:root[data-tsize="xl"][data-layout="illus"] .card-title{--tmax:58px}html:root[data-tsize="l"]:is([data-layout="card"],[data-layout="tile"]) .card-title{--tmax:22px}}
 html:root[data-tsize="l"] .theme-preview .card-title{--tmax:15px!important}
 html:root[data-tsize="xl"] .theme-preview .card-title{--tmax:24px!important}
+/* ชุดเทคโนโลยี › ใหญ่เต็มการ์ด: ชื่อเรืองแสงสีประจำปุ่มเต็มความกว้างการ์ด ซ่อนคำอธิบาย ลายเส้นจางลงให้ชื่อเด่น */
+html:root[data-tech="on"][data-tsize="xl"] .card-grid .card-title{--tmax:46px;--tlh:1.36;--troom:114px;margin:auto 0!important;letter-spacing:-.01em;color:color-mix(in srgb,var(--accent) 16%,#fff)!important;
+ text-shadow:0 0 1px color-mix(in srgb,var(--accent) 60%,#fff),0 0 14px color-mix(in srgb,var(--accent) 75%,transparent),0 2px 3px rgba(3,7,20,.85)!important}
+html:root[data-tech="on"][data-tsize="xl"][data-skin="classic"] .card-grid .card-title{color:color-mix(in srgb,var(--accent) 34%,#0B1D42)!important;text-shadow:0 0 2px #fff,0 0 8px #fff,0 0 16px color-mix(in srgb,var(--accent) 35%,transparent)!important}
+html:root[data-tech="on"][data-tsize="xl"] .card-grid .card-description{display:none}
+html:root[data-tech="on"][data-tsize="xl"] .card-grid .card-footer{margin-top:0}
+html:root[data-tech="on"][data-tsize="xl"] .card-grid .card-tech{opacity:.8}
+@media(max-width:760px){html:root[data-tech="on"][data-tsize="xl"] .card-grid .system-card{min-height:216px;padding:14px 13px 13px}html:root[data-tech="on"][data-tsize="xl"] .card-grid .card-title{--tmax:38px;--troom:106px}}
+@media(min-width:761px){html:root[data-tech="on"][data-tsize="xl"] .card-grid .system-card{min-height:240px}html:root[data-tech="on"][data-tsize="xl"] .hud-fx u{display:none}}
